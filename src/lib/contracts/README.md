@@ -14,10 +14,9 @@ run `npm run check:contract`.
 **Copied from:**
 
 - Beta request: `93fc155` (`feat/beta-requests`, mirall-console PR #64), before it was tagged.
-- Newsletter sign-up: `54aed46` (`feat/newsletter-subscribe`, mirall-console PR #68), before it
-  was merged or tagged.
+- Newsletter sign-up: `v0.5.0`.
 
-Replace each with the tag that publishes it.
+Replace the beta request's with the tag that publishes it.
 
 `src/lib/betaRequest.ts` sends the body and checks it against the schema before sending.
 `scripts/check-beta-request.mjs` holds that check to the vectors: every accepted body passes,
