@@ -5,7 +5,7 @@ export default function Privacy() {
     <LegalPage
       ns="privacy"
       seoTitle="Mirall Privacy Policy"
-      seoDescription="What Mirall stores on your device, what necessarily leaves it, and the one thing you choose to send us. No telemetry, no analytics, no accounts."
+      seoDescription="What Mirall stores on your device, what necessarily leaves it, and what you choose to send us. No telemetry, no analytics, no accounts."
       path="/privacy"
       breadcrumb="Privacy Policy"
     />
