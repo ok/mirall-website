@@ -212,6 +212,41 @@
       "terms": "Terms of Service"
     }
   },
+  "newsletter": {
+    "label": "Mirall news",
+    "title": "Know when the next release ships.",
+    "description": "An email when a new version of Mirall is out, and now and then an offer. Nothing else, and never from anyone but us.",
+    "points": [
+      "Release notes, in plain words",
+      "One click to unsubscribe"
+    ],
+    "email": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "submit": "Subscribe",
+    "sending": "Subscribing…",
+    "retry": "Try again",
+    "consent": "By subscribing you agree to receive release news and occasional offers from Mirall by email, sent with CleverReach. We send a confirmation link first, and you can unsubscribe at any time. See the <privacy>Privacy Policy</privacy>.",
+    "errorEmail": "That doesn't look like an email address.",
+    "errorSend": "That didn't go through. Please try again.",
+    "errorBusy": "Too many requests from your network just now. Please try again in a minute.",
+    "doneTitle": "Check your inbox",
+    "doneText": "If <b>{{email}}</b> isn't on the list yet, a confirmation link is on its way. Open it and you're subscribed.",
+    "again": "Use a different address",
+    "home": "Back to mirall.app",
+    "download": "Download Mirall",
+    "confirmed": {
+      "seoTitle": "You're subscribed — Mirall",
+      "title": "You're on the list.",
+      "text": "We'll let you know when a new version of Mirall ships, and when there's other news worth sharing."
+    },
+    "unsubscribed": {
+      "seoTitle": "You're unsubscribed — Mirall",
+      "title": "You're unsubscribed.",
+      "text": "You won't receive any more emails from us.",
+      "mistake": "Clicked by mistake?",
+      "again": "Subscribe again"
+    }
+  },
   "studios": {
     "seo": {
       "title": "Mirall for Studios — File Transfer Without the Cloud",

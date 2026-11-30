@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import BrandLogo from './BrandLogo'
 import BetaChip from './BetaChip'
+import Newsletter from './Newsletter'
 import { GITHUB_URL, YOUTUBE_URL } from '../lib/links'
 
 function HashLink({ to, className, children }: { to: string; className: string; children: React.ReactNode }) {
@@ -27,12 +28,18 @@ const TONES = {
   dark: { footer: 'bg-[#090b0f] shadow-[inset_0_1px_0_rgba(252,232,210,0.08)]', text: 'text-[#8f939c]', link: 'text-[#8f939c] hover:text-[#fd9c42]', head: 'text-[#fce8d2]', rule: 'border-white/10' },
 }
 
-/** Dark is the studios pages; only colours change between tones. */
-export default function Footer({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+/**
+ * Dark is the studios pages; only colours change between tones. The newsletter band
+ * rides along above the footer so every page has it; the pages a subscriber lands on
+ * from an email turn it off.
+ */
+export default function Footer({ tone = 'light', newsletter = true }: { tone?: 'light' | 'dark'; newsletter?: boolean }) {
   const { t } = useTranslation()
   const c = TONES[tone]
 
   return (
+    <>
+    {newsletter && <Newsletter tone={tone} />}
     <footer className={`${c.footer} w-full py-12 px-8`}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
         <div className="space-y-4">
@@ -80,5 +87,6 @@ export default function Footer({ tone = 'light' }: { tone?: 'light' | 'dark' }) 
         <p className={`${c.text} font-body text-sm`}>{t('footer.trademark')}</p>
       </div>
     </footer>
+    </>
   )
 }
