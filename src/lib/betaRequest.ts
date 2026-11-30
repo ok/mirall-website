@@ -23,7 +23,7 @@ export const DELIVERY_SIZES = ['lt-10gb', '10-100gb', '100gb-1tb', 'gt-1tb'] as 
  * The month of the consent wording the form shows (studios.beta.consent) and of the
  * privacy policy section it points to. Change it whenever either changes.
  */
-export const CONSENT_VERSION = '2026-10'
+export const CONSENT_VERSION = '2026-11'
 
 export interface BetaRequest {
   name: string
