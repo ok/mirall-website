@@ -100,7 +100,8 @@ alt text and dimensions on every image; open source (AGPL) is visible.
 1. **One URL per doc article** for the app docs and the Studios docs, each with its own
    title, description and breadcrumb; redirect old anchors. The anchors the desktop app
    deep-links to (playbook §2.5) must keep working — land the app-side change first.
-2. **`/security` page:** the protocol stack, threat model, what relays and servers can and
+2. ~~**`/security` page:**~~ Done (`security` in `en.json`, linked from the footer and
+   `security.txt`). Kept current per release through the playbook's §6.4 note. Originally: the protocol stack, threat model, what relays and servers can and
    cannot see, what is and is not encrypted at rest, and audit status. Every claim
    verified in the app source (playbook §6.4).
 3. **Comparison pages,** written by hand (no programmatic templates on a young domain):

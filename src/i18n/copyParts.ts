@@ -29,6 +29,7 @@ export const COPY_PARTS = {
   support: { path: 'support', keep: ['title'] },
   privacy: { path: 'privacy' },
   impressum: { path: 'impressum' },
+  security: { path: 'security' },
   studios: { path: 'studios', keep: ['hero', 'nav'] },
   studiosDocs: { path: 'studiosDocs' },
 } as const satisfies Record<string, { path: string; keep?: readonly string[] }>

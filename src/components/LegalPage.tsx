@@ -6,8 +6,8 @@ import { DocBlocks } from './docs/blocks'
 import type { Block } from './docs/content'
 import { breadcrumbSchema } from '../lib/schema'
 
-// Shared shell for the legal pages (privacy policy, Impressum). They differ only
-// in their content namespace, so the layout lives here rather than twice.
+// Shared shell for the long single-column text pages (privacy policy, Impressum,
+// security). They differ only in their content namespace, so the layout lives here once.
 
 interface Section {
   id: string

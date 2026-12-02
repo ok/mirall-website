@@ -37,6 +37,7 @@ export const routes: RouteDef[] = [
   { path: '/preview', load: () => import('./pages/Preview') },
   { path: '/privacy', load: () => import('./pages/Privacy'), copy: ['privacy'] },
   { path: '/impressum', load: () => import('./pages/Impressum'), copy: ['impressum'] },
+  { path: '/security', load: () => import('./pages/Security'), copy: ['security'] },
   { path: '/newsletter/confirmed', load: () => import('./pages/NewsletterConfirmed') },
   { path: '/newsletter/unsubscribed', load: () => import('./pages/NewsletterUnsubscribed') },
   { path: '/studios', load: () => import('./pages/Studios'), copy: ['studios'] },
