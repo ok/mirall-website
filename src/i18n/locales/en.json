@@ -10,6 +10,7 @@
     "githubAria": "Mirall on GitHub",
     "youtubeAria": "Mirall on YouTube",
     "instagramAria": "Mirall on Instagram",
+    "facebookAria": "Mirall on Facebook",
     "xAria": "Mirall on X"
   },
   "hero": {
@@ -201,9 +202,7 @@
     "resources": {
       "title": "Resources",
       "docs": "Documentation",
-      "support": "Support",
-      "github": "Mirall on GitHub",
-      "youtube": "Mirall on YouTube"
+      "support": "Support"
     },
     "legal": {
       "title": "Legal",
