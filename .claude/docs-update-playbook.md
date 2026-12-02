@@ -471,7 +471,7 @@ Homepage copy is the easiest place to ship a lie, because nothing type-checks it
 
 > **Read a limit's tense before you quote it.** A number in a comment or a provenance note is as likely to be a fixed bug as a live constraint. Find the code that *enforces* it — a real cap is a guard that throws, not a paragraph that explains why one used to.
 
-**`/security` is made of these claims.** `security` in `en.json` states ciphers, what each party sees, how updates and builds are signed, and the limits (no member removal, no key rotation, Linux unsigned, no audit yet). Re-check it against the release every time, like the homepage: a release that adds member removal or an audit makes the page wrong in the other direction.
+**`/security` is made of these claims, and they are registered.** `.claude/security-claims.json` lists each one with the code it rests on, and `node scripts/check-security-claims.mjs` checks it against the newest release; the `mirall-security-claims` skill (`skills/`, symlinked into `~/.claude/skills`) is the procedure. Run it every release. `security` in `en.json` states ciphers, what each party sees, how updates and builds are signed, and the limits (no member removal, no key rotation, Linux unsigned, no audit yet). Re-check it against the release every time, like the homepage: a release that adds member removal or an audit makes the page wrong in the other direction.
 
 Before writing any capability claim, confirm it in `mirall-app/src/` (see §3.1). If you cannot find it in the source, it does not go on the homepage — and if you find it in a comment, confirm it's still true in the code.
 

@@ -1,0 +1,828 @@
+{
+  "about": "Every security claim the site makes, the copy that states it, and the code it rests on. Checked by scripts/check-security-claims.mjs; maintained with the mirall-security-claims skill. kind: guarantee (something Mirall does), limitation (something it doesn't, stated on purpose), fact, disputed (a known mismatch tracked elsewhere). improves: the change that would make a limitation go away.",
+  "verified": {
+    "date": "2026-12-02",
+    "app": {
+      "ref": "origin/release/1.14",
+      "commit": "6be9f3e8"
+    },
+    "console": {
+      "ref": "v0.5.0",
+      "commit": "5f689f87"
+    },
+    "cloudflare": {
+      "ref": "origin/main",
+      "commit": "702c4749"
+    }
+  },
+  "repos": {
+    "app": {
+      "path": "/Users/oliver/Code/mirall/mirall-app",
+      "ref": "newest-release-branch",
+      "watch": [
+        "src/main",
+        "src/shared/core",
+        "src/shared/network",
+        "src/shared/spaces",
+        "src/shared/shares",
+        "src/shared/managed",
+        "src/shared/storage/backup",
+        "src/shared/transfer/overlay",
+        "src/shared/contract",
+        "src/shared/telemetry",
+        "src/worker/managed",
+        "src/worker/ipc/membership.js",
+        "forge.config.js",
+        "package.json",
+        "feature-flags.json",
+        "SECURITY.md"
+      ]
+    },
+    "console": {
+      "path": "/Users/oliver/Code/mirall/mirall-console",
+      "ref": "newest-tag",
+      "watch": [
+        "packages/core/configuration",
+        "packages/contracts"
+      ]
+    },
+    "cloudflare": {
+      "path": "/Users/oliver/Code/mirall/mirall-cloudflare",
+      "ref": "origin/main",
+      "watch": [
+        "workers/downloads"
+      ]
+    }
+  },
+  "copyFiles": [
+    "src/i18n/locales/en.json",
+    "src/i18n/locales/studios-docs.en.json",
+    "public/.well-known/security.txt"
+  ],
+  "claims": [
+    {
+      "id": "transport-e2e",
+      "kind": "guarantee",
+      "section": "in-transit",
+      "claim": "Every connection is end-to-end encrypted (Noise IK, then XChaCha20-Poly1305), also through a relay.",
+      "copy": [
+        "Every connection is encrypted end to end between the two computers",
+        "Every connection between devices is end-to-end encrypted"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "package.json",
+          "has": "\"hyperswarm\""
+        },
+        {
+          "repo": "app",
+          "path": "package.json",
+          "has": "\"hyperdht\""
+        },
+        {
+          "manual": "The ciphers come from hyperdht / @hyperswarm/secret-stream, not Mirall's code. When either is bumped in package.json, re-read its handshake and stream cipher before keeping the names on the page."
+        }
+      ]
+    },
+    {
+      "id": "relay-blind",
+      "kind": "guarantee",
+      "section": "in-transit",
+      "claim": "A relay forwards the encrypted stream without holding a key to it.",
+      "copy": [
+        "A relay forwards that encrypted stream without ever holding a key to it",
+        "forwards ciphertext it cannot read"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "package.json",
+          "has": "\"blind-relay\""
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/network/relay-install.js",
+          "has": "relay"
+        }
+      ]
+    },
+    {
+      "id": "relay-metadata",
+      "kind": "limitation",
+      "section": "at-a-glance",
+      "claim": "A relay sees both addresses, timing, volume and the key each end presents to it.",
+      "copy": [
+        "the key each end presents to it",
+        "the key each end presents to the relay"
+      ],
+      "evidence": [
+        {
+          "manual": "Protocol behaviour of blind-relay over hyperdht. Re-check if the relay transport changes (architecture open finding #2)."
+        }
+      ]
+    },
+    {
+      "id": "relay-none-by-default",
+      "kind": "guarantee",
+      "section": "at-a-glance",
+      "claim": "Relays are off by default and Mirall runs none for its users.",
+      "copy": [
+        "Mirall runs no relay for its users"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/core/settings-rules.js",
+          "has": "relayMode: 'off', relay: null"
+        }
+      ]
+    },
+    {
+      "id": "relay-always-label",
+      "kind": "disputed",
+      "section": "studios-docs",
+      "claim": "The Console labels relay mode 'Always — hide addresses from peers'; no app code guarantees hiding.",
+      "copy": [
+        "Always — hide addresses from peers"
+      ],
+      "evidence": [
+        {
+          "repo": "console",
+          "path": "packages/core/configuration/catalog.ts",
+          "has": "Always — hide addresses from peers"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/network/relay.js",
+          "has": "always"
+        },
+        {
+          "manual": "Architecture open finding #33. The Studios docs quote the Console's label and must keep matching it; /security says a relay doesn't guarantee hiding. When the Console relabels the mode, or the app turns hole-punching off under 'always', update both."
+        }
+      ]
+    },
+    {
+      "id": "membership-signed",
+      "kind": "guarantee",
+      "section": "in-transit",
+      "claim": "Membership messages carry a signature by the identity key, bound to the connection.",
+      "copy": [
+        "messages about membership carry a signature by the person's identity key"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/network/handshake-guard.js",
+          "has": "verify"
+        },
+        {
+          "repo": "app",
+          "path": "feature-flags.json",
+          "has": "membershipControlBinding"
+        }
+      ]
+    },
+    {
+      "id": "serve-members-only",
+      "kind": "guarantee",
+      "section": "in-transit",
+      "claim": "Files are served only to approved members; a refusal looks like 'not held'.",
+      "copy": [
+        "Files are served only to approved members of a space that holds them"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/transfer/overlay/overlay-authorize.js",
+          "has": "member"
+        }
+      ]
+    },
+    {
+      "id": "integrity-blake2b",
+      "kind": "guarantee",
+      "section": "in-transit",
+      "claim": "Every chunk and the whole file are checked with BLAKE2b-256 against the owner's published hash.",
+      "copy": [
+        "checked against its BLAKE2b-256 hash as it arrives",
+        "every finished file is checked against the original"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/transfer/overlay/engine/chunker.js",
+          "has": "blake2b"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/transfer/overlay/engine/transfer/transfer-manager.js",
+          "has": "EHASHMISMATCH"
+        }
+      ]
+    },
+    {
+      "id": "verified-mark",
+      "kind": "fact",
+      "section": "in-transit",
+      "claim": "The Verified mark means the file matched what its owner published.",
+      "copy": [
+        "The **Verified** mark next to a file means exactly that"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/transfer/verified-copy.js",
+          "has": "inode"
+        },
+        {
+          "repo": "app",
+          "path": "src/renderer/components/cards/RowLane.tsx",
+          "has": "verified"
+        }
+      ]
+    },
+    {
+      "id": "approval-seals-key",
+      "kind": "guarantee",
+      "section": "getting-in",
+      "claim": "Approval hands over the space key, sealed to the newcomer; a link alone can't read a space.",
+      "copy": [
+        "sealed to the newcomer's identity, only once an existing member approves them",
+        "A space's contents are protected by a key of their own"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/spaces/sck-seal.js",
+          "has": "crypto_box_seal"
+        }
+      ]
+    },
+    {
+      "id": "any-member-approves",
+      "kind": "fact",
+      "section": "getting-in",
+      "claim": "Any member of a space can approve a request.",
+      "copy": [
+        "Any member of a space can approve a request"
+      ],
+      "evidence": [
+        {
+          "manual": "No role check in src/worker/ipc/membership.js approve path. If roles (owner/admin) land, rewrite this line."
+        }
+      ]
+    },
+    {
+      "id": "invite-expiry",
+      "kind": "guarantee",
+      "section": "getting-in",
+      "claim": "An invite link stops working at its expiry, enforced by the inviter's record.",
+      "copy": [
+        "A link stops working at the expiry its creator chose"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/network/admission-gates.js",
+          "has": "own.expiresAt < Date.now()"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/spaces/invites.js",
+          "has": "rec.expiresAt < now"
+        }
+      ]
+    },
+    {
+      "id": "auto-approve",
+      "kind": "limitation",
+      "section": "limits",
+      "claim": "With auto-approve on, anyone holding the link gets in without review.",
+      "copy": [
+        "gets straight in if the space auto-approves",
+        "**Auto-approve** skips that review"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/spaces/invites.js",
+          "has": "rec.autoApprove ? 'auto'"
+        }
+      ]
+    },
+    {
+      "id": "no-member-removal",
+      "kind": "limitation",
+      "section": "limits",
+      "claim": "Nobody can be removed from a space; people only leave on their own.",
+      "copy": [
+        "Nobody can be removed from a space"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src",
+          "uses": "removeMember(",
+          "onlyIn": [
+            "src/shared/spaces/space.js",
+            "src/shared/network/leave-protocol.js"
+          ]
+        }
+      ],
+      "improves": "Member removal lands in the app: drop the limit, add how removal works, and say whether the space key is replaced."
+    },
+    {
+      "id": "no-key-rotation",
+      "kind": "limitation",
+      "section": "limits",
+      "claim": "A space's key is never replaced.",
+      "copy": [
+        "a space's key is never replaced"
+      ],
+      "evidence": [
+        {
+          "manual": "Grep for an SCK epoch above 0 being minted (space.epoch, sckEpoch, loosecatEpoch). Today every space stays at epoch 0."
+        }
+      ],
+      "improves": "Key rotation lands: say when a space's key is replaced and what a former member keeps."
+    },
+    {
+      "id": "records-encrypted",
+      "kind": "guarantee",
+      "section": "at-rest",
+      "claim": "Mirall's own records (spaces, downloads, mirrors, activity log) are encrypted at rest.",
+      "copy": [
+        "Mirall encrypts its own records",
+        "Mirall's records are encrypted at rest",
+        "That record is encrypted at rest with a key tied to your identity"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/core/store.js",
+          "has": "export const LOCAL_BEE_NAMES"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/core/store.js",
+          "has": "encryptionKey: metadataBeeKey()"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/core/store.js",
+          "has": "'audit-log', 'space-activity',"
+        }
+      ]
+    },
+    {
+      "id": "profile-unencrypted",
+      "kind": "limitation",
+      "section": "at-rest",
+      "claim": "The profile (name, avatar, folder-share names, approvals, invites) is stored unencrypted, as peers receive it.",
+      "copy": [
+        "Your profile is not encrypted either",
+        "Your profile is the exception",
+        "Your profile is not bookkeeping",
+        "Your profile ([2.2](/privacy#leaves-device)) is the exception"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/spaces/profile.js",
+          "has": "createBee(PROFILE_BEE)"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/shares/shares.js",
+          "has": "getProfileBee().put(SHARE_PREFIX"
+        }
+      ],
+      "improves": "The profile, or the share names in it, become encrypted: narrow the exception in all four places."
+    },
+    {
+      "id": "identity-keychain",
+      "kind": "guarantee",
+      "section": "at-rest",
+      "claim": "The identity key is wrapped with a key the OS keychain protects; a copied data folder can't pass for you.",
+      "copy": [
+        "locks your identity key with the system keychain",
+        "Your identity key is encrypted with a key that the operating system's keychain protects"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/main/identity-kek.js",
+          "has": "safeStorage.encryptString"
+        }
+      ]
+    },
+    {
+      "id": "linux-keyring-fallback",
+      "kind": "limitation",
+      "section": "at-rest",
+      "claim": "On Linux without a keyring service the identity key falls back to a fixed key.",
+      "copy": [
+        "On Linux without a keyring service"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/main/identity-kek.js",
+          "has": "setUsePlainTextEncryption(true)"
+        }
+      ]
+    },
+    {
+      "id": "files-not-encrypted",
+      "kind": "limitation",
+      "section": "at-rest",
+      "claim": "Mirall does not encrypt your files at rest; disk encryption protects them.",
+      "copy": [
+        "Your files are not encrypted by Mirall",
+        "Mirall encrypts its own records, not your files"
+      ],
+      "evidence": [
+        {
+          "manual": "Received chunks are written as plain bytes (transfer-manager.js) and shares are read in place. Playbook §6.4: never imply otherwise."
+        }
+      ]
+    },
+    {
+      "id": "backup-crypto",
+      "kind": "guarantee",
+      "section": "at-rest",
+      "claim": "Backups: XChaCha20-Poly1305, key from the passphrase via Argon2id, passphrase at least ten characters.",
+      "copy": [
+        "A backup is encrypted with XChaCha20-Poly1305",
+        "at least ten characters"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/core/identity-recovery.js",
+          "has": "ARGON2ID"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/storage/backup/repo-crypto.js",
+          "has": "xchacha20poly1305"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/contract/recovery-key.js",
+          "has": "RECOVERY_PASSPHRASE_MIN = 10"
+        }
+      ]
+    },
+    {
+      "id": "updates-signed",
+      "kind": "fact",
+      "section": "updates",
+      "claim": "Updates come over Mirall's peer-to-peer channel, signed with the release key; only newer versions are taken; the key holder can ship to every install.",
+      "copy": [
+        "Every update is signed with Mirall's release key",
+        "whoever holds that key can ship a new version to every installation"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/main/updater.js",
+          "has": "pear-runtime"
+        },
+        {
+          "manual": "Signature and version check live in pear-runtime-updater / hypercore. Re-read them when pear-runtime is bumped."
+        }
+      ]
+    },
+    {
+      "id": "update-choice",
+      "kind": "guarantee",
+      "section": "updates",
+      "claim": "Updates can be set to ask first; a .deb install doesn't update itself.",
+      "copy": [
+        "You can set Mirall to ask before it downloads an update",
+        "The .deb package doesn't update itself"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/main/update-policy.js",
+          "has": "notify"
+        },
+        {
+          "repo": "app",
+          "path": "src/main/install-kind.js",
+          "has": "return 'deb'"
+        }
+      ]
+    },
+    {
+      "id": "build-signing",
+      "kind": "fact",
+      "section": "updates",
+      "claim": "macOS signed and notarized; Windows MSIX signed; Linux AppImage and .deb unsigned.",
+      "copy": [
+        "signed and notarized by Apple",
+        "the MSIX package is signed with a code-signing certificate",
+        "the AppImage and the .deb package are not signed"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "forge.config.js",
+          "has": "osxNotarize"
+        },
+        {
+          "repo": "app",
+          "path": "README.md",
+          "has": "Certum"
+        },
+        {
+          "repo": "app",
+          "path": "README.md",
+          "has": "AppImage is unsigned"
+        }
+      ],
+      "improves": "Linux builds get signed: move them out of the limits."
+    },
+    {
+      "id": "electron-hardening",
+      "kind": "guarantee",
+      "section": "updates",
+      "claim": "Sandboxed renderer with context isolation; risky Electron fuses off.",
+      "copy": [
+        "The app's windows run sandboxed"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/main/window.js",
+          "has": "sandbox: true"
+        },
+        {
+          "repo": "app",
+          "path": "src/main/window.js",
+          "has": "contextIsolation: true"
+        },
+        {
+          "repo": "app",
+          "path": "forge.config.js",
+          "has": "[FuseV1Options.RunAsNode]: false"
+        }
+      ]
+    },
+    {
+      "id": "no-telemetry",
+      "kind": "guarantee",
+      "section": "at-a-glance",
+      "claim": "No account, analytics or crash reporting; Mirall sees only the update connection and feedback you send.",
+      "copy": [
+        "There is no account, no analytics and no crash reporting"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src",
+          "lacks": "crashReporter"
+        },
+        {
+          "repo": "app",
+          "path": "package.json",
+          "lacks": "sentry"
+        },
+        {
+          "repo": "app",
+          "path": "package.json",
+          "lacks": "posthog"
+        },
+        {
+          "manual": "Outbound HTTP from main and the worker should be only feedback.js and the managed console-request.js. Re-grep for fetch( / https.request in src/main and src/worker."
+        }
+      ]
+    },
+    {
+      "id": "dht-sees-topics",
+      "kind": "limitation",
+      "section": "at-a-glance",
+      "claim": "The public discovery network sees your IP and the identifiers spaces are announced under.",
+      "copy": [
+        "the identifiers your spaces are announced under"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/network/space-topics.js",
+          "has": "join"
+        },
+        {
+          "manual": "Spaces are announced under their raw topic (architecture §14). If the app starts announcing a derived topic, the wording can stay, but say so if the page ever gets more specific."
+        }
+      ]
+    },
+    {
+      "id": "managed-bundles",
+      "kind": "guarantee",
+      "section": "studios",
+      "claim": "Configurations are signed by the Console (key built into the app), sealed to license keys, and older ones refused.",
+      "copy": [
+        "signed by the Mirall Console, whose key is built into the app",
+        "A computer refuses a configuration that is older than the one it already has",
+        "signed and sealed to their license"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/managed/verify.js",
+          "has": "'rollback'"
+        },
+        {
+          "repo": "app",
+          "path": "src/shared/managed/verify.js",
+          "has": "crypto_box_seal"
+        }
+      ]
+    },
+    {
+      "id": "managed-gates",
+      "kind": "guarantee",
+      "section": "studios",
+      "claim": "Security settings can only be tightened, by both the Console and the app.",
+      "copy": [
+        "can only ever be made stricter"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/managed/catalog.js",
+          "has": "restrictive"
+        },
+        {
+          "repo": "console",
+          "path": "packages/core/configuration/resolve.ts",
+          "has": "gate_relaxed"
+        }
+      ]
+    },
+    {
+      "id": "managed-policy",
+      "kind": "limitation",
+      "section": "studios",
+      "claim": "Policy settings are honoured by the app, not enforced by cryptography.",
+      "copy": [
+        "are honoured by the app but not enforced by cryptography"
+      ],
+      "evidence": [
+        {
+          "repo": "console",
+          "path": "packages/core/configuration/catalog.ts",
+          "has": "policy: true"
+        }
+      ]
+    },
+    {
+      "id": "managed-locks",
+      "kind": "guarantee",
+      "section": "studios-marketing",
+      "claim": "Every value a profile sets is locked on the computer ('Set by <organization>').",
+      "copy": [
+        "Set it once, lock it everywhere"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/renderer/locales/en/common.json",
+          "has": "\"setBy\": \"Set by {{org}}\""
+        },
+        {
+          "repo": "app",
+          "path": "src/renderer/components/managed/ManagedField.tsx",
+          "has": "children({ locked: true"
+        }
+      ]
+    },
+    {
+      "id": "managed-leave",
+      "kind": "guarantee",
+      "section": "studios",
+      "claim": "The person can see what is managed and leave the organization.",
+      "copy": [
+        "and can leave the organization"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/renderer/screens/OrganizationScreen.tsx",
+          "has": "leave"
+        }
+      ]
+    },
+    {
+      "id": "managed-report",
+      "kind": "fact",
+      "section": "studios",
+      "claim": "A managed computer reports name, version, OS, settings in effect and backup state; never files, spaces or contacts.",
+      "copy": [
+        "A managed computer reports its name, Mirall version, operating system"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "src/shared/managed/upward.js",
+          "has": "hostnameLabel"
+        },
+        {
+          "manual": "Compare the report body built in src/shared/managed/upward.js with the list on the page and in privacy §7."
+        }
+      ]
+    },
+    {
+      "id": "studios-no-accounts",
+      "kind": "fact",
+      "section": "studios-marketing",
+      "claim": "No accounts on the computers; administrators sign in to the Console.",
+      "copy": [
+        "No accounts on any computer"
+      ],
+      "evidence": [
+        {
+          "manual": "People connect with an activation link (Studios docs: connect-to-an-organization). If the app ever asks people to sign in, change the chip."
+        }
+      ]
+    },
+    {
+      "id": "download-counter",
+      "kind": "fact",
+      "section": "privacy",
+      "claim": "The download counter records platform, release, country, client class and referrer host; no IP, no user agent; three months.",
+      "copy": [
+        "To count downloads, we record"
+      ],
+      "evidence": [
+        {
+          "repo": "cloudflare",
+          "path": "workers/downloads/src/index.js",
+          "has": "refererHost(request.headers.get('referer'))"
+        },
+        {
+          "repo": "cloudflare",
+          "path": "workers/downloads/src/index.js",
+          "has": "No IP and no full user agent"
+        }
+      ]
+    },
+    {
+      "id": "open-source",
+      "kind": "fact",
+      "section": "audits",
+      "claim": "The app's source is public under the AGPL-3.0.",
+      "copy": [
+        "Its source is public under the AGPL-3.0"
+      ],
+      "evidence": [
+        {
+          "repo": "app",
+          "path": "package.json",
+          "has": "\"license\": \"AGPL-3.0"
+        }
+      ]
+    },
+    {
+      "id": "no-audit",
+      "kind": "fact",
+      "section": "audits",
+      "claim": "No independent security audit yet.",
+      "copy": [
+        "Mirall has not had an independent security audit yet"
+      ],
+      "evidence": [
+        {
+          "manual": "Ask the user whether an audit or penetration test has happened since the last review."
+        }
+      ],
+      "improves": "An audit happens: name who, when, the scope, and link the report if it is public."
+    },
+    {
+      "id": "reporting-channels",
+      "kind": "fact",
+      "section": "report",
+      "claim": "Vulnerabilities go to GitHub private reporting first, then security@mirall.app.",
+      "copy": [
+        "security/advisories/new",
+        "security@mirall.app"
+      ],
+      "evidence": [
+        {
+          "github": "private-vulnerability-reporting",
+          "repo": "ok/mirall"
+        },
+        {
+          "repo": "app",
+          "ref": "origin/main",
+          "path": "SECURITY.md",
+          "has": "advisories/new"
+        }
+      ]
+    }
+  ]
+}
