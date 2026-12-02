@@ -33,7 +33,7 @@ export default function DocsHub() {
       seo={
         <Seo
           title="Mirall Documentation — Tutorials, Guides & Reference"
-          description="Everything about Mirall, organized the Diátaxis way: tutorials to get started, how-to guides for tasks, reference tables, and explanations of how it works."
+          description="Everything about Mirall: tutorials to get started, how-to guides for everyday tasks, reference tables, and explanations of how peer-to-peer transfer works."
           path="/docs"
           jsonLd={breadcrumbSchema([
             { name: 'Home', path: '/' },

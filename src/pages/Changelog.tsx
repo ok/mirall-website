@@ -29,7 +29,7 @@ export default function Changelog() {
       seo={
         <Seo
           title="Mirall Changelog — What's New"
-          description="Release notes for Mirall. Folder sharing and mirroring, on-demand sharing, per-folder storage, navigation, accessibility, and every user-facing change before it."
+          description="Release notes for every Mirall version: new features, changes and fixes to the peer-to-peer large file transfer app for macOS, Windows and Linux."
           path="/changelog"
           jsonLd={breadcrumbSchema([
             { name: 'Home', path: '/' },

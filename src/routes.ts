@@ -41,3 +41,13 @@ export const routes: RouteDef[] = [
   { path: '/studios/documentation/reference', load: () => import('./pages/studios-docs/Reference') },
   { path: '/studios/documentation/explanation', load: () => import('./pages/studios-docs/Explanation') },
 ]
+
+/**
+ * Every path no route above matches. Kept out of `routes` because it is not a page
+ * with an address: the prerender writes it to `dist/404.html`, which Vercel serves,
+ * with a 404 status, for any unknown URL.
+ */
+export const notFoundRoute: RouteDef = {
+  path: '*',
+  load: () => import('./pages/NotFound'),
+}

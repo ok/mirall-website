@@ -18,7 +18,7 @@ export default function Explanation() {
       seo={
         <Seo
           title="Mirall Explained — How Peer-to-Peer File Transfer Works"
-          description="Understand how Mirall works: the peer-to-peer model, end-to-end encryption, membership approval, sharing without a second copy, mirroring, and how Mirall uses your disk."
+          description="How Mirall works: the peer-to-peer model, end-to-end encryption, membership approval, sharing without a second copy, mirroring, and disk use."
           path="/docs/explanation"
           jsonLd={breadcrumbSchema([
             { name: 'Home', path: '/' },

@@ -35,8 +35,8 @@ export default function StudiosGuides() {
       header={studiosDocsHeader(t)}
       seo={
         <Seo
-          title="Mirall for Studios How-to Guides — Keys, Profiles & Computers"
-          description="Step-by-step recipes for the Mirall Console: invite members, issue and revoke license keys, publish settings to every install, use your relay, and check each computer."
+          title="Mirall for Studios How-to Guides — Keys & Profiles"
+          description="Step-by-step recipes for the Mirall Console: invite members, issue and revoke license keys, publish settings, use your relay, and check each computer."
           path={`${STUDIOS_DOCS}/guides`}
           jsonLd={[
             breadcrumbSchema(studiosDocsCrumbs({ name: 'How-to guides', path: `${STUDIOS_DOCS}/guides` })),
