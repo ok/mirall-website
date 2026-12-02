@@ -62,9 +62,12 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       Measured on slow 4G: Android 0.211 → 0.000, iPhone 0.171 → 0.000, narrow desktop
       0.143 → 0.006, Mac/Windows/Linux 0.099 → 0.010. An unrecognised computer (ChromeOS)
       goes 0.008 → 0.061, still "good": its empty slot collapses once detection gives up.
-- [ ] Layout shift on `/studios`: about 0.22 on slow 4G (Google's "good" is under 0.1), up
-      from ~0.15 when first measured, so something added since has made it worse. Seen as the
-      hero laid out piece by piece while the HTML streams in. Next to investigate.
+- [x] Layout shift on `/studios` (desktop): the hero's glow (`.st-hero::before`) sat at
+      `top: -20%`, a share of the hero's height, and the hero grows while its HTML streams
+      in, so the glow moved at every step. It is now anchored with `clamp()` in `vw` that
+      reproduces where it ended up. Slow 4G desktop: 0.18–0.24 → 0.015 (the score varied with
+      how the HTML happened to arrive, which is why it looked like a regression); phones were
+      already 0.
 - [x] Split the copy so a page ships only its own strings. `en.json` stays one file; the build
       cuts it into a core and seven parts (`src/i18n/copyParts.ts`), each route declares its
       parts in `src/routes.ts`, and they are preloaded with it. The prerender renders every
