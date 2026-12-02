@@ -614,6 +614,10 @@
       "previous": "Previous",
       "next": "Next"
     },
+    "sidebar": {
+      "showAll": "Show all {{count}}",
+      "showFewer": "Show fewer"
+    },
     "hub": {
       "label": "Documentation",
       "heading": "Mirall documentation",
@@ -2172,6 +2176,10 @@
     "label": "Changelog",
     "heading": "What's new",
     "intro": "Notable changes you'll notice as a user. Internal refactors and build-pipeline tweaks are intentionally left out.",
+    "feed": "Follow new releases with the Atom feed",
+    "released": "Released {{date}}",
+    "newer": "Newer release",
+    "older": "Older release",
     "releases": [
       {
         "version": "1.14.0",

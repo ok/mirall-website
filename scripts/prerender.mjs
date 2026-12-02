@@ -72,7 +72,7 @@ function stripShellMeta(html) {
 }
 
 const shell = stripShellMeta(await readFile(join(dist, 'index.html'), 'utf8'))
-const { render, renderWithCopy, routeCopy, pages, paths, notFoundPath } = await import(
+const { render, renderWithCopy, routeCopy, pages, paths, notFoundPath, feed } = await import(
   join(root, 'dist-ssr', 'entry-server.js'),
 )
 const failures = []
@@ -139,6 +139,11 @@ if (distinct.size !== titles.size) {
   )
   failures.push(`duplicate <title> across routes: ${dupes.map(([p]) => p).join(', ')}`)
 }
+
+// Written before the link check: the changelog links to it.
+await mkdir(join(dist, 'changelog'), { recursive: true })
+await writeFile(join(dist, 'changelog', 'feed.xml'), feed)
+console.log('  changelog/feed.xml')
 
 await checkLinks(bodies)
 

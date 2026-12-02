@@ -7,6 +7,7 @@ import { splitCopy, type CopyPart } from './i18n/copyParts'
 import { notFoundRoute, routes } from './routes'
 import { AppRoutes } from './App'
 import { articlePaths } from './components/docs/docSets'
+import { changelogFeed, releasePaths } from './lib/changelog'
 
 /**
  * Deliberately does not import `./i18n` — that module installs
@@ -41,15 +42,21 @@ export function render(path: string): string {
   )
 }
 
+const copy = resources.en.translation as Record<string, unknown>
+
 /**
  * Every page to write, and the route that renders it. Most routes are one page; a docs
- * article route is one page per article in the copy.
+ * article route is one page per article in the copy, and the release route one per release.
  */
 export const pages: Array<{ path: string; route: string }> = routes.flatMap((r) =>
-  r.articles
-    ? articlePaths(resources.en.translation as Record<string, unknown>, ...r.articles).map((path) => ({ path, route: r.path }))
-    : [{ path: r.path, route: r.path }],
+  (r.articles ? articlePaths(copy, ...r.articles) : r.releases ? releasePaths(copy) : [r.path]).map((path) => ({
+    path,
+    route: r.path,
+  })),
 )
+
+/** The changelog as an Atom feed; the prerender writes it to dist/changelog/feed.xml. */
+export const feed = changelogFeed(copy)
 
 export const paths = pages.map((p) => p.path)
 

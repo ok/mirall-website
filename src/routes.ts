@@ -22,6 +22,8 @@ export interface RouteDef {
    * every article in that set and section of the copy (articlePaths in docSets.ts).
    */
   articles?: [DocSetKey, DocSectionKey]
+  /** A route with a parameter, one page per release in the changelog (releasePaths in src/lib/changelog.ts). */
+  releases?: true
 }
 
 /**
@@ -42,6 +44,7 @@ export const routes: RouteDef[] = [
   { path: '/docs/reference/:id', load: () => import('./pages/docs/Article'), copy: ['docsReference'], articles: ['app', 'reference'] },
   { path: '/docs/explanation/:id', load: () => import('./pages/docs/Article'), copy: ['docsExplanation'], articles: ['app', 'explanation'] },
   { path: '/changelog', load: () => import('./pages/Changelog'), copy: ['changelog'] },
+  { path: '/changelog/:version', load: () => import('./pages/ChangelogRelease'), copy: ['changelog'], releases: true },
   { path: '/support', load: () => import('./pages/Support'), copy: ['support'] },
   { path: '/download', load: () => import('./pages/Download') },
   { path: '/preview', load: () => import('./pages/Preview') },
