@@ -50,15 +50,22 @@ alt text and dimensions on every image; open source (AGPL) is visible.
 
 ## Phase 2: engineering
 
-- Hydrate instead of re-rendering (`hydrateRoot`), resolve the route's lazy chunk before
-  hydrating, and `modulepreload` it from the prerendered HTML. Verify with Lighthouse
-  (CLS/LCP) and that `#anchor` deep links still scroll (playbook §2.5).
-- Split locale copy per route so a page ships only its own strings (`en.json` is ~330 KB).
-- Per-page Open Graph images (Studios, Download, Docs first).
-- `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
-- Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).
-- Stop relying on FAQ/HowTo markup for rich results (Google no longer shows them); keep it
-  only where it is harmless.
+- [x] Hydrate instead of re-rendering. `src/main.tsx` resolves the landing route's chunk
+      and calls `hydrateRoot`; `scripts/prerender.mjs` `modulepreload`s that chunk, and leaves
+      JSON-LD in the body where React hydrates it. Measured on slow 4G with a 4× slower CPU:
+      every page but Home used to go blank for 300–430 ms and reached LCP at 5–6.7 s; now none
+      goes blank, LCP is 1.6–2.3 s, there are no hydration errors, and the head carries one
+      `<title>` instead of two. `#anchor` deep links still scroll.
+- [ ] Layout shift on `/download` (≈0.08): the detected-platform button is inserted above the
+      platform list after load. Reserve its space, or move it where nothing sits below it.
+- [ ] Layout shift on `/studios` (≈0.15 on a slow connection): the hero is laid out piece by
+      piece while the HTML streams in. Smaller HTML (next item) helps; check with real-user data.
+- [ ] Split locale copy per route so a page ships only its own strings (`en.json` is ~330 KB).
+- [ ] Per-page Open Graph images (Studios, Download, Docs first).
+- [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
+- [ ] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).
+- [ ] Stop relying on FAQ/HowTo markup for rich results (Google no longer shows them); keep it
+      only where it is harmless.
 
 ## Phase 3: content investments (the growth levers)
 
