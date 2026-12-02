@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import Home from './pages/Home'
 import type { CopyPart } from './i18n/copyParts'
+import type { DocSectionKey, DocSetKey } from './components/docs/docSets'
 
 export interface RouteDef {
   path: string
@@ -16,6 +17,11 @@ export interface RouteDef {
    * with the route. The build fails if a page renders differently without them.
    */
   copy?: CopyPart[]
+  /**
+   * A route with a parameter, one page per docs article. The prerender writes a page for
+   * every article in that set and section of the copy (articlePaths in docSets.ts).
+   */
+  articles?: [DocSetKey, DocSectionKey]
 }
 
 /**
@@ -31,6 +37,10 @@ export const routes: RouteDef[] = [
   { path: '/docs/guides', load: () => import('./pages/docs/Guides'), copy: ['docsGuides'] },
   { path: '/docs/reference', load: () => import('./pages/docs/Reference'), copy: ['docsReference'] },
   { path: '/docs/explanation', load: () => import('./pages/docs/Explanation'), copy: ['docsExplanation'] },
+  { path: '/docs/tutorials/:id', load: () => import('./pages/docs/Article'), copy: ['docsTutorials'], articles: ['app', 'tutorials'] },
+  { path: '/docs/guides/:id', load: () => import('./pages/docs/Article'), copy: ['docsGuides'], articles: ['app', 'guides'] },
+  { path: '/docs/reference/:id', load: () => import('./pages/docs/Article'), copy: ['docsReference'], articles: ['app', 'reference'] },
+  { path: '/docs/explanation/:id', load: () => import('./pages/docs/Article'), copy: ['docsExplanation'], articles: ['app', 'explanation'] },
   { path: '/changelog', load: () => import('./pages/Changelog'), copy: ['changelog'] },
   { path: '/support', load: () => import('./pages/Support'), copy: ['support'] },
   { path: '/download', load: () => import('./pages/Download') },
@@ -47,6 +57,10 @@ export const routes: RouteDef[] = [
   { path: '/studios/documentation/guides', load: () => import('./pages/studios-docs/Guides'), copy: ['studiosDocs'] },
   { path: '/studios/documentation/reference', load: () => import('./pages/studios-docs/Reference'), copy: ['studiosDocs'] },
   { path: '/studios/documentation/explanation', load: () => import('./pages/studios-docs/Explanation'), copy: ['studiosDocs'] },
+  { path: '/studios/documentation/tutorials/:id', load: () => import('./pages/studios-docs/Article'), copy: ['studiosDocs'], articles: ['studios', 'tutorials'] },
+  { path: '/studios/documentation/guides/:id', load: () => import('./pages/studios-docs/Article'), copy: ['studiosDocs'], articles: ['studios', 'guides'] },
+  { path: '/studios/documentation/reference/:id', load: () => import('./pages/studios-docs/Article'), copy: ['studiosDocs'], articles: ['studios', 'reference'] },
+  { path: '/studios/documentation/explanation/:id', load: () => import('./pages/studios-docs/Article'), copy: ['studiosDocs'], articles: ['studios', 'explanation'] },
 ]
 
 /**
