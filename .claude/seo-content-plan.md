@@ -56,8 +56,12 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       every page but Home used to go blank for 300–430 ms and reached LCP at 5–6.7 s; now none
       goes blank, LCP is 1.6–2.3 s, there are no hydration errors, and the head carries one
       `<title>` instead of two. `#anchor` deep links still scroll.
-- [ ] Layout shift on `/download` (≈0.08): the detected-platform button is inserted above the
-      platform list after load. Reserve its space, or move it where nothing sits below it.
+- [x] Layout shift on `/download`: the detected-platform button (or, on a phone, the
+      send-to-a-computer panel) was inserted above the list after load. Every variant now
+      shares one reserved grid cell (`.dl-slot`) and the list is the same in every state.
+      Measured on slow 4G: Android 0.211 → 0.000, iPhone 0.171 → 0.000, narrow desktop
+      0.143 → 0.006, Mac/Windows/Linux 0.099 → 0.010. An unrecognised computer (ChromeOS)
+      goes 0.008 → 0.061, still "good": its empty slot collapses once detection gives up.
 - [ ] Layout shift on `/studios` (≈0.15 on a slow connection): the hero is laid out piece by
       piece while the HTML streams in. Smaller HTML (next item) helps; check with real-user data.
 - [ ] Split locale copy per route so a page ships only its own strings (`en.json` is ~330 KB).

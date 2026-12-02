@@ -135,6 +135,7 @@
     "title": "Download Mirall",
     "description": "Available for macOS, Windows, and Linux. Pick your platform and start moving data directly between devices in seconds. Once installed, Mirall keeps itself up to date — new versions arrive in the background.",
     "downloadFor": "Download for {{platform}}",
+    "allPlatforms": "All platforms",
     "otherPlatforms": "Other platforms",
     "anotherComputer": "Downloading for another computer?",
     "desktop": "Desktop app",
