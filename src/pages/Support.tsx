@@ -82,7 +82,7 @@ export default function Support() {
               </ol>
             </div>
 
-            <p className="text-on-surface-variant text-lg italic">{t('support.note')}</p>
+            <RichText text={t('support.note')} className="block text-on-surface-variant text-lg" />
           </div>
         </section>
 
