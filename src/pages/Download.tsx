@@ -28,7 +28,9 @@ const platforms: PlatformInfo[] = [
 
 export default function Download() {
   const { t } = useTranslation()
-  const [detected, setDetected] = useState<Platform | null>(null)
+  // undefined until detection has run: the prerendered page and the first client render
+  // know nothing about the visitor, so both leave the main action's slot empty.
+  const [detected, setDetected] = useState<Platform | null | undefined>(undefined)
   const handheld = useHandheld()
 
   useEffect(() => {
@@ -39,8 +41,8 @@ export default function Download() {
 
   // An iPad passes for a Mac, so a handheld never gets a platform of its own.
   const target = handheld ? null : detected
-  const detectedPlatform = platforms.find(p => p.key === target)
-  const otherPlatforms = platforms.filter(p => p.key !== target)
+  // A computer whose platform can't be told gets no main action, only the list.
+  const slotEmpty = !handheld && detected === null
 
   return (
     <>
@@ -66,40 +68,46 @@ export default function Download() {
             <p className="text-xl text-on-surface-variant leading-relaxed mb-8 max-w-2xl mx-auto">
               {t('download.description')}
             </p>
-            {/* A phone has no installer of its own, so it gets the link onto a computer
-                instead, and the full list follows for anyone who wants a file anyway. */}
-            {handheld && (
-              <div className="mb-16 max-w-lg mx-auto">
+            {/* The main action: a download for this computer's platform, or on a phone,
+                a way to send the link to a computer. Which one is only known after the
+                page loads, so every variant is rendered into one grid cell and the slot
+                takes the height of the tallest. Detection then only makes one visible,
+                and nothing below it moves (see .dl-slot in index.css). */}
+            <div className={`dl-slot mb-16${slotEmpty ? ' is-empty' : ''}`}>
+              {platforms.map(platform => {
+                const PlatformIcon = platform.Icon
+                return (
+                  <div
+                    key={platform.key}
+                    className={`dl-desktop${target === platform.key ? ' is-active' : ''}`}
+                    aria-hidden={target !== platform.key}
+                  >
+                    <a
+                      href={`/download/${platform.key}`}
+                      tabIndex={target === platform.key ? undefined : -1}
+                      className="inline-flex items-center gap-3 hero-gradient text-on-primary px-10 py-5 rounded-lg font-black text-lg ambient-shadow hover:scale-105 transition-transform"
+                    >
+                      <PlatformIcon size={32} weight="regular" />
+                      {t('download.downloadFor', { platform: t(platform.translationKey) })}
+                    </a>
+                    <RichText
+                      text={t(platform.installKey)}
+                      className="block text-sm text-on-surface-variant leading-relaxed mt-6 max-w-lg mx-auto"
+                    />
+                  </div>
+                )
+              })}
+              <div className={`dl-handheld max-w-lg mx-auto w-full${handheld ? ' is-active' : ''}`} aria-hidden={!handheld}>
                 <SendToComputer />
               </div>
-            )}
-            {detectedPlatform && (() => {
-              const DetectedIcon = detectedPlatform.Icon
-              return (
-                <div className="mb-16">
-                  <a
-                    href={`/download/${detectedPlatform.key}`}
-                    className="inline-flex items-center gap-3 hero-gradient text-on-primary px-10 py-5 rounded-lg font-black text-lg ambient-shadow hover:scale-105 transition-transform"
-                  >
-                    <DetectedIcon size={32} weight="regular" />
-                    {t('download.downloadFor', { platform: t(detectedPlatform.translationKey) })}
-                  </a>
-                  <RichText
-                    text={t(detectedPlatform.installKey)}
-                    className="block text-sm text-on-surface-variant leading-relaxed mt-6 max-w-lg mx-auto"
-                  />
-                </div>
-              )
-            })()}
+            </div>
 
-            <div className={target ? 'border-t border-outline-variant pt-12' : ''}>
-              {(target || handheld) && (
-                <p className="text-on-surface-variant font-semibold mb-8">
-                  {t(handheld ? 'download.anotherComputer' : 'download.otherPlatforms')}
-                </p>
-              )}
+            <div>
+              <p className="text-on-surface-variant font-semibold mb-8">
+                {t(handheld ? 'download.anotherComputer' : 'download.allPlatforms')}
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                {(target ? otherPlatforms : platforms).map(platform => {
+                {platforms.map(platform => {
                   const PlatformIcon = platform.Icon
                   return (
                     <a
