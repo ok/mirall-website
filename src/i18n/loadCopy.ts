@@ -5,7 +5,11 @@ import type { CopyPart } from './copyParts'
 // own chunk. The `satisfies` makes a part added to copyParts.ts a type error here
 // until it has a loader.
 const loaders = {
-  docs: () => import('virtual:copy/docs'),
+  docsHub: () => import('virtual:copy/docsHub'),
+  docsTutorials: () => import('virtual:copy/docsTutorials'),
+  docsGuides: () => import('virtual:copy/docsGuides'),
+  docsReference: () => import('virtual:copy/docsReference'),
+  docsExplanation: () => import('virtual:copy/docsExplanation'),
   changelog: () => import('virtual:copy/changelog'),
   support: () => import('virtual:copy/support'),
   privacy: () => import('virtual:copy/privacy'),
