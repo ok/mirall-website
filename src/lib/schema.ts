@@ -156,3 +156,27 @@ export function breadcrumbSchema(items: Array<{ name: string; path: string }>): 
     })),
   }
 }
+
+/** One release's notes: an article about a version of the app, dated the day it shipped. */
+export function releaseNotesSchema(release: { version: string; date: string }, description: string, path: string): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `Mirall ${release.version} release notes`,
+    description,
+    url: `${SITE_URL}${path}`,
+    datePublished: release.date,
+    dateModified: release.date,
+    inLanguage: 'en',
+    // Named here as well as by id: the Organization node itself is only on the home page.
+    author: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: SITE_NAME,
+      softwareVersion: release.version,
+      operatingSystem: 'macOS, Windows, Linux',
+      applicationCategory: 'BusinessApplication',
+    },
+  }
+}

@@ -90,8 +90,14 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       (`og-image.webp`) and one each for Download, Docs and Studios (`public/og/`) from one
       layout; `ogImageFor()` in `src/lib/schema.ts` picks a page's card by its section.
       Re-run the script when screenshots are re-shot, then bump `OG_VERSION`.
-- [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
-- [ ] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).
+- [x] One URL per release (`/changelog/1-14-0`, dots as hyphens so a static host reads the
+      last segment as a folder, not a file), each with `TechArticle` markup dated the release
+      day, and an Atom feed at `/changelog/feed.xml`, linked from every page's `<head>`.
+      `/changelog` keeps every release in full and its `#v1.14.0` anchors.
+- [ ] `dateModified` on the docs articles. The release pages carry their date; the articles
+      have none to give yet (the sitemap's `<lastmod>` is the honest one).
+- [x] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`,
+      `X-Frame-Options`, `Permissions-Policy`) in `vercel.json`.
 - [ ] Stop relying on FAQ/HowTo markup for rich results (Google no longer shows them); keep it
       only where it is harmless.
 

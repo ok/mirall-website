@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import Navbar, { type NavItem } from '../Navbar'
@@ -29,6 +29,11 @@ interface DocsLayoutProps {
    * such as the articles of a section. `current` marks the page being read.
    */
   sections?: Array<{ id: string; label: string; to?: string; current?: boolean }>
+  /**
+   * Show only the first this-many sub-links, with a button for the rest; for a long list
+   * such as the changelog's releases. Open from the start when the current one is past them.
+   */
+  collapseAfter?: number
   seo: React.ReactNode
   children: React.ReactNode
   /**
@@ -43,6 +48,7 @@ interface DocsLayoutProps {
 export default function DocsLayout({
   active,
   sections = [],
+  collapseAfter,
   seo,
   children,
   nav = NAV,
@@ -51,6 +57,14 @@ export default function DocsLayout({
 }: DocsLayoutProps) {
   const { t } = useTranslation()
   const { hash } = useLocation()
+  const [expanded, setExpanded] = useState(false)
+  const listId = useId()
+  const currentIndex = sections.findIndex((s) => s.current)
+  const collapsible = collapseAfter !== undefined && sections.length > collapseAfter
+  // The page being read is never hidden: past the cut, the list stays open, with no button.
+  const pinnedOpen = collapsible && currentIndex >= collapseAfter
+  const open = !collapsible || pinnedOpen || expanded
+  const shown = open ? sections : sections.slice(0, collapseAfter)
 
   // react-router does not scroll to #hash targets on navigation; do it here so
   // cross-page "Related" and "Popular" deep links land on the right section.
@@ -89,32 +103,45 @@ export default function DocsLayout({
                           {t(entry.labelKey)}
                         </Link>
                         {isActive && sections.length > 0 && (
-                          <ul className="mt-1 mb-2 ml-3 border-l border-outline-variant/30 space-y-0.5">
-                            {sections.map((s) => (
-                              <li key={s.id}>
-                                {s.to ? (
-                                  <Link
-                                    to={s.to}
-                                    aria-current={s.current ? 'page' : undefined}
-                                    className={
-                                      s.current
-                                        ? 'block py-1.5 pl-4 -ml-px border-l border-primary text-primary font-semibold'
-                                        : 'block py-1.5 pl-4 -ml-px border-l border-transparent text-on-surface-variant hover:text-primary hover:border-primary transition-colors'
-                                    }
-                                  >
-                                    {s.label}
-                                  </Link>
-                                ) : (
-                                  <a
-                                    href={`#${s.id}`}
-                                    className="block py-1.5 pl-4 -ml-px border-l border-transparent text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
-                                  >
-                                    {s.label}
-                                  </a>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
+                          <>
+                            <ul id={listId} className="mt-1 mb-2 ml-3 border-l border-outline-variant/30 space-y-0.5">
+                              {shown.map((s) => (
+                                <li key={s.id}>
+                                  {s.to ? (
+                                    <Link
+                                      to={s.to}
+                                      aria-current={s.current ? 'page' : undefined}
+                                      className={
+                                        s.current
+                                          ? 'block py-1.5 pl-4 -ml-px border-l border-primary text-primary font-semibold'
+                                          : 'block py-1.5 pl-4 -ml-px border-l border-transparent text-on-surface-variant hover:text-primary hover:border-primary transition-colors'
+                                      }
+                                    >
+                                      {s.label}
+                                    </Link>
+                                  ) : (
+                                    <a
+                                      href={`#${s.id}`}
+                                      className="block py-1.5 pl-4 -ml-px border-l border-transparent text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                                    >
+                                      {s.label}
+                                    </a>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                            {collapsible && !pinnedOpen && (
+                              <button
+                                type="button"
+                                aria-expanded={open}
+                                aria-controls={listId}
+                                onClick={() => setExpanded(!open)}
+                                className="mb-2 ml-3 pl-4 py-1.5 text-sm font-semibold text-primary hover:text-emerald-500 transition-colors"
+                              >
+                                {open ? t('docs.sidebar.showFewer') : t('docs.sidebar.showAll', { count: sections.length })}
+                              </button>
+                            )}
+                          </>
                         )}
                       </li>
                     )

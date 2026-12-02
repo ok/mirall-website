@@ -64,6 +64,7 @@ The app repo's `mirall-app` must be on the code that will ship and **up to date*
 /docs/explanation      Explanation (the "why": p2p, privacy & approval, sharing in place, mirroring, storage)
 /docs/<section>/<id>   One page per article, for every section above
 /changelog             Release notes (mirrored from mirall-app/CHANGELOG.md)
+/changelog/<x-y-z>     One page per release (1.14.0 → 1-14-0); feed at /changelog/feed.xml
 ```
 
 The Mirall for Studios docs (`/studios/documentation`, §9) have the same shape.
@@ -228,6 +229,8 @@ In `src/i18n/locales/en.json`: add/remove/re-home per §2.3 and §3.1. Keep pros
 ### 3.4 Update the changelog
 
 Mirror the new `CHANGELOG.md` entry into `changelog.releases[0]` (newest first), preserving the `Added/Security/Changed/Fixed` structure and the `**bold lead.**` style. Section headings render generically, so any heading works.
+
+That one entry is all there is to do: the build gives the release its own page (`/changelog/1-15-0`), adds it to the sitemap and the Atom feed, and writes its meta description from the bold leads, as many as fit in 160 characters. So write each lead as the change in one sentence; it is what a search result shows. The `date` is the release day, as `YYYY-MM-DD`: the page, its structured data and the feed are dated from it.
 
 ### 3.5 Capture screenshots — §4.
 
