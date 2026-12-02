@@ -1,5 +1,5 @@
 import { stripLinks } from './inline'
-import { GITHUB_URL, INSTAGRAM_URL, X_URL, YOUTUBE_URL } from './links'
+import { FACEBOOK_URL, GITHUB_URL, INSTAGRAM_URL, X_URL, YOUTUBE_URL } from './links'
 
 export const SITE_URL = 'https://mirall.app'
 export const SITE_NAME = 'Mirall'
@@ -39,7 +39,7 @@ export function organizationSchema(): JsonLd {
     // sameAs gets stronger with each corroborating profile: add them here as they
     // exist (Mastodon, LinkedIn, Wikidata, a package registry listing). The social
     // profiles are the ones the footer links to, from ./links.
-    sameAs: [GITHUB_URL, YOUTUBE_URL, INSTAGRAM_URL, X_URL],
+    sameAs: [GITHUB_URL, YOUTUBE_URL, INSTAGRAM_URL, FACEBOOK_URL, X_URL],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Berlin',
