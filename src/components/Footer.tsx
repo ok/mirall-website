@@ -62,6 +62,7 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
           <ul className="space-y-3 font-body text-sm">
             <li><Link className={`${c.link} transition-all`} to="/docs">{t('footer.resources.docs')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/support">{t('footer.resources.support')}</Link></li>
+            <li><Link className={`${c.link} transition-all`} to="/security">{t('footer.resources.security')}</Link></li>
           </ul>
         </div>
         <div>

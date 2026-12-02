@@ -48,7 +48,7 @@
     },
     "encrypted": {
       "title": "Encrypted by Default",
-      "description": "Every connection between devices is end-to-end encrypted, with no keys to manage. On your device, Mirall encrypts its own records — which spaces you're in, who's in them, and what you share — and keeps your identity key in the system keychain, so a stolen laptop reveals none of it."
+      "description": "Every connection between devices is end-to-end encrypted, with no keys to manage. On your device, Mirall encrypts its own records — your spaces, your downloads, your activity — and locks your identity key with the system keychain, so a copy of Mirall's data can't pass for you."
     }
   },
   "howItWorks": {
@@ -94,7 +94,7 @@
       },
       {
         "question": "Is it really encrypted?",
-        "answer": "Yes. Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces — and since no server ever holds your files, there's no central store of them to breach. On your own device, Mirall's records are encrypted at rest and your identity key is wrapped using your operating system's keychain, so copying Mirall's data folder gives up neither."
+        "answer": "Yes. Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces — and since no server ever holds your files, there's no central store of them to breach. On your own device, Mirall's records are encrypted at rest and your identity key is wrapped using your operating system's keychain, so copying Mirall's data folder gives up neither. Your profile is the exception: your name, your picture and the names of the folders you share are stored as the members of your spaces receive them, unencrypted."
       },
       {
         "question": "What if my computer is lost or replaced?",
@@ -203,7 +203,8 @@
     "resources": {
       "title": "Resources",
       "docs": "Documentation",
-      "support": "Support"
+      "support": "Support",
+      "security": "Security"
     },
     "legal": {
       "title": "Legal",
@@ -286,7 +287,7 @@
         "title": "Working on your own?",
         "link": "Get the free desktop app"
       },
-      "facts": ["No cloud storage", "No accounts", "Encrypted end to end", "Computer to computer", "macOS · Windows · Linux"],
+      "facts": ["No cloud storage", "No accounts on any computer", "Encrypted end to end", "Computer to computer", "macOS · Windows · Linux"],
       "imageAlt": "The Mirall app showing the Northlight · Ep 104 space: two shared folders, one of them mirrored, three shared files with one downloading, a drop zone and five members"
     },
     "replaces": {
@@ -1365,7 +1366,7 @@
               "title": "Connect through a relay",
               "intro": "Some networks — office Wi-Fi, a hotel, a mobile carrier — stop two devices reaching each other, and a space simply never syncs. A relay forwards the connection for you, without being able to read what crosses it.",
               "blocks": [
-                { "type": "p", "text": "Mirall runs no relay of its own. A relay is something you run, or something someone you know runs and lets you into — so you either paste a key you were given, or an invite from whoever runs it." },
+                { "type": "p", "text": "Mirall runs no relay for its users. A relay is something you run, or something someone you know runs and lets you into — so you either paste a key you were given, or an invite from whoever runs it." },
                 { "type": "subheading", "text": "Add one" },
                 { "type": "steps", "items": [
                   { "text": "Open **Settings → Network** and find **Relay**. With nothing configured it reads **No relay configured**; click **Add relay**." },
@@ -1984,8 +1985,9 @@
             { "type": "p", "text": "A space's contents are protected by a key of their own. That key is handed to you only once an existing member approves your request to join. Reaching a space, or holding a link to it, is therefore not the same as being able to read what's shared in it — a pending member is outside the door, not merely unlisted." },
             { "type": "p", "text": "Every space Mirall creates or joins works this way, without exception. A space made before that became true can't be brought up to it: the key would have to be minted by whoever created the space and handed out to every member again, which is a coordinated change across everyone's devices rather than something your own copy can do. Such a space is marked **Unsupported** rather than left half-working." },
             { "type": "subheading", "text": "Your device at rest" },
-            { "type": "p", "text": "Mirall's local bookkeeping — your list of spaces, mirrored folders, downloads, and similar details — is encrypted on your device with a key tied to your identity. Your identity itself is a signing key, wrapped using your operating system's secure keychain. Copying Mirall's data folder off your machine gives up neither your records nor your identity. If that keychain changes underneath Mirall — after a reset or on a new user account — Mirall can't unlock your identity and offers to restore it from your backup." },
+            { "type": "p", "text": "Mirall's local bookkeeping — your list of spaces, mirrored folders, downloads, and similar details — is encrypted on your device with a key tied to your identity. Your identity itself is a signing key, wrapped using your operating system's secure keychain. Copying Mirall's data folder off your machine gives up neither your records nor your identity. On Linux this needs a keyring service such as GNOME Keyring or KWallet; on a desktop without one, the identity key is wrapped with a fixed key instead, and what protects it is your disk encryption. If that keychain changes underneath Mirall — after a reset or on a new user account — Mirall can't unlock your identity and offers to restore it from your backup." },
             { "type": "p", "text": "The activity log is part of that bookkeeping: it's encrypted the same way, and it is never replicated to anyone. The only way an event leaves your device is if you export the log yourself." },
+            { "type": "p", "text": "Your profile is not bookkeeping, and it is not encrypted. It is what the members of your spaces read from you: your display name and avatar, the names of the folders you share, the people you approved, and the invite links you made. They receive it as it is stored, so someone with a copy of Mirall's data folder can read it too. Your files, the names of your spaces and your activity are not in it." },
             { "type": "subheading", "text": "Unfriendly peers" },
             { "type": "p", "text": "Because peers talk to each other directly, Mirall assumes some of them may misbehave. Connection rate limits, size caps, and a firewall for badly-behaved peers keep a flood of requests or oversized data from exhausting your memory or CPU. Oversized avatars and over-long display names sent by a peer are rejected rather than rendered." },
             { "type": "p", "text": "Your profile — display name and avatar — and the lists of what you share go only to the members of your spaces. Someone who reaches your device without being admitted to a space gets neither." }
@@ -2051,8 +2053,8 @@
             { "type": "p", "text": "A relay is a third machine with an address both sides can reach. When the direct path cannot be made, each device connects out to the relay instead and the relay forwards the bytes between them. The connection is slower and it costs somebody bandwidth, but it exists." },
             { "type": "subheading", "text": "Blind, and what that does and doesn't mean" },
             { "type": "p", "text": "The relays Mirall uses are **blind**. The two devices run their own end-to-end encryption over the relayed connection, so the relay never holds a session key and has nothing to decrypt with. It cannot see your files, their names, the folders they sit in, which spaces you are in, or who the people on either end are in Mirall's terms." },
-            { "type": "p", "text": "What it can see is what any machine in the middle sees: the addresses of both ends, the keys they present to each other, when they talk, and how much crosses. Blind to content is not blind to metadata. That is not a flaw waiting to be fixed — it is what forwarding traffic means — so the question worth asking is not whether a relay can be trusted with your files, but whose machine it is." },
-            { "type": "p", "text": "Which is why Mirall operates no relay of its own and ships no default. There is no relay you fall back to without having chosen it. A relay is something you run, or something someone you know runs and lets you into." },
+            { "type": "p", "text": "What it can see is what any machine in the middle sees: the addresses of both ends, the key each end presents to the relay, when they talk, and how much crosses. Blind to content is not blind to metadata. That is not a flaw waiting to be fixed — it is what forwarding traffic means — so the question worth asking is not whether a relay can be trusted with your files, but whose machine it is." },
+            { "type": "p", "text": "Which is why Mirall runs no relay for its users and ships no default. There is no relay you fall back to without having chosen it. A relay is something you run, or something someone you know runs and lets you into." },
             { "type": "subheading", "text": "Open and private" },
             { "type": "p", "text": "An **open relay** admits anyone holding its key, and that key can be passed on. It is the shape of a relay run for a group whose membership nobody needs to police." },
             { "type": "p", "text": "A **private relay** admits only the people its operator has minted an invite for, and that invite can be revoked. The invite also carries a lasting identity for your device on that relay, which is the difference that matters: an open relay sees a key that changes every time Mirall starts, a private one sees the same member every time." },
@@ -2911,10 +2913,104 @@
       }
     ]
   },
+  "security": {
+    "label": "Security",
+    "title": "How Mirall protects your files",
+    "intro": "What is protected, what isn't, and what each party along the way can see. Mirall's source code is public, so every statement on this page can be checked against it.",
+    "sections": [
+      {
+        "id": "at-a-glance",
+        "title": "Who can see what",
+        "blocks": [
+          {"type": "p", "text": "Mirall has no server that holds your files. They move directly between the computers of the people you share with, so what matters is what each party along the way can see."},
+          {"type": "p", "text": "**The members of your spaces** see the files you share with them, once they download them, and your profile: display name, avatar, the names of the folders you share, and whom you approved. They can't see the files in spaces they aren't in."},
+          {"type": "p", "text": "**A relay**, if a connection needs one, sees the addresses of both computers, when they talk, how much crosses, and the key each end presents to it. It can't see your files, their names, your spaces, or who either end is in Mirall."},
+          {"type": "p", "text": "**The discovery network**, public nodes Mirall doesn't run, sees your IP address and the identifiers your spaces are announced under. Nothing inside a space."},
+          {"type": "p", "text": "**Mirall** sees your IP address and a key that changes every launch, when your app connects to look for updates, and feedback, only when you send it. Never your files, your spaces or the people you share with. There is no account, no analytics and no crash reporting."},
+          {"type": "p", "text": "**Your organization**, on a computer it manages, sees the computer's name, its Mirall version and operating system, which managed settings are in effect, and whether its backup works. Never your files, your spaces or the people you share with."}
+        ]
+      },
+      {
+        "id": "in-transit",
+        "title": "On the way between computers",
+        "blocks": [
+          {"type": "p", "text": "Every connection is encrypted end to end between the two computers, with the Noise protocol (the IK handshake, Ed25519 keys) and then XChaCha20-Poly1305. A relay forwards that encrypted stream without ever holding a key to it. [Relays, and what they can see](/docs/explanation#relays) explains what that does and doesn't hide."},
+          {"type": "p", "text": "Before two computers exchange anything about a space, each proves who it is: messages about membership carry a signature by the person's identity key, bound to that one connection. Files are served only to approved members of a space that holds them, and a refusal looks the same as a file that isn't there."},
+          {"type": "p", "text": "Every chunk of a file is checked against its BLAKE2b-256 hash as it arrives, and the finished file against the hash its owner published. The **Verified** mark next to a file means exactly that: it matches what the person who shared it published."}
+        ]
+      },
+      {
+        "id": "getting-in",
+        "title": "Who gets into a space",
+        "blocks": [
+          {"type": "p", "text": "A space is reached through an invite link. Anyone holding a live link can ask to join, so pass it on through a channel you trust. Asking is not getting in: a space's contents are encrypted with a key of its own, and that key is handed over, sealed to the newcomer's identity, only once an existing member approves them. A link stops working at the expiry its creator chose."},
+          {"type": "p", "text": "**Auto-approve** skips that review: with it switched on, anyone holding the link is let in. Any member of a space can approve a request. [Membership & approval](/docs/explanation#membership-approval) covers the model in full."}
+        ]
+      },
+      {
+        "id": "at-rest",
+        "title": "On your computer",
+        "blocks": [
+          {"type": "p", "text": "Mirall encrypts its own records: your spaces and their members, your downloads, the folders you mirror, and the activity log, which never leaves your computer unless you export it. Your identity key is encrypted with a key that the operating system's keychain protects, so a copy of Mirall's data folder can't be used to pass for you."},
+          {"type": "p", "text": "**Your files are not encrypted by Mirall.** What you share stays where it is on your disk, and what you download or mirror arrives as ordinary files. On a lost or stolen computer, what protects them is your operating system's disk encryption."},
+          {"type": "p", "text": "**Your profile is not encrypted either**, because the members of your spaces read it from you: your display name and avatar, the names of the folders you share, whom you approved and the invite links you made."},
+          {"type": "p", "text": "**On Linux without a keyring service** such as GNOME Keyring or KWallet, the identity key can only be wrapped with a fixed key, so disk encryption is what protects it. The **Profile** page shows which protection your computer has."},
+          {"type": "p", "text": "A backup is encrypted with XChaCha20-Poly1305. Its key is derived from your passphrase with Argon2id, and a passphrase must be at least ten characters. The backup folder together with the passphrase restores your whole identity, so keep the passphrase somewhere other than next to the backup."}
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "Updates and builds",
+        "blocks": [
+          {"type": "p", "text": "Mirall updates itself over its own peer-to-peer channel. Every update is signed with Mirall's release key, and the app only ever moves to a newer version. As with any app that updates itself, whoever holds that key can ship a new version to every installation. You can set Mirall to ask before it downloads an update."},
+          {"type": "p", "text": "**macOS:** signed and notarized by Apple."},
+          {"type": "p", "text": "**Windows:** the MSIX package is signed with a code-signing certificate."},
+          {"type": "p", "text": "**Linux:** the AppImage and the .deb package are not signed. The .deb package doesn't update itself."},
+          {"type": "p", "text": "The app's windows run sandboxed, with no access to Node.js from the page, and the build switches off Electron features an attacker could use to run code through the app."}
+        ]
+      },
+      {
+        "id": "studios",
+        "title": "Computers an organization manages",
+        "blocks": [
+          {"type": "p", "text": "With [Mirall for Studios](/studios), an organization can manage some settings on the computers it looks after. Each configuration it publishes is signed by the Mirall Console, whose key is built into the app, and encrypted so that only the computers holding the license keys it was published to can read it. A computer refuses a configuration that is older than the one it already has."},
+          {"type": "p", "text": "Settings come in two kinds. **Security** settings, such as requiring the activity log or a backup, can only ever be made stricter: the Console refuses to relax one, and so does the app. **Policy** settings, such as the relay, are honoured by the app but not enforced by cryptography, so a modified copy of Mirall could ignore them. The person at the computer can always see what is managed, and can leave the organization, which hands their settings back to them."},
+          {"type": "p", "text": "A managed computer reports its name, Mirall version, operating system, the settings in effect and whether its backup works. Never its files, its spaces, or who it shares with. The [privacy policy](/privacy#managed) has the details."}
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Limits worth knowing",
+        "blocks": [
+          {"type": "p", "text": "**Both computers have to be online.** No server keeps a copy, so a file is only available while the person who shared it is."},
+          {"type": "p", "text": "**On a direct connection, the other computer sees your IP address.** A relay carries a connection only when a direct one can't be made, so using one doesn't guarantee your address stays hidden."},
+          {"type": "p", "text": "**Nobody can be removed from a space.** People leave on their own, and a space's key is never replaced. If someone should no longer see what a space shares, create a new space without them."},
+          {"type": "p", "text": "**Whoever holds an invite link can ask to join until it expires**, and gets straight in if the space auto-approves."}
+        ]
+      },
+      {
+        "id": "audits",
+        "title": "Audits and source code",
+        "blocks": [
+          {"type": "p", "text": "Mirall has not had an independent security audit yet. Its source is public under the AGPL-3.0 in the [Mirall repository on GitHub](https://github.com/ok/mirall), so everything on this page can be checked against the code."}
+        ]
+      },
+      {
+        "id": "report",
+        "title": "Reporting a vulnerability",
+        "blocks": [
+          {"type": "p", "text": "Please don't report a security problem in a public issue. Report it privately instead:"},
+          {"type": "p", "text": "[Report a vulnerability on GitHub](https://github.com/ok/mirall/security/advisories/new), preferred. The report stays private between you and us."},
+          {"type": "p", "text": "Email **security@mirall.app**, if you don't use GitHub."},
+          {"type": "p", "text": "Tell us what you found, how to reproduce it, and which Mirall version and operating system you used. Only the latest release is supported, so check the problem is still there after updating. The [security policy](https://github.com/ok/mirall/security/policy) has the details. This site's [security.txt](/.well-known/security.txt) lists the same contacts."}
+        ]
+      }
+    ]
+  },
   "privacy": {
     "label": "Legal",
     "title": "Privacy Policy",
-    "updated": "Last updated: November 30, 2026",
+    "updated": "Last updated: December 2, 2026",
     "intro": "Mirall is built so that we don't have your data — not as a promise, but as an architecture. Your files never pass through a server we control, because there is no such server. This policy sets out precisely what stays on your device, what necessarily leaves it, and the few cases where you choose to send something to us.",
     "sections": [
       {
@@ -2972,7 +3068,7 @@
           { "type": "subheading", "text": "4.1 Your files" },
           { "type": "p", "text": "They stay exactly where they are. Sharing a file doesn't move it, copy it, or import it into Mirall. Files you download from others are ordinary files, in the download folder you chose." },
           { "type": "subheading", "text": "4.2 Mirall's own records" },
-          { "type": "p", "text": "Mirall keeps a record of your spaces, their members, the folders you mirror, and your transfers. That record is encrypted at rest with a key tied to your identity, so copying Mirall's data folder off your machine doesn't reveal it." },
+          { "type": "p", "text": "Mirall keeps a record of your spaces, their members, the folders you mirror, and your transfers. That record is encrypted at rest with a key tied to your identity, so copying Mirall's data folder off your machine doesn't reveal it. Your profile ([2.2](/privacy#leaves-device)) is the exception: your display name, avatar, the names of the folders you share, and whom you approved into a space are stored as the members of your spaces receive them, unencrypted." },
           { "type": "subheading", "text": "4.3 The Activity Log" },
           { "type": "p", "text": "Mirall keeps a log of what happens in your spaces and on this device's connection: who joined, left or was approved; which files and folders were shared, downloaded or mirrored, and by whom; requests Mirall refused; and when this device or a member went offline, came back, or connected through a relay. Each entry records the people involved, by name and identity key, the names of the space, file or folder, and when it happened." },
           { "type": "p", "text": "The log stays on this device. It is never sent to other members or to us, and it is encrypted at rest along with Mirall's other records. Recording is on by default, and entries are deleted automatically after 90 days. **Settings → Activity Log** lets you turn recording off, keep entries for a different length of time, export the log to a file, or delete it." },
@@ -3000,11 +3096,11 @@
         "title": "6. This website",
         "blocks": [
           { "type": "subheading", "text": "6.1 Hosting" },
-          { "type": "p", "text": "mirall.app is hosted by Vercel. As any web host must, Vercel processes what is needed to serve you a page — your IP address, your browser's user agent, and the page you asked for — and holds it in short-lived operational logs. We don't combine it with anything else, and we don't use it to build a picture of you." },
+          { "type": "p", "text": "mirall.app is hosted by Vercel, and every request reaches it through Cloudflare, which runs the network in front of this domain. As any web host must, both process what is needed to serve you a page — your IP address, your browser's user agent, and the page you asked for — and holds it in short-lived operational logs. We don't combine it with anything else, and we don't use it to build a picture of you." },
           { "type": "subheading", "text": "6.2 Downloading the app" },
-          { "type": "p", "text": "The installers are not served from this site. A download button sends you to `dl.mirall.app`, our release storage at Cloudflare, which — as any file host must — sees your IP address in order to hand you the file. We keep nothing else about the download, and we don't tie it to anything." },
+          { "type": "p", "text": "The installers are not served from this site. A download button goes through a small service of ours at Cloudflare, which counts the download and sends you on to `dl.mirall.app`, our release storage there. As any file host must, both see your IP address in order to hand you the file. To count downloads, we record the platform and release you picked, your country, whether the request came from a browser, a command-line tool or an automated client, and the host name of the site that linked you there, if any. We record no IP address and no browser details, set no cookie, and tie a count to nothing else. Cloudflare keeps the counts for three months." },
           { "type": "subheading", "text": "6.3 No analytics, no cookies" },
-          { "type": "p", "text": "This site runs no analytics, no tracking pixels, and no third-party scripts. Fonts, images and code are all served from this domain, so reading these pages causes your browser to contact nobody else. We set no cookies." },
+          { "type": "p", "text": "Its pages run no analytics, no tracking pixels, and no third-party scripts. Fonts, images and code are all served from this domain, so reading these pages causes your browser to contact nobody else. We set no cookies." },
           { "type": "p", "text": "Your browser does keep one value in its local storage, remembering which language you last read the site in. It never leaves your browser, and you can clear it from your browser's settings at any time." },
           { "type": "subheading", "text": "6.4 Asking to join the studios beta" },
           { "type": "p", "text": "The form at the end of [Mirall for Studios](/studios) sends us what you fill in, and only when you press **Request beta access**. It goes to `api.mirall.app`, our gateway at Cloudflare, which passes it on to the Console ([section 7](/privacy#console)). We store:" },

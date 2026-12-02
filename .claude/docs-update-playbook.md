@@ -76,7 +76,7 @@ Source files:
 
 All copy is data. Top-level relevant namespaces: `docs.*` and `changelog.*`.
 
-**`en.json` is one file to edit but several to download.** At build time it is cut into a small core every page loads and one chunk per part — `docs`, `changelog`, `support`, `privacy`, `impressum`, `studios`, `studiosDocs` — defined in `src/i18n/copyParts.ts`. A route names the parts it renders in `src/routes.ts` (`copy: ['docs']`). Adding docs content needs none of this. It matters when you add a **page** (declare its parts), or make a component on one page show a string from another page's part (keep that key in the core with `keep`). Get it wrong and the build says so: the prerender renders every route again with only the copy it declares and fails on any difference, naming the route.
+**`en.json` is one file to edit but several to download.** At build time it is cut into a small core every page loads and one chunk per part — one per app docs section (`docsHub`, `docsTutorials`, `docsGuides`, `docsReference`, `docsExplanation`), then `changelog`, `support`, `privacy`, `impressum`, `studios`, `studiosDocs` — defined in `src/i18n/copyParts.ts`. A route names the parts it renders in `src/routes.ts` (`copy: ['docsGuides']`). Adding docs content needs none of this, as long as it stays inside its section: a string one docs page shows from another section's part is the case below. It matters when you add a **page** (declare its parts), or make a component on one page show a string from another page's part (keep that key in the core with `keep`). Get it wrong and the build says so: the prerender renders every route again with only the copy it declares and fails on any difference, naming the route.
 
 - `docs.hub` → `{ label, heading, intro, cards[], popular[] }`
 - `docs.tutorials` → `{ label, heading, intro, items: DocItem[] }`
@@ -470,6 +470,8 @@ Homepage copy is the easiest place to ship a lie, because nothing type-checks it
 **A cautionary tale about how to read that source, because it burned me.** Those two files discuss a "1.1 TB file" throwing `BAD_ARGUMENT` and a "1.25 TB file" dropping the connection — and I cited them as a *live ~1.1 TB ceiling* on the homepage. They are the opposite: they are **descriptions of upstream bugs that Mirall fixed**, and the TB figures are the illustrative file sizes that used to break. `PROVENANCE.md` is a changelog of divergences *from* upstream, so almost every limit it names is one that no longer applies.
 
 > **Read a limit's tense before you quote it.** A number in a comment or a provenance note is as likely to be a fixed bug as a live constraint. Find the code that *enforces* it — a real cap is a guard that throws, not a paragraph that explains why one used to.
+
+**`/security` is made of these claims.** `security` in `en.json` states ciphers, what each party sees, how updates and builds are signed, and the limits (no member removal, no key rotation, Linux unsigned, no audit yet). Re-check it against the release every time, like the homepage: a release that adds member removal or an audit makes the page wrong in the other direction.
 
 Before writing any capability claim, confirm it in `mirall-app/src/` (see §3.1). If you cannot find it in the source, it does not go on the homepage — and if you find it in a comment, confirm it's still true in the code.
 

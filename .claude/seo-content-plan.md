@@ -100,7 +100,8 @@ alt text and dimensions on every image; open source (AGPL) is visible.
 1. **One URL per doc article** for the app docs and the Studios docs, each with its own
    title, description and breadcrumb; redirect old anchors. The anchors the desktop app
    deep-links to (playbook §2.5) must keep working — land the app-side change first.
-2. **`/security` page:** the protocol stack, threat model, what relays and servers can and
+2. ~~**`/security` page:**~~ Done (`security` in `en.json`, linked from the footer and
+   `security.txt`). Kept current per release through the playbook's §6.4 note. Originally: the protocol stack, threat model, what relays and servers can and
    cannot see, what is and is not encrypted at rest, and audit status. Every claim
    verified in the app source (playbook §6.4).
 3. **Comparison pages,** written by hand (no programmatic templates on a young domain):
@@ -111,7 +112,24 @@ alt text and dimensions on every image; open source (AGPL) is visible.
    date, system requirements and signing/checksum notes.
 5. **Pricing page** (even "free for individuals; Studios on request"), **About** page and a
    public contact address.
-6. **Reconcile Studios marketing with the Studios docs** ("No accounts", "Locked configuration").
+6. ~~**Reconcile Studios marketing with the Studios docs**~~ Done. "No accounts" became "No
+   accounts on any computer": the people at the computers connect with an activation link,
+   but administrators sign in to the Console. "Set it once, lock it everywhere" was checked
+   and holds: every value a profile sets is locked in the app ("Set by <organization>").
+   "Policy" (relay, backup folder) means not cryptographically enforced, not unlocked.
+   Bundles are signed and sealed to each license key, as the copy says.
+   The research for `/security` (item 2) turned up more overclaims, fixed alongside:
+   - At rest: the profile (display name, avatar, folder-share names, approvals, invites) is
+     stored unencrypted, as peers receive it. The homepage card, the FAQ, the privacy
+     explanation and the privacy policy's "stored locally" section had implied otherwise.
+   - On Linux without a keyring service, the identity key falls back to a fixed key.
+   - Privacy policy 6.1/6.2: requests pass through Cloudflare, and the downloads Worker
+     records platform, channel, country, client class and referrer host (no IP) for three
+     months. It said "we keep nothing else". (Architecture open finding #1.)
+   - A relay sees the key each end presents to it, not "the keys they present to each
+     other" (open finding #2). "Mirall runs no relay of its own" became "for its users".
+   Not fixable here: the Console labels relay mode "Always — hide addresses from peers",
+   which no app code guarantees (open finding #33); the Studios docs quote that label.
 7. **Distribution and proof:** AlternativeTo, Product Hunt, winget/Homebrew/Flathub,
    transfer-time calculator, customer stories from the Studios beta.
 8. **Later:** individual troubleshooting pages from Support's symptom list; localize the

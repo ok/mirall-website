@@ -14,6 +14,7 @@ const loaders = {
   support: () => import('virtual:copy/support'),
   privacy: () => import('virtual:copy/privacy'),
   impressum: () => import('virtual:copy/impressum'),
+  security: () => import('virtual:copy/security'),
   studios: () => import('virtual:copy/studios'),
   studiosDocs: () => import('virtual:copy/studiosDocs'),
 } satisfies Record<CopyPart, () => Promise<{ default: Record<string, unknown> }>>
