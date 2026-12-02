@@ -14,7 +14,7 @@
  * symptom this change exists to fix. So: strip the shell's page-specific tags,
  * lift the rendered ones out of the body, and splice them into the head.
  */
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, rm, stat } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -72,15 +72,15 @@ function stripShellMeta(html) {
 }
 
 const shell = stripShellMeta(await readFile(join(dist, 'index.html'), 'utf8'))
-const { render, renderWithCopy, routeCopy, paths, notFoundPath } = await import(
+const { render, renderWithCopy, routeCopy, pages, paths, notFoundPath } = await import(
   join(root, 'dist-ssr', 'entry-server.js'),
 )
 const failures = []
 const routeChunks = await loadRouteChunks(shell)
 
-function page(path) {
+function page(path, route = path) {
   const { body, head } = extractHoistable(render(path))
-  const preloads = (routeChunks.get(path) ?? []).map(
+  const preloads = (routeChunks.get(route) ?? []).map(
     (file) => `<link rel="modulepreload" crossorigin href="/${file}">`,
   )
   const html = shell
@@ -90,12 +90,14 @@ function page(path) {
 }
 
 const titles = new Map()
+/** path → rendered markup, for the link check below. */
+const bodies = new Map()
 /** path → hash of what a reader sees, for the sitemap's <lastmod>. Indexable pages only. */
 const contentHashes = new Map()
 
-for (const path of paths) {
-  const { body, html } = page(path)
-  await checkCopy(path, path)
+for (const { path, route } of pages) {
+  const { body, html } = page(path, route)
+  await checkCopy(path, route)
 
   const outDir = path === '/' ? dist : join(dist, path)
   await mkdir(outDir, { recursive: true })
@@ -120,6 +122,7 @@ for (const path of paths) {
   if (/<meta\s+property="og:/i.test(bodyHtml)) failures.push(`${path}: og: tags left in <body>`)
   if (!/<meta\s+property="og:url"/i.test(headHtml)) failures.push(`${path}: no og:url in <head>`)
 
+  bodies.set(path, body)
   if (titleMatch) titles.set(path, titleMatch[1])
   if (!/<meta\s+name="robots"[^>]*noindex/i.test(headHtml)) {
     contentHashes.set(path, hashContent(headHtml, body))
@@ -136,6 +139,8 @@ if (distinct.size !== titles.size) {
   )
   failures.push(`duplicate <title> across routes: ${dupes.map(([p]) => p).join(', ')}`)
 }
+
+await checkLinks(bodies)
 
 // Vercel serves dist/404.html, with a 404 status, for any path it has no file for.
 {
@@ -263,7 +268,7 @@ async function loadRouteChunks(shellHtml) {
     }
     chunks.set(path, files)
   }
-  for (const path of [...paths, '*']) {
+  for (const path of [...new Set(pages.map((p) => p.route)), '*']) {
     if (!chunks.has(path)) failures.push(`${path}: not found in src/routes.ts — route chunk cannot be preloaded`)
   }
   return chunks
@@ -293,4 +298,39 @@ async function checkCopy(path, route) {
     `${path}: renders differently with only its declared copy [${declared}] — add the missing part to its \`copy\` in src/routes.ts, or keep the key in the core (src/i18n/copyParts.ts)\n` +
       `      full:   …${snip(full)}…\n      scoped: …${snip(scoped)}…`,
   )
+}
+
+/**
+ * Every link from one page of the site to another must arrive. A docs article's id is its
+ * address, so renaming or merging one breaks every link to it, and none of them fails
+ * visibly: a client-side navigation renders the not-found page, an anchor that matches
+ * nothing just doesn't scroll. So: the path must be a page this build wrote, a file in
+ * public/, or a redirect in vercel.json; and a #fragment must be an id on that page.
+ */
+async function checkLinks(bodies) {
+  const vercel = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'))
+  const redirects = new Set((vercel.redirects ?? []).map((r) => r.source))
+  const isFile = async (p) => {
+    try {
+      return (await stat(join(dist, p))).isFile()
+    } catch {
+      return false
+    }
+  }
+  const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;/g, "'")
+  const broken = new Set()
+  for (const [from, body] of bodies) {
+    for (const [, raw] of body.matchAll(/<a\s[^>]*?href="(\/[^"]*)"/g)) {
+      const href = unescape(raw)
+      const [pathAndQuery, fragment] = href.split('#')
+      const to = pathAndQuery.split('?')[0].replace(/(.)\/$/, '$1') || '/'
+      if (bodies.has(to)) {
+        if (fragment && !bodies.get(to).includes(`id="${fragment}"`)) broken.add(`${from} → ${href} (no id "${fragment}" there)`)
+      } else if (!redirects.has(to) && !(await isFile(to))) {
+        broken.add(`${from} → ${href} (no such page)`)
+      }
+    }
+  }
+  for (const b of broken) failures.push(`broken link: ${b}`)
+  console.log(`  links checked across ${bodies.size} pages${broken.size ? `, ${broken.size} broken` : ''}`)
 }

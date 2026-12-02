@@ -1,4 +1,5 @@
 import { StrictMode, type ComponentType } from 'react'
+import { matchPath } from 'react-router-dom'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './i18n'
 import './index.css'
@@ -19,7 +20,7 @@ const container = document.getElementById('root')!
  */
 async function landingComponents(): Promise<Map<string, ComponentType>> {
   const path = location.pathname.replace(/(.)\/+$/, '$1')
-  const route = routes.find((r) => r.path === path) ?? notFoundRoute
+  const route = routes.find((r) => matchPath(r.path, path)) ?? notFoundRoute
   const components = new Map(lazyComponents)
   if (!route.eager) components.set(route.path, (await loadRoute(route)).default)
   return components

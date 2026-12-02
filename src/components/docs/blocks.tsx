@@ -265,7 +265,7 @@ export function DocBlocks({ blocks }: { blocks: Block[] }) {
             )
           case 'subheading':
             return (
-              <h3 key={i} className="text-xl font-bold mb-3 mt-8">
+              <h3 key={i} id={block.id} className="text-xl font-bold mb-3 mt-8 scroll-mt-28">
                 {block.text}
               </h3>
             )

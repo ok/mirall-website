@@ -6,6 +6,7 @@ import { resources } from './i18n/resources'
 import { splitCopy, type CopyPart } from './i18n/copyParts'
 import { notFoundRoute, routes } from './routes'
 import { AppRoutes } from './App'
+import { articlePaths } from './components/docs/docSets'
 
 /**
  * Deliberately does not import `./i18n` — that module installs
@@ -40,7 +41,17 @@ export function render(path: string): string {
   )
 }
 
-export const paths = routes.map((r) => r.path)
+/**
+ * Every page to write, and the route that renders it. Most routes are one page; a docs
+ * article route is one page per article in the copy.
+ */
+export const pages: Array<{ path: string; route: string }> = routes.flatMap((r) =>
+  r.articles
+    ? articlePaths(resources.en.translation as Record<string, unknown>, ...r.articles).map((path) => ({ path, route: r.path }))
+    : [{ path: r.path, route: r.path }],
+)
+
+export const paths = pages.map((p) => p.path)
 
 /** path → the copy parts the route declares (`copy` in src/routes.ts). */
 export const routeCopy: Record<string, CopyPart[]> = Object.fromEntries(

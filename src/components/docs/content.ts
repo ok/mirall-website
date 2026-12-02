@@ -8,7 +8,9 @@ export type BulletIcon = 'github'
 
 export type Block =
   | { type: 'p'; text: string }
-  | { type: 'subheading'; text: string }
+  // `id` makes the subheading a link target: an article merged into another keeps its old
+  // anchor as the subheading's id, and the old link redirects to it (see MOVED in docSets.ts).
+  | { type: 'subheading'; text: string; id?: string }
   | { type: 'note'; text: string }
   | { type: 'bullets'; items: string[]; icon?: BulletIcon }
   | { type: 'steps'; items: Array<{ title?: string; text: string }> }
@@ -24,6 +26,11 @@ export interface RelatedLink {
 export interface DocItem {
   id: string
   title: string
+  /**
+   * The page's meta description, when the intro would make a poor one or there is no intro.
+   * Otherwise it is derived (summaryOf in docSets.ts).
+   */
+  description?: string
   intro?: string
   blocks?: Block[]
   list?: string[]

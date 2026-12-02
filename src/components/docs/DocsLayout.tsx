@@ -24,8 +24,11 @@ const NAV: NavEntry[] = [
 
 interface DocsLayoutProps {
   active: DocsSection
-  /** In-page anchors for the active page, rendered as sub-links under it. */
-  sections?: Array<{ id: string; label: string }>
+  /**
+   * Sub-links under the active page: in-page anchors (`#id`), or, with `to`, other pages
+   * such as the articles of a section. `current` marks the page being read.
+   */
+  sections?: Array<{ id: string; label: string; to?: string; current?: boolean }>
   seo: React.ReactNode
   children: React.ReactNode
   /**
@@ -89,12 +92,26 @@ export default function DocsLayout({
                           <ul className="mt-1 mb-2 ml-3 border-l border-outline-variant/30 space-y-0.5">
                             {sections.map((s) => (
                               <li key={s.id}>
-                                <a
-                                  href={`#${s.id}`}
-                                  className="block py-1.5 pl-4 -ml-px border-l border-transparent text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
-                                >
-                                  {s.label}
-                                </a>
+                                {s.to ? (
+                                  <Link
+                                    to={s.to}
+                                    aria-current={s.current ? 'page' : undefined}
+                                    className={
+                                      s.current
+                                        ? 'block py-1.5 pl-4 -ml-px border-l border-primary text-primary font-semibold'
+                                        : 'block py-1.5 pl-4 -ml-px border-l border-transparent text-on-surface-variant hover:text-primary hover:border-primary transition-colors'
+                                    }
+                                  >
+                                    {s.label}
+                                  </Link>
+                                ) : (
+                                  <a
+                                    href={`#${s.id}`}
+                                    className="block py-1.5 pl-4 -ml-px border-l border-transparent text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                                  >
+                                    {s.label}
+                                  </a>
+                                )}
                               </li>
                             ))}
                           </ul>
@@ -121,19 +138,22 @@ export function DocsHeader({
   heading,
   intro,
 }: {
-  label: string
+  /** Text, or a breadcrumb trail on an article page. */
+  label: React.ReactNode
   heading: string
-  intro: string
+  intro?: string
 }) {
   return (
     <header className="mb-12">
-      <span className="uppercase tracking-[0.1em] text-primary font-bold mb-4 block text-sm">
+      <div className="uppercase tracking-[0.1em] text-primary font-bold mb-4 block text-sm">
         {label}
-      </span>
+      </div>
       <h1 className="text-4xl md:text-5xl font-black font-headline text-on-surface tracking-tighter mb-5">
         {heading}
       </h1>
-      <p className="text-xl text-on-surface-variant leading-relaxed max-w-2xl"><RichText text={intro} /></p>
+      {intro && (
+        <p className="text-xl text-on-surface-variant leading-relaxed max-w-2xl"><RichText text={intro} /></p>
+      )}
     </header>
   )
 }
