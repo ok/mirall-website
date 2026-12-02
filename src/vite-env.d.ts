@@ -15,3 +15,9 @@ declare module 'virtual:copy/*' {
   const copy: Record<string, unknown>
   export default copy
 }
+
+/** The newest release in the changelog, by the latest-release plugin in vite.config.ts. */
+declare module 'virtual:latest-release' {
+  const latest: { version: string; date: string }
+  export default latest
+}

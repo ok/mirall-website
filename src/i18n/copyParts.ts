@@ -26,6 +26,7 @@ export const COPY_PARTS = {
   docsReference: { path: 'docs.reference' },
   docsExplanation: { path: 'docs.explanation' },
   changelog: { path: 'changelog' },
+  downloadPages: { path: 'downloadPages' },
   support: { path: 'support', keep: ['title'] },
   privacy: { path: 'privacy' },
   impressum: { path: 'impressum' },

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
@@ -8,7 +9,9 @@ import SendToComputer from '../components/SendToComputer'
 import { breadcrumbSchema } from '../lib/schema'
 import { detectPlatform, type Platform } from '../lib/detectPlatform'
 import { useHandheld } from '../lib/handheld'
-import { AppleLogo, WindowsLogo, LinuxLogo, Download as DownloadIcon, type Icon } from '@phosphor-icons/react'
+import { AppleLogo, WindowsLogo, LinuxLogo, ArrowRight, Download as DownloadIcon, type Icon } from '@phosphor-icons/react'
+import latest from 'virtual:latest-release'
+import { formatDate, releasePath } from '../lib/changelog'
 
 interface PlatformInfo {
   key: Platform
@@ -24,6 +27,12 @@ const platforms: PlatformInfo[] = [
   { key: 'win32-x64', Icon: WindowsLogo, translationKey: 'download.platforms.windows', format: '.msix', installKey: 'download.install.windows' },
   { key: 'linux-x64', Icon: LinuxLogo, translationKey: 'download.platforms.linuxX64', format: '.AppImage', installKey: 'download.install.linux' },
   { key: 'linux-arm64', Icon: LinuxLogo, translationKey: 'download.platforms.linuxArm', format: '.AppImage', installKey: 'download.install.linux' },
+]
+
+const OS_PAGES: Array<{ os: 'mac' | 'windows' | 'linux'; Icon: Icon }> = [
+  { os: 'mac', Icon: AppleLogo },
+  { os: 'windows', Icon: WindowsLogo },
+  { os: 'linux', Icon: LinuxLogo },
 ]
 
 export default function Download() {
@@ -125,6 +134,51 @@ export default function Download() {
                   )
                 })}
               </div>
+            </div>
+
+            {/* What each platform needs, from the same copy as its own page (/download/<os>),
+                which adds the install steps. */}
+            <div className="mt-20 text-left">
+              <h2 className="text-2xl font-black font-headline text-on-surface text-center mb-3">
+                {t('download.requirementsHeading')}
+              </h2>
+              <p className="text-on-surface-variant text-center mb-8">
+                {t('downloadPages.labels.version')}:{' '}
+                {t('downloadPages.labels.released', { version: latest.version, date: formatDate(latest.date) })} ·{' '}
+                <Link to={releasePath(latest.version)} className="text-primary font-semibold hover:text-emerald-500 transition-colors">
+                  {t('downloadPages.labels.releaseNotes')}
+                </Link>
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {OS_PAGES.map(({ os, Icon: OsIcon }) => (
+                  <div key={os} className="rounded-2xl bg-surface-container-low p-6 flex flex-col">
+                    <h3 className="flex items-center gap-2 font-bold font-headline text-lg text-on-surface mb-4">
+                      <OsIcon size={22} weight="regular" className="text-primary" aria-hidden="true" />
+                      {t(`download.osNames.${os}`)}
+                    </h3>
+                    <dl className="space-y-3 text-sm mb-6">
+                      {(['requires', 'package', 'signing'] as const).map((fact) => (
+                        <div key={fact}>
+                          <dt className="font-semibold text-on-surface">{t(`downloadPages.labels.${fact}`)}</dt>
+                          <dd className="text-on-surface-variant leading-relaxed">
+                            <RichText text={t(`downloadPages.${os}.${fact}`)} />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <Link
+                      to={`/download/${os}`}
+                      className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-emerald-500 transition-colors"
+                    >
+                      {t('download.installSteps', { os: t(`download.osNames.${os}`) })}
+                      <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                    </Link>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 text-sm text-on-surface-variant text-center">
+                <RichText text={t('download.updates')} />
+              </p>
             </div>
           </div>
         </section>

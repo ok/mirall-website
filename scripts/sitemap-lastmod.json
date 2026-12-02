@@ -460,7 +460,19 @@
     "lastmod": "2026-12-02"
   },
   "/download": {
-    "hash": "da3fc91d1de8fc6e",
+    "hash": "ddafe2e45656d1b3",
+    "lastmod": "2026-12-02"
+  },
+  "/download/mac": {
+    "hash": "a7a6ed2c85d98039",
+    "lastmod": "2026-12-02"
+  },
+  "/download/windows": {
+    "hash": "e50e036154e09b65",
+    "lastmod": "2026-12-02"
+  },
+  "/download/linux": {
+    "hash": "90f2ff21cbe4b1a4",
     "lastmod": "2026-12-02"
   },
   "/privacy": {
