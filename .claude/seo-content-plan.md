@@ -68,7 +68,14 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       reproduces where it ended up. Slow 4G desktop: 0.18–0.24 → 0.015 (the score varied with
       how the HTML happened to arrive, which is why it looked like a regression); phones were
       already 0.
-- [ ] Split locale copy per route so a page ships only its own strings (`en.json` is ~330 KB).
+- [x] Split the copy so a page ships only its own strings. `en.json` stays one file; the build
+      cuts it into a core and seven parts (`src/i18n/copyParts.ts`), each route declares its
+      parts in `src/routes.ts`, and they are preloaded with it. The prerender renders every
+      route again with only its declared copy and fails the build on any difference. JS loaded
+      up front, gzipped: home 226 → 133 KB, Download 234 → 141 KB, Studios 236 → 143 KB,
+      changelog 233 → 160 KB, docs 233 → 188 KB. The main bundle is 33 KB instead of 346 KB.
+- [ ] The docs pages still load all of the docs copy (~163 KB raw, ~45 KB gzipped); one part
+      per docs section would cut it further.
 - [ ] Per-page Open Graph images (Studios, Download, Docs first).
 - [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
 - [ ] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).

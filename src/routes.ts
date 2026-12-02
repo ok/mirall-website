@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import Home from './pages/Home'
+import type { CopyPart } from './i18n/copyParts'
 
 export interface RouteDef {
   path: string
@@ -10,6 +11,11 @@ export interface RouteDef {
    * chunk fetch to the landing page for no gain.
    */
   eager?: ComponentType
+  /**
+   * The parts of the copy this page uses beyond the core (src/i18n/copyParts.ts), loaded
+   * with the route. The build fails if a page renders differently without them.
+   */
+  copy?: CopyPart[]
 }
 
 /**
@@ -20,26 +26,26 @@ export interface RouteDef {
  */
 export const routes: RouteDef[] = [
   { path: '/', load: () => import('./pages/Home'), eager: Home },
-  { path: '/docs', load: () => import('./pages/docs/Hub') },
-  { path: '/docs/tutorials', load: () => import('./pages/docs/Tutorials') },
-  { path: '/docs/guides', load: () => import('./pages/docs/Guides') },
-  { path: '/docs/reference', load: () => import('./pages/docs/Reference') },
-  { path: '/docs/explanation', load: () => import('./pages/docs/Explanation') },
-  { path: '/changelog', load: () => import('./pages/Changelog') },
-  { path: '/support', load: () => import('./pages/Support') },
+  { path: '/docs', load: () => import('./pages/docs/Hub'), copy: ['docs'] },
+  { path: '/docs/tutorials', load: () => import('./pages/docs/Tutorials'), copy: ['docs'] },
+  { path: '/docs/guides', load: () => import('./pages/docs/Guides'), copy: ['docs'] },
+  { path: '/docs/reference', load: () => import('./pages/docs/Reference'), copy: ['docs'] },
+  { path: '/docs/explanation', load: () => import('./pages/docs/Explanation'), copy: ['docs'] },
+  { path: '/changelog', load: () => import('./pages/Changelog'), copy: ['changelog'] },
+  { path: '/support', load: () => import('./pages/Support'), copy: ['support'] },
   { path: '/download', load: () => import('./pages/Download') },
   { path: '/preview', load: () => import('./pages/Preview') },
-  { path: '/privacy', load: () => import('./pages/Privacy') },
-  { path: '/impressum', load: () => import('./pages/Impressum') },
+  { path: '/privacy', load: () => import('./pages/Privacy'), copy: ['privacy'] },
+  { path: '/impressum', load: () => import('./pages/Impressum'), copy: ['impressum'] },
   { path: '/newsletter/confirmed', load: () => import('./pages/NewsletterConfirmed') },
   { path: '/newsletter/unsubscribed', load: () => import('./pages/NewsletterUnsubscribed') },
-  { path: '/studios', load: () => import('./pages/Studios') },
-  { path: '/studios/relay', load: () => import('./pages/StudiosRelay') },
-  { path: '/studios/documentation', load: () => import('./pages/studios-docs/Hub') },
-  { path: '/studios/documentation/tutorials', load: () => import('./pages/studios-docs/Tutorials') },
-  { path: '/studios/documentation/guides', load: () => import('./pages/studios-docs/Guides') },
-  { path: '/studios/documentation/reference', load: () => import('./pages/studios-docs/Reference') },
-  { path: '/studios/documentation/explanation', load: () => import('./pages/studios-docs/Explanation') },
+  { path: '/studios', load: () => import('./pages/Studios'), copy: ['studios'] },
+  { path: '/studios/relay', load: () => import('./pages/StudiosRelay'), copy: ['studios'] },
+  { path: '/studios/documentation', load: () => import('./pages/studios-docs/Hub'), copy: ['studiosDocs'] },
+  { path: '/studios/documentation/tutorials', load: () => import('./pages/studios-docs/Tutorials'), copy: ['studiosDocs'] },
+  { path: '/studios/documentation/guides', load: () => import('./pages/studios-docs/Guides'), copy: ['studiosDocs'] },
+  { path: '/studios/documentation/reference', load: () => import('./pages/studios-docs/Reference'), copy: ['studiosDocs'] },
+  { path: '/studios/documentation/explanation', load: () => import('./pages/studios-docs/Explanation'), copy: ['studiosDocs'] },
 ]
 
 /**
