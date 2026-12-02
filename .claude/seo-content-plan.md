@@ -62,8 +62,12 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       Measured on slow 4G: Android 0.211 → 0.000, iPhone 0.171 → 0.000, narrow desktop
       0.143 → 0.006, Mac/Windows/Linux 0.099 → 0.010. An unrecognised computer (ChromeOS)
       goes 0.008 → 0.061, still "good": its empty slot collapses once detection gives up.
-- [ ] Layout shift on `/studios` (≈0.15 on a slow connection): the hero is laid out piece by
-      piece while the HTML streams in. Smaller HTML (next item) helps; check with real-user data.
+- [x] Layout shift on `/studios` (desktop): the hero's glow (`.st-hero::before`) sat at
+      `top: -20%`, a share of the hero's height, and the hero grows while its HTML streams
+      in, so the glow moved at every step. It is now anchored with `clamp()` in `vw` that
+      reproduces where it ended up. Slow 4G desktop: 0.18–0.24 → 0.015 (the score varied with
+      how the HTML happened to arrive, which is why it looked like a regression); phones were
+      already 0.
 - [ ] Split locale copy per route so a page ships only its own strings (`en.json` is ~330 KB).
 - [ ] Per-page Open Graph images (Studios, Download, Docs first).
 - [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
