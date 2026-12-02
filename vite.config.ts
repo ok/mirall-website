@@ -62,6 +62,29 @@ function copyParts(): Plugin {
   }
 }
 
+/**
+ * `virtual:latest-release`: the newest release's version and date, taken from the
+ * changelog at build time. The per-OS download pages show them without loading the
+ * changelog's copy, which is most of a megabyte of release notes.
+ */
+function latestRelease(): Plugin {
+  const ID = 'virtual:latest-release'
+  const file = fileURLToPath(new URL('./src/i18n/locales/en.json', import.meta.url))
+  return {
+    name: 'latest-release',
+    resolveId(id) {
+      if (id === ID) return `\0${ID}`
+    },
+    load(id) {
+      if (id !== `\0${ID}`) return
+      this.addWatchFile(file)
+      const latest = JSON.parse(readFileSync(file, 'utf8')).changelog?.releases?.[0]
+      if (!latest?.version || !latest?.date) this.error('en.json has no changelog.releases[0] with a version and a date')
+      return `export default ${JSON.stringify({ version: latest.version, date: latest.date })}`
+    },
+  }
+}
+
 function inlineCss(): Plugin {
   return {
     name: 'inline-css',
@@ -93,7 +116,7 @@ function inlineCss(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), imagetools(), copyParts(), preloadCriticalFonts(), inlineCss()],
+  plugins: [react(), tailwindcss(), imagetools(), copyParts(), latestRelease(), preloadCriticalFonts(), inlineCss()],
   build: {
     // scripts/prerender.mjs reads this to preload each route's own chunk, then deletes it.
     manifest: true,

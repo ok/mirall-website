@@ -230,7 +230,20 @@ In `src/i18n/locales/en.json`: add/remove/re-home per §2.3 and §3.1. Keep pros
 
 Mirror the new `CHANGELOG.md` entry into `changelog.releases[0]` (newest first), preserving the `Added/Security/Changed/Fixed` structure and the `**bold lead.**` style. Section headings render generically, so any heading works.
 
-That one entry is all there is to do: the build gives the release its own page (`/changelog/1-15-0`), adds it to the sitemap and the Atom feed, and writes its meta description from the bold leads, as many as fit in 160 characters. So write each lead as the change in one sentence; it is what a search result shows. The `date` is the release day, as `YYYY-MM-DD`: the page, its structured data and the feed are dated from it.
+That one entry is all there is to do: the build gives the release its own page (`/changelog/1-15-0`), adds it to the sitemap and the Atom feed, and writes its meta description from the bold leads, as many as fit in 160 characters. So write each lead as the change in one sentence; it is what a search result shows. The `date` is the release day, as `YYYY-MM-DD`: the page, its structured data and the feed are dated from it. The per-OS download pages show the same entry as the latest version.
+
+**Check the per-OS download pages** (`/download/mac`, `/download/windows`, `/download/linux`, copy in `downloadPages`). Each states facts a release can change; verify them on the release's tag:
+
+| Fact | Where it comes from in the app |
+|---|---|
+| Minimum macOS | the Electron version in `package.json`: its `Electron.app/Contents/Info.plist` `LSMinimumSystemVersion` (12.0 for Electron 42) |
+| Minimum Windows, architecture | `resources/win32/AppxManifest.xml`: `TargetDeviceFamily MinVersion`, `ProcessorArchitecture` |
+| Builds per platform | the build matrix in `.github/workflows/build-electron.yml` |
+| Signing | `forge.config.js` (macOS signing and notarization); the MSIX is signed after the build, outside CI (the workflow's closing summary says so); the Linux builds are unsigned |
+| How updates install, per platform | `src/main/updater.js` and `src/main/install-kind.js` |
+| No FUSE needed on Linux | `scripts/build/build-app-image.sh` (the extract-and-run runtime) |
+
+The same facts are on `/security` and in the reference's **Platforms** row; change them together.
 
 ### 3.5 Capture screenshots — §4.
 

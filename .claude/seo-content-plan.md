@@ -118,7 +118,14 @@ alt text and dimensions on every image; open source (AGPL) is visible.
 3. **Comparison pages,** written by hand (no programmatic templates on a young domain):
    WeTransfer, Dropbox, LocalSend, Syncthing, Resilio; MASV/Aspera/Signiant for Studios.
    Each is honest about the trade-off that both computers must be online.
-4. **Intent landing pages:** "send files over 100 GB", "transfer files Mac ↔ Windows/Linux",
+4. Per-OS download pages done: `/download/mac`, `/download/windows`, `/download/linux`, each
+   with the latest version (from the changelog, at build time), requirements, package,
+   signing, how updates install, and install steps, verified on the v1.14.0 tag; `/download`
+   summarises them per OS. Still to add (decided 2026-12-02 to do later): offer the `.deb`
+   on the Linux page (it is built and uploaded, doesn't update itself, and needs download
+   redirects in `vercel.json`), and SHA-256 checksums, once the app's release workflow
+   publishes them. Still open below: the intent pages.
+   **Intent landing pages:** "send files over 100 GB", "transfer files Mac ↔ Windows/Linux",
    "peer-to-peer file transfer"; per-OS download pages (`/download/mac`, …) with version,
    date, system requirements and signing/checksum notes.
 5. **Pricing page** (even "free for individuals; Studios on request"), **About** page and a

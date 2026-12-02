@@ -180,3 +180,25 @@ export function releaseNotesSchema(release: { version: string; date: string }, d
     },
   }
 }
+
+/** The app as offered for one operating system: its own download page. */
+export function platformDownloadSchema(opts: {
+  operatingSystem: string
+  version: string
+  downloadPaths: string[]
+  path: string
+}): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE_NAME,
+    url: `${SITE_URL}${opts.path}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: opts.operatingSystem,
+    softwareVersion: opts.version,
+    downloadUrl: opts.downloadPaths.map((p) => `${SITE_URL}${p}`),
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL },
+  }
+}

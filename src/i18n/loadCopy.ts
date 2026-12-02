@@ -11,6 +11,7 @@ const loaders = {
   docsReference: () => import('virtual:copy/docsReference'),
   docsExplanation: () => import('virtual:copy/docsExplanation'),
   changelog: () => import('virtual:copy/changelog'),
+  downloadPages: () => import('virtual:copy/downloadPages'),
   support: () => import('virtual:copy/support'),
   privacy: () => import('virtual:copy/privacy'),
   impressum: () => import('virtual:copy/impressum'),
