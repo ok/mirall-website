@@ -59,6 +59,14 @@ export function organizationSchema(): JsonLd {
       addressLocality: 'Berlin',
       addressCountry: 'DE',
     },
+    // The same addresses /contact lists, by what each is for. No hours or response
+    // times: Mirall promises none publicly.
+    contactPoint: [
+      { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@mirall.app', url: `${SITE_URL}/contact`, availableLanguage: ['en', 'de'] },
+      { '@type': 'ContactPoint', contactType: 'security', email: 'security@mirall.app', url: `${SITE_URL}/security`, availableLanguage: ['en', 'de'] },
+      { '@type': 'ContactPoint', contactType: 'privacy', email: 'privacy@mirall.app', url: `${SITE_URL}/privacy`, availableLanguage: ['en', 'de'] },
+      { '@type': 'ContactPoint', contactType: 'general', email: 'hello@mirall.app', url: `${SITE_URL}/contact`, availableLanguage: ['en', 'de'] },
+    ],
   }
 }
 

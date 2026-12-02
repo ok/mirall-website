@@ -285,6 +285,7 @@
       "title": "Resources",
       "docs": "Documentation",
       "support": "Support",
+      "contact": "Contact",
       "security": "Security"
     },
     "legal": {
@@ -328,6 +329,69 @@
       "again": "Subscribe again"
     }
   },
+  "contact": {
+    "seoTitle": "Contact Mirall — Support, Studios, Security & Press",
+    "seoDescription": "How to reach the people who build Mirall: in-app feedback for problems in the app, email for installs, Studios, security, privacy and everything else.",
+    "title": "Contact",
+    "heading": "Talk to the people who build Mirall.",
+    "intro": "We read every message ourselves. Pick what fits, and it reaches the right place first time.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyAria": "Copy {{email}}",
+    "routes": [
+      {
+        "title": "Something's wrong in Mirall",
+        "text": "Click **Send Feedback** in the top right corner of the app. Mirall attaches the version you're running and your platform, so we start from the same facts. Add your email if you'd like a reply.",
+        "links": [
+          { "label": "Fixes for common problems", "to": "/support" }
+        ]
+      },
+      {
+        "title": "Mirall won't install or open",
+        "text": "Write to us with your operating system and its version, the file you downloaded, and the exact message you saw. If Mirall opens but can't connect, attach a diagnostics file.",
+        "email": "support@mirall.app",
+        "links": [
+          { "label": "Install Mirall on Windows when the package won't open", "to": "/docs/guides/install-on-windows" },
+          { "label": "Send us a diagnostics file", "to": "/docs/guides/save-diagnostics" }
+        ]
+      },
+      {
+        "title": "Studios and teams",
+        "text": "Studios join through the closed beta. Tell us how you move files today, and we'll get in touch to set you up. Already in the beta? Write to us.",
+        "email": "support@mirall.app",
+        "links": [
+          { "label": "Request beta access", "to": "/studios#beta" },
+          { "label": "Studios documentation", "to": "/studios/documentation" }
+        ]
+      },
+      {
+        "title": "A security problem",
+        "text": "Report it privately, never in a public issue. A private advisory on GitHub is preferred; email works if you don't use GitHub.",
+        "email": "security@mirall.app",
+        "links": [
+          { "label": "Report a vulnerability on GitHub", "to": "https://github.com/ok/mirall/security/advisories/new" },
+          { "label": "How Mirall protects your files", "to": "/security" }
+        ]
+      },
+      {
+        "title": "Privacy and your data",
+        "text": "Questions about the privacy policy, or about data we hold about you.",
+        "email": "privacy@mirall.app",
+        "links": [
+          { "label": "Privacy policy", "to": "/privacy" }
+        ]
+      },
+      {
+        "title": "Everything else",
+        "text": "Press, partnerships, or just hello.",
+        "email": "hello@mirall.app",
+        "links": []
+      }
+    ],
+    "follow": "Follow Mirall",
+    "company": "Mirall is made by Zsapping Software in Berlin. We answer in English and German.",
+    "impressum": "Impressum"
+  },
   "notFound": {
     "seoTitle": "Page not found — Mirall",
     "label": "404",
@@ -338,6 +402,7 @@
       "download": "Download",
       "docs": "Documentation",
       "support": "Support",
+      "contact": "Contact",
       "changelog": "Changelog"
     }
   },
@@ -533,7 +598,7 @@
         "Hit send — we'll get back to you"
       ]
     },
-    "note": "No external ticketing system, no email chains. Everything stays in the app.",
+    "note": "Can't open Mirall at all? Write to **support@mirall.app**, or see [every way to reach us](/contact).",
     "problems": {
       "title": "Common problems",
       "intro": "These come up often enough to be worth naming. Each one links to the part of the documentation that goes further.",

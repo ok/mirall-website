@@ -46,6 +46,7 @@ export const routes: RouteDef[] = [
   { path: '/changelog', load: () => import('./pages/Changelog'), copy: ['changelog'] },
   { path: '/changelog/:version', load: () => import('./pages/ChangelogRelease'), copy: ['changelog'], releases: true },
   { path: '/support', load: () => import('./pages/Support'), copy: ['support'] },
+  { path: '/contact', load: () => import('./pages/Contact'), copy: ['contact'] },
   { path: '/download', load: () => import('./pages/Download'), copy: ['downloadPages'] },
   { path: '/download/mac', load: () => import('./pages/DownloadOs'), copy: ['downloadPages'] },
   { path: '/download/windows', load: () => import('./pages/DownloadOs'), copy: ['downloadPages'] },

@@ -13,6 +13,7 @@ const loaders = {
   changelog: () => import('virtual:copy/changelog'),
   downloadPages: () => import('virtual:copy/downloadPages'),
   support: () => import('virtual:copy/support'),
+  contact: () => import('virtual:copy/contact'),
   privacy: () => import('virtual:copy/privacy'),
   impressum: () => import('virtual:copy/impressum'),
   security: () => import('virtual:copy/security'),

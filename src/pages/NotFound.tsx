@@ -15,6 +15,7 @@ export default function NotFound() {
     { to: '/download', label: t('notFound.links.download') },
     { to: '/docs', label: t('notFound.links.docs') },
     { to: '/support', label: t('notFound.links.support') },
+    { to: '/contact', label: t('notFound.links.contact') },
     { to: '/changelog', label: t('notFound.links.changelog') },
   ]
 

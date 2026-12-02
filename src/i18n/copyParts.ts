@@ -28,6 +28,7 @@ export const COPY_PARTS = {
   changelog: { path: 'changelog' },
   downloadPages: { path: 'downloadPages' },
   support: { path: 'support', keep: ['title'] },
+  contact: { path: 'contact' },
   privacy: { path: 'privacy' },
   impressum: { path: 'impressum' },
   security: { path: 'security' },
