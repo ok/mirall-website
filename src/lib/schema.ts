@@ -5,11 +5,25 @@ export const SITE_URL = 'https://mirall.app'
 export const SITE_NAME = 'Mirall'
 // The ?v token is a cache bust, not a filename. Slack, WhatsApp, iMessage, X and
 // LinkedIn all key their unfurl caches on the full URL and hold it for days to
-// weeks, with no public purge for most of them — so replacing the file in place
+// weeks, with no public purge for most of them — so replacing a file in place
 // leaves everyone who has ever shared a link seeing the old card. Bump this
-// whenever scripts/generate-og-image.mjs produces a materially different image.
+// whenever scripts/generate-og-image.mjs is re-run and a card looks different.
 // It must match the two tags in index.html, which is what a crawler reads.
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp?v=2026-09`
+export const OG_VERSION = '2026-12'
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp?v=${OG_VERSION}`
+
+// The share card per section; scripts/generate-og-image.mjs draws them. Matched on the
+// path's first segment, so a new page inside a section gets its section's card.
+const SECTION_OG_IMAGES: Record<string, string> = {
+  download: 'download',
+  docs: 'docs',
+  studios: 'studios',
+}
+
+export function ogImageFor(path: string): string {
+  const card = SECTION_OG_IMAGES[path.split('/')[1] ?? '']
+  return card ? `${SITE_URL}/og/${card}.webp?v=${OG_VERSION}` : DEFAULT_OG_IMAGE
+}
 
 // Stable node ids. Without them each schema block declares its own anonymous
 // "Mirall", and a search engine has three unrelated nodes that happen to share a

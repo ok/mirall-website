@@ -86,7 +86,10 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       (brotli). Uncompressed, the HTML arrives in many small pieces, which makes streaming
       shifts look far worse than real visitors see. The `/studios` numbers above were taken
       that way; compressed, `/studios` measured 0.000 both before and after its fix.
-- [ ] Per-page Open Graph images (Studios, Download, Docs first).
+- [x] Per-page share cards. `scripts/generate-og-image.mjs` draws the default card
+      (`og-image.webp`) and one each for Download, Docs and Studios (`public/og/`) from one
+      layout; `ogImageFor()` in `src/lib/schema.ts` picks a page's card by its section.
+      Re-run the script when screenshots are re-shot, then bump `OG_VERSION`.
 - [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
 - [ ] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).
 - [ ] Stop relying on FAQ/HowTo markup for rich results (Google no longer shows them); keep it
