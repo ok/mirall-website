@@ -3,7 +3,7 @@ import { StaticRouter } from 'react-router'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { resources } from './i18n/resources'
-import { routes } from './routes'
+import { notFoundRoute, routes } from './routes'
 import { AppRoutes } from './App'
 
 /**
@@ -27,7 +27,7 @@ await i18n.use(initReactI18next).init({
  */
 const components = new Map(
   await Promise.all(
-    routes.map(async (r) => [r.path, (await r.load()).default] as const),
+    [...routes, notFoundRoute].map(async (r) => [r.path, (await r.load()).default] as const),
   ),
 )
 
@@ -40,3 +40,6 @@ export function render(path: string): string {
 }
 
 export const paths = routes.map((r) => r.path)
+
+/** Any path no route claims; rendering it yields the 404 page for `dist/404.html`. */
+export const notFoundPath = '/404'

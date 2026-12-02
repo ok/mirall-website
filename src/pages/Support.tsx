@@ -27,7 +27,7 @@ export default function Support() {
     <>
       <Seo
         title="Mirall Support — Help & Troubleshooting"
-        description="Get help with Mirall. Fixes for the problems that come up most — a join that never completes, a connection that won't come up, a stalled transfer — plus built-in feedback that goes straight to our team."
+        description="Fixes for the Mirall problems that come up most — a join that never completes, a connection that won't come up, a stalled transfer — and how to reach us."
         path="/support"
         jsonLd={breadcrumbSchema([
           { name: 'Home', path: '/' },

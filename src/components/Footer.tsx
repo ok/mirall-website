@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import BrandLogo from './BrandLogo'
 import BetaChip from './BetaChip'
 import Newsletter from './Newsletter'
-import { GITHUB_URL, YOUTUBE_URL } from '../lib/links'
+import SocialLinks from './SocialLinks'
 
 function HashLink({ to, className, children }: { to: string; className: string; children: React.ReactNode }) {
   const navigate = useNavigate()
@@ -62,16 +62,6 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
           <ul className="space-y-3 font-body text-sm">
             <li><Link className={`${c.link} transition-all`} to="/docs">{t('footer.resources.docs')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/support">{t('footer.resources.support')}</Link></li>
-            <li>
-              <a className={`${c.link} transition-all`} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                {t('footer.resources.github')}
-              </a>
-            </li>
-            <li>
-              <a className={`${c.link} transition-all`} href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">
-                {t('footer.resources.youtube')}
-              </a>
-            </li>
           </ul>
         </div>
         <div>
@@ -79,11 +69,13 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
           <ul className="space-y-3 font-body text-sm">
             <li><Link className={`${c.link} transition-all`} to="/impressum">{t('footer.legal.impressum')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/privacy">{t('footer.legal.privacy')}</Link></li>
-            <li><a className={`${c.link} transition-all`} href="#">{t('footer.legal.terms')}</a></li>
           </ul>
         </div>
       </div>
-      <div className={`max-w-7xl mx-auto mt-12 pt-8 border-t ${c.rule}`}>
+      <div className={`max-w-7xl mx-auto mt-12 pt-8 border-t ${c.rule} flex flex-col gap-4 md:flex-row md:items-center md:justify-between`}>
+        {/* The negative margins pull the 40px hit areas out so the glyphs, not their
+            padding, line up with the column edges. */}
+        <SocialLinks className="flex items-center gap-1 -ml-2 md:order-last md:ml-0 md:-mr-2" tone={tone} />
         <p className={`${c.text} font-body text-sm`}>{t('footer.trademark')}</p>
       </div>
     </footer>

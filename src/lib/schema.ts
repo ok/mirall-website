@@ -1,5 +1,5 @@
 import { stripLinks } from './inline'
-import { GITHUB_URL } from './links'
+import { FACEBOOK_URL, GITHUB_URL, INSTAGRAM_URL, X_URL, YOUTUBE_URL } from './links'
 
 export const SITE_URL = 'https://mirall.app'
 export const SITE_NAME = 'Mirall'
@@ -37,8 +37,9 @@ export function organizationSchema(): JsonLd {
     // claiming it here would blur the entity rather than sharpen it.
     //
     // sameAs gets stronger with each corroborating profile: add them here as they
-    // exist (Mastodon, LinkedIn, Wikidata, a package registry listing).
-    sameAs: [GITHUB_URL],
+    // exist (Mastodon, LinkedIn, Wikidata, a package registry listing). The social
+    // profiles are the ones the footer links to, from ./links.
+    sameAs: [GITHUB_URL, YOUTUBE_URL, INSTAGRAM_URL, FACEBOOK_URL, X_URL],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Berlin',
@@ -65,7 +66,7 @@ export function softwareApplicationSchema(): JsonLd {
     '@type': 'SoftwareApplication',
     name: SITE_NAME,
     description:
-      'Move hundreds of gigabytes or terabytes directly between devices — no size caps, no per-GB fees. End-to-end encrypted. No cloud storage, no accounts, no telemetry.',
+      'Send hundreds of gigabytes or terabytes directly between computers — no size caps, no per-GB fees. End-to-end encrypted. No cloud, no accounts, no telemetry.',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'macOS, Windows, Linux',
     url: SITE_URL,

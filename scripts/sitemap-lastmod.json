@@ -1,0 +1,74 @@
+{
+  "/": {
+    "hash": "c80f7ef1a53117ed",
+    "lastmod": "2026-12-02"
+  },
+  "/docs": {
+    "hash": "9a32cd6d8ac23b5f",
+    "lastmod": "2026-12-02"
+  },
+  "/docs/tutorials": {
+    "hash": "c9539922eb647511",
+    "lastmod": "2026-12-02"
+  },
+  "/docs/guides": {
+    "hash": "88292adf7facefb3",
+    "lastmod": "2026-12-02"
+  },
+  "/docs/reference": {
+    "hash": "1ca4b95b7e782b25",
+    "lastmod": "2026-12-02"
+  },
+  "/docs/explanation": {
+    "hash": "b9f2753c3a47bbcb",
+    "lastmod": "2026-12-02"
+  },
+  "/changelog": {
+    "hash": "fbfe930a278b7ee3",
+    "lastmod": "2026-12-02"
+  },
+  "/support": {
+    "hash": "0927033690a863ae",
+    "lastmod": "2026-12-02"
+  },
+  "/download": {
+    "hash": "fb5906897d2d2e5e",
+    "lastmod": "2026-12-02"
+  },
+  "/privacy": {
+    "hash": "d0cfe668249d7ce5",
+    "lastmod": "2026-12-02"
+  },
+  "/impressum": {
+    "hash": "644b932733baed2e",
+    "lastmod": "2026-12-02"
+  },
+  "/studios": {
+    "hash": "6e1ff4e9e8089ddd",
+    "lastmod": "2026-12-02"
+  },
+  "/studios/relay": {
+    "hash": "90561e7c44e8c804",
+    "lastmod": "2026-12-02"
+  },
+  "/studios/documentation": {
+    "hash": "9b695a9b436d274c",
+    "lastmod": "2026-12-02"
+  },
+  "/studios/documentation/tutorials": {
+    "hash": "1dce1ac5db6d5789",
+    "lastmod": "2026-12-02"
+  },
+  "/studios/documentation/guides": {
+    "hash": "5c9ce89136e842de",
+    "lastmod": "2026-12-02"
+  },
+  "/studios/documentation/reference": {
+    "hash": "4a63f99fe8dcc001",
+    "lastmod": "2026-12-02"
+  },
+  "/studios/documentation/explanation": {
+    "hash": "f52dc678c8c9e016",
+    "lastmod": "2026-12-02"
+  }
+}

@@ -10,6 +10,7 @@
     "githubAria": "Mirall on GitHub",
     "youtubeAria": "Mirall on YouTube",
     "instagramAria": "Mirall on Instagram",
+    "facebookAria": "Mirall on Facebook",
     "xAria": "Mirall on X"
   },
   "hero": {
@@ -38,12 +39,12 @@
       "description": "Share single files, or a whole folder that keeps itself in sync as you work. Others can browse it and take what they need, or mirror it to their own device as a live copy that follows every change."
     },
     "noLimits": {
-      "title": "No Limits, No Meter",
-      "description": "Move a 500 GB master as easily as a PDF. No size caps and no per-GB bill — ever. Transfers pause and resume, pick themselves back up when the other person returns, and every finished file is checked against the original."
+      "title": "No Size Caps, No Meter",
+      "description": "Move a 500 GB master as easily as a PDF — single files run into the terabytes, with no per-GB bill, ever. Transfers pause and resume, pick themselves back up when the other person returns, and every finished file is checked against the original."
     },
     "direct": {
       "title": "Direct Device-to-Device",
-      "description": "Files move straight between devices over encrypted connections, served in place from the originals. No server stores your files, and when a blocked network needs a relay in between, it forwards ciphertext it cannot read."
+      "description": "Files move straight between devices over encrypted connections, served in place from the originals. No server stores your files, and when a blocked network needs a relay — one you or someone you know runs — it forwards ciphertext it cannot read."
     },
     "encrypted": {
       "title": "Encrypted by Default",
@@ -93,7 +94,7 @@
       },
       {
         "question": "Is it really encrypted?",
-        "answer": "Yes. Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces, and there's no central server that could be breached. On your own device, Mirall's records are encrypted at rest and your identity key is wrapped using your operating system's keychain, so copying Mirall's data folder gives up neither."
+        "answer": "Yes. Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces — and since no server ever holds your files, there's no central store of them to breach. On your own device, Mirall's records are encrypted at rest and your identity key is wrapped using your operating system's keychain, so copying Mirall's data folder gives up neither."
       },
       {
         "question": "What if my computer is lost or replaced?",
@@ -121,7 +122,7 @@
       },
       {
         "question": "Is Mirall free?",
-        "answer": "Mirall is free for personal use, and we plan to offer additional paid services in the future."
+        "answer": "Yes. The Mirall app is free for personal and commercial use — no size caps, no per-GB fees, no subscription. [Mirall for Studios](/studios), for teams that run Mirall across a studio, is the paid offering."
       },
       {
         "question": "How do I keep Mirall up to date?",
@@ -158,7 +159,7 @@
   },
   "cta": {
     "title": "Your files. Your devices. No copies in between.",
-    "description": "Join the movement that share files the way it should be — direct, encrypted, and free from cloud lock-in.",
+    "description": "Share files the way it should work — direct, encrypted, and free from cloud lock-in.",
     "primaryButton": "Download Mirall",
     "secondaryButton": "Read the Docs",
     "studios": "Running a studio?",
@@ -176,7 +177,7 @@
   },
   "handoff": {
     "title": "Mirall runs on your computer",
-    "text": "Mirall is a desktop app for macOS, Windows and Linux, free for personal use. Send yourself the link and open it on your computer.",
+    "text": "Mirall is a free desktop app for macOS, Windows and Linux. Send yourself the link and open it on your computer.",
     "share": "Send to my computer",
     "copy": "Copy link",
     "copied": "Link copied",
@@ -201,15 +202,12 @@
     "resources": {
       "title": "Resources",
       "docs": "Documentation",
-      "support": "Support",
-      "github": "Mirall on GitHub",
-      "youtube": "Mirall on YouTube"
+      "support": "Support"
     },
     "legal": {
       "title": "Legal",
       "impressum": "Impressum",
-      "privacy": "Privacy Policy",
-      "terms": "Terms of Service"
+      "privacy": "Privacy Policy"
     }
   },
   "newsletter": {
@@ -247,10 +245,23 @@
       "again": "Subscribe again"
     }
   },
+  "notFound": {
+    "seoTitle": "Page not found — Mirall",
+    "label": "404",
+    "title": "This page doesn't exist",
+    "text": "The link may be mistyped, or the page may have moved. Everything Mirall is one click away from here.",
+    "home": "Back to mirall.app",
+    "links": {
+      "download": "Download",
+      "docs": "Documentation",
+      "support": "Support",
+      "changelog": "Changelog"
+    }
+  },
   "studios": {
     "seo": {
       "title": "Mirall for Studios — File Transfer Without the Cloud",
-      "description": "Move plates, renders and masters straight between your studio's computers. No cloud upload, no transfer service, no third party holding a copy. Request access to the closed beta."
+      "description": "Move plates, renders and masters straight between your studio's computers — no cloud upload, no transfer service, no third party holding a copy."
     },
     "nav": {
       "how": "How it works",
@@ -390,8 +401,8 @@
     },
     "relayPage": {
       "seo": {
-        "title": "Relay — Mirall for Studios",
-        "description": "When a network blocks direct connections, a Mirall relay carries them without being able to read them, on infrastructure your studio owns. Set up with you as part of your rollout."
+        "title": "Self-Hosted Relay — Mirall for Studios",
+        "description": "When a network blocks direct connections, a Mirall relay on your studio's own infrastructure carries them without being able to read them."
       },
       "crumb": "Mirall for Studios",
       "crumbHere": "Relay",
@@ -1967,7 +1978,7 @@
           "id": "privacy-security",
           "title": "Privacy & security model",
           "blocks": [
-            { "type": "p", "text": "Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces, and there's no central server that could be breached. There are no accounts and no tracking. A relay, if you use one, still sees when you are online and who you connect to — [Relays](/docs/explanation#relays) covers what that means." },
+            { "type": "p", "text": "Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces — and since no server ever holds your files, there's no central store of them to breach. There are no accounts and no tracking. A relay, if you use one, still sees when you are online and who you connect to — [Relays](/docs/explanation#relays) covers what that means." },
             { "type": "subheading", "text": "Getting in is not the same as being able to read" },
             { "type": "p", "text": "A space's contents are protected by a key of their own. That key is handed to you only once an existing member approves your request to join. Reaching a space, or holding a link to it, is therefore not the same as being able to read what's shared in it — a pending member is outside the door, not merely unlisted." },
             { "type": "p", "text": "Every space Mirall creates or joins works this way, without exception. A space made before that became true can't be brought up to it: the key would have to be minted by whoever created the space and handed out to every member again, which is a coordinated change across everyone's devices rather than something your own copy can do. Such a space is marked **Unsupported** rather than left half-working." },

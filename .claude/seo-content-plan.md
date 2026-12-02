@@ -1,0 +1,89 @@
+# SEO & content plan (mirall.app)
+
+High-level plan from the December 2026 audit of the site's SEO, content quality, and
+how it compares with similar products (MASV, Filemail, WeTransfer, Signiant, Resilio,
+Blip, LocalSend, Syncthing, Send Anywhere). The phases are ordered by impact against
+effort. Tick items off here as they land so the plan stays the record.
+
+## Where we stand
+
+**Strong already:** every route is prerendered to real HTML, with a unique title,
+description and canonical URL; structured data forms one entity graph (`src/lib/schema.ts`);
+the prerender step fails the build on empty pages or duplicate titles; one H1 per page;
+alt text and dimensions on every image; open source (AGPL) is visible.
+
+**The gaps, in one line each:**
+
+1. **URL granularity.** Each docs category is one URL (`/docs/guides` holds 46 how-tos in
+   ~13,500 words), so long-tail queries can only match an anchor on a page with a generic title.
+2. **Positioning.** Headlines carry no search terms ("Move data directly", "Built different"),
+   and there is no "why Mirall rather than X" story for the free app.
+3. **Missing standard pages.** Peers have comparison pages, a security/trust page, pricing,
+   use-case/industry pages, per-OS download pages and package-manager listings; we have none.
+4. **Technical debt.** The client re-renders instead of hydrating, blanking every page but
+   home while its chunk loads; all site copy ships in the main bundle; duplicate URL forms.
+5. **Accuracy and trust.** A few claims overreach (size "no limits", "no central server",
+   relay availability); Studios marketing contradicts the Studios docs ("No accounts",
+   "lock everywhere" vs. Console sign-in and policy settings that are honoured, not enforced).
+
+## Phase 1: quick wins
+
+- [x] Remove the dead Terms of Service footer link (`href="#"`). Terms come with the paid
+      Studios/Console service; the app itself is governed by the AGPL.
+- [x] Fix the grammar in `cta.description`.
+- [x] Remove the removed feature ("on-demand sharing") from the changelog meta description.
+- [x] Trim overlong meta descriptions (Support, Relay, Studios, Explanation, Studios guides, home)
+      to about 155 characters; retitle Relay; shorten the Studios docs hub title; drop
+      "Diátaxis" jargon from the docs hub description.
+- [x] Add the official social profiles (YouTube, Instagram, X) to `Organization.sameAs`.
+- [x] Collapse duplicate URL forms: `trailingSlash: false` and `cleanUrls: true` in `vercel.json`.
+- [x] A real, branded 404 page (`dist/404.html`, `noindex`) with links back into the site.
+- [x] Generate `sitemap.xml` at build time from `routes.ts`, with `<lastmod>` taken from a
+      committed content-hash manifest, and without `changefreq`/`priority`.
+- [x] Soften overclaims: "No Limits" (file-count caps exist), "no central server",
+      and make clear a relay is one you or someone you know runs.
+- [x] "Is Mirall free?": free for personal and commercial use; Mirall for Studios is the paid offering.
+- [x] `www.mirall.app` → `mirall.app` is a permanent 301, by a Cloudflare Redirect Rule
+      ("Redirect from WWW to root"). Vercel's own `www` redirect (307) stays behind it as a
+      fallback. `www` has no DNS record of its own; the proxied `*` wildcard covers it, so
+      Cloudflare's "may not be proxying traffic" warning on the rule is a false alarm.
+
+## Phase 2: engineering
+
+- Hydrate instead of re-rendering (`hydrateRoot`), resolve the route's lazy chunk before
+  hydrating, and `modulepreload` it from the prerendered HTML. Verify with Lighthouse
+  (CLS/LCP) and that `#anchor` deep links still scroll (playbook §2.5).
+- Split locale copy per route so a page ships only its own strings (`en.json` is ~330 KB).
+- Per-page Open Graph images (Studios, Download, Docs first).
+- `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
+- Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).
+- Stop relying on FAQ/HowTo markup for rich results (Google no longer shows them); keep it
+  only where it is harmless.
+
+## Phase 3: content investments (the growth levers)
+
+1. **One URL per doc article** for the app docs and the Studios docs, each with its own
+   title, description and breadcrumb; redirect old anchors. The anchors the desktop app
+   deep-links to (playbook §2.5) must keep working — land the app-side change first.
+2. **`/security` page:** the protocol stack, threat model, what relays and servers can and
+   cannot see, what is and is not encrypted at rest, and audit status. Every claim
+   verified in the app source (playbook §6.4).
+3. **Comparison pages,** written by hand (no programmatic templates on a young domain):
+   WeTransfer, Dropbox, LocalSend, Syncthing, Resilio; MASV/Aspera/Signiant for Studios.
+   Each is honest about the trade-off that both computers must be online.
+4. **Intent landing pages:** "send files over 100 GB", "transfer files Mac ↔ Windows/Linux",
+   "peer-to-peer file transfer"; per-OS download pages (`/download/mac`, …) with version,
+   date, system requirements and signing/checksum notes.
+5. **Pricing page** (even "free for individuals; Studios on request"), **About** page and a
+   public contact address.
+6. **Reconcile Studios marketing with the Studios docs** ("No accounts", "Locked configuration").
+7. **Distribution and proof:** AlternativeTo, Product Hunt, winget/Homebrew/Flathub,
+   transfer-time calculator, customer stories from the Studios beta.
+8. **Later:** individual troubleshooting pages from Support's symptom list; localize the
+   site into the app's five languages with hreflang.
+
+## Not worth doing (yet)
+
+- Mass "X alternative" pages: risks Google's scaled-content-abuse policy.
+- `llms.txt`: Google does not use it; cheap, but low value.
+- `AggregateRating` markup without real, visible ratings.

@@ -15,6 +15,7 @@
  * lift the rendered ones out of the body, and splice them into the head.
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -64,18 +65,23 @@ function stripShellMeta(html) {
 }
 
 const shell = stripShellMeta(await readFile(join(dist, 'index.html'), 'utf8'))
-const { render, paths } = await import(join(root, 'dist-ssr', 'entry-server.js'))
+const { render, paths, notFoundPath } = await import(join(root, 'dist-ssr', 'entry-server.js'))
 
-const failures = []
-const titles = new Map()
-
-for (const path of paths) {
-  const rendered = render(path)
-  const { body, head } = extractHoistable(rendered)
-
+function page(path) {
+  const { body, head } = extractHoistable(render(path))
   const html = shell
     .replace('</head>', `${head.join('\n    ')}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+  return { body, html }
+}
+
+const failures = []
+const titles = new Map()
+/** path → hash of what a reader sees, for the sitemap's <lastmod>. Indexable pages only. */
+const contentHashes = new Map()
+
+for (const path of paths) {
+  const { body, html } = page(path)
 
   const outDir = path === '/' ? dist : join(dist, path)
   await mkdir(outDir, { recursive: true })
@@ -101,6 +107,9 @@ for (const path of paths) {
   if (!/<meta\s+property="og:url"/i.test(headHtml)) failures.push(`${path}: no og:url in <head>`)
 
   if (titleMatch) titles.set(path, titleMatch[1])
+  if (!/<meta\s+name="robots"[^>]*noindex/i.test(headHtml)) {
+    contentHashes.set(path, hashContent(headHtml, body))
+  }
   console.log(`  ${path} → ${(html.length / 1024).toFixed(0)} KB · ${titleMatch?.[1] ?? '(no title)'}`)
 }
 
@@ -114,8 +123,84 @@ if (distinct.size !== titles.size) {
   failures.push(`duplicate <title> across routes: ${dupes.map(([p]) => p).join(', ')}`)
 }
 
+// Vercel serves dist/404.html, with a 404 status, for any path it has no file for.
+{
+  const { body, html } = page(notFoundPath)
+  if (!/<h1/i.test(body)) failures.push('404: no <h1> in rendered markup')
+  if (!/<meta\s+name="robots"[^>]*noindex/i.test(html)) failures.push('404: not noindex')
+  await writeFile(join(dist, '404.html'), html)
+  console.log('  (404) → 404.html')
+}
+
+await writeSitemap(contentHashes)
+
 if (failures.length) {
   console.error(`\nprerender failed:\n${failures.map((f) => `  ✗ ${f}`).join('\n')}`)
   process.exit(1)
 }
 console.log(`\nprerendered ${paths.length} routes, ${distinct.size} distinct titles`)
+
+/**
+ * What a reader sees: the title, the description and the main content's text. Markup, class
+ * names and asset hashes are left out, so a restyle or a rebuild does not count as a
+ * change — only the words do. Images count through their alt text.
+ */
+function hashContent(headHtml, body) {
+  const meta = [
+    headHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '',
+    headHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? '',
+  ]
+  // Only the page's own content: the navbar and footer are on every page, and a new
+  // footer link is not a reason for search engines to recrawl the whole site.
+  const main = body.match(/<main[\s\S]*<\/main>/i)?.[0] ?? body
+  const text = main
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<img[^>]*\balt="([^"]*)"[^>]*>/gi, ' $1 ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return createHash('sha256').update([...meta, text].join('\n')).digest('hex').slice(0, 16)
+}
+
+/**
+ * Writes dist/sitemap.xml from the routes that were just rendered — every indexable one,
+ * so a new route is listed without anyone remembering to.
+ *
+ * <lastmod> is the only field Google reads, and it reads it only while it stays honest.
+ * A build date would bump every page on every deploy, so the date comes from
+ * scripts/sitemap-lastmod.json, which records each page's content hash and the day that
+ * hash first appeared. A page whose words changed gets today's date and the manifest is
+ * rewritten — commit it with the change, or the next deploy reports the change again.
+ */
+async function writeSitemap(hashes) {
+  const manifestPath = join(root, 'scripts', 'sitemap-lastmod.json')
+  let manifest = {}
+  try {
+    manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
+  } catch {
+    // First run: every page starts today.
+  }
+
+  const today = new Date().toISOString().slice(0, 10)
+  const next = {}
+  for (const [path, hash] of hashes) {
+    const prev = manifest[path]
+    next[path] = prev && prev.hash === hash ? prev : { hash, lastmod: today }
+  }
+
+  const changed = JSON.stringify(next) !== JSON.stringify(manifest)
+  if (changed) {
+    await writeFile(manifestPath, `${JSON.stringify(next, null, 2)}\n`)
+    console.log('  sitemap-lastmod.json updated — commit it with this change')
+  }
+
+  const SITE = 'https://mirall.app'
+  const urls = [...hashes.keys()].map(
+    (path) =>
+      `  <url>\n    <loc>${SITE}${path === '/' ? '/' : path}</loc>\n    <lastmod>${next[path].lastmod}</lastmod>\n  </url>`,
+  )
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+  await writeFile(join(dist, 'sitemap.xml'), xml)
+  console.log(`  sitemap.xml → ${urls.length} URLs`)
+}

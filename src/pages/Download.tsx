@@ -46,7 +46,7 @@ export default function Download() {
     <>
       <Seo
         title="Download Mirall for Mac, Windows, Linux"
-        description="Secure large file transfer app for desktop. End-to-end encrypted, runs on macOS, Windows, and Linux. Free for personal use — download now."
+        description="Secure large file transfer app for desktop. End-to-end encrypted, runs on macOS, Windows, and Linux. Free to use — download now."
         path="/download"
         jsonLd={breadcrumbSchema([
           { name: 'Home', path: '/' },
