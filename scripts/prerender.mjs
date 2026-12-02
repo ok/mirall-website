@@ -72,7 +72,9 @@ function stripShellMeta(html) {
 }
 
 const shell = stripShellMeta(await readFile(join(dist, 'index.html'), 'utf8'))
-const { render, paths, notFoundPath } = await import(join(root, 'dist-ssr', 'entry-server.js'))
+const { render, renderWithCopy, routeCopy, paths, notFoundPath } = await import(
+  join(root, 'dist-ssr', 'entry-server.js'),
+)
 const failures = []
 const routeChunks = await loadRouteChunks(shell)
 
@@ -93,6 +95,7 @@ const contentHashes = new Map()
 
 for (const path of paths) {
   const { body, html } = page(path)
+  await checkCopy(path, path)
 
   const outDir = path === '/' ? dist : join(dist, path)
   await mkdir(outDir, { recursive: true })
@@ -138,6 +141,7 @@ if (distinct.size !== titles.size) {
 {
   routeChunks.set(notFoundPath, routeChunks.get('*'))
   const { body, html } = page(notFoundPath)
+  await checkCopy(notFoundPath, '*')
   if (!/<h1/i.test(body)) failures.push('404: no <h1> in rendered markup')
   if (!/<meta\s+name="robots"[^>]*noindex/i.test(html)) failures.push('404: not noindex')
   await writeFile(join(dist, '404.html'), html)
@@ -251,10 +255,42 @@ async function loadRouteChunks(shellHtml) {
       for (const dep of entry.imports ?? []) visit(dep)
     }
     visit(key)
+    // The parts of the copy the route declares load beside its module (src/lazyComponents.ts).
+    for (const part of routeCopy[path] ?? []) {
+      const entry = manifest[`virtual:copy/${part}`]
+      if (!entry) failures.push(`${path}: no chunk for copy part "${part}"`)
+      else if (!files.includes(entry.file)) files.push(entry.file)
+    }
     chunks.set(path, files)
   }
   for (const path of [...paths, '*']) {
     if (!chunks.has(path)) failures.push(`${path}: not found in src/routes.ts — route chunk cannot be preloaded`)
   }
   return chunks
+}
+
+/**
+ * The browser starts with the core copy and loads only the parts a route declares
+ * (`copy` in src/routes.ts). Render the page that way and compare it with the full
+ * render: if they differ, the route uses a string it does not load, and the browser
+ * would show a raw key, or fail to hydrate, where the prerendered page had text.
+ */
+async function checkCopy(path, route) {
+  const declared = routeCopy[route] ?? []
+  let scoped
+  try {
+    scoped = await renderWithCopy(path, declared)
+  } catch (err) {
+    failures.push(`${path}: fails to render with only its declared copy [${declared}] — ${err.message}`)
+    return
+  }
+  const full = render(path)
+  if (scoped === full) return
+  let i = 0
+  while (i < full.length && full[i] === scoped[i]) i++
+  const snip = (s) => s.slice(Math.max(0, i - 60), i + 60).replace(/\s+/g, ' ')
+  failures.push(
+    `${path}: renders differently with only its declared copy [${declared}] — add the missing part to its \`copy\` in src/routes.ts, or keep the key in the core (src/i18n/copyParts.ts)\n` +
+      `      full:   …${snip(full)}…\n      scoped: …${snip(scoped)}…`,
+  )
 }

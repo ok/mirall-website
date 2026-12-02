@@ -1,8 +1,9 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import i18n from 'i18next'
-import { initReactI18next } from 'react-i18next'
+import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { resources } from './i18n/resources'
+import { splitCopy, type CopyPart } from './i18n/copyParts'
 import { notFoundRoute, routes } from './routes'
 import { AppRoutes } from './App'
 
@@ -40,6 +41,36 @@ export function render(path: string): string {
 }
 
 export const paths = routes.map((r) => r.path)
+
+/** path → the copy parts the route declares (`copy` in src/routes.ts). */
+export const routeCopy: Record<string, CopyPart[]> = Object.fromEntries(
+  [...routes, notFoundRoute].map((r) => [r.path, r.copy ?? []]),
+)
+
+const { core, parts } = splitCopy(resources.en.translation)
+
+/**
+ * Renders a page the way the browser first sees it: with the core copy and only the
+ * given parts, not everything. The prerender compares this with render(path); any
+ * difference is a string the browser would not have when it hydrates.
+ */
+export async function renderWithCopy(path: string, copyParts: CopyPart[]): Promise<string> {
+  const scoped = i18n.createInstance()
+  await scoped.init({
+    resources: { en: { translation: core } },
+    lng: 'en',
+    fallbackLng: 'en',
+    interpolation: { escapeValue: false },
+  })
+  for (const part of copyParts) scoped.addResourceBundle('en', 'translation', parts[part], true, true)
+  return renderToString(
+    <I18nextProvider i18n={scoped}>
+      <StaticRouter location={path}>
+        <AppRoutes components={components} />
+      </StaticRouter>
+    </I18nextProvider>,
+  )
+}
 
 /** Any path no route claims; rendering it yields the 404 page for `dist/404.html`. */
 export const notFoundPath = '/404'

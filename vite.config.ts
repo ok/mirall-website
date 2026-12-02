@@ -2,6 +2,9 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { imagetools } from 'vite-imagetools'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { COPY_PARTS, splitCopy } from './src/i18n/copyParts'
 
 function preloadCriticalFonts(): Plugin {
   return {
@@ -21,6 +24,40 @@ function preloadCriticalFonts(): Plugin {
         }
         return html.replace('</head>', `  ${preloads.join('\n  ')}\n  </head>`)
       },
+    },
+  }
+}
+
+/**
+ * Serves the site's copy in pieces: `virtual:copy/core` for every page and
+ * `virtual:copy/<part>` per part of src/i18n/copyParts.ts. They are cut from the same
+ * files src/i18n/resources.ts loads whole for the prerender, so the two cannot drift.
+ */
+function copyParts(): Plugin {
+  const PREFIX = 'virtual:copy/'
+  const files = {
+    en: fileURLToPath(new URL('./src/i18n/locales/en.json', import.meta.url)),
+    studiosDocs: fileURLToPath(new URL('./src/i18n/locales/studios-docs.en.json', import.meta.url)),
+  }
+  return {
+    name: 'copy-parts',
+    resolveId(id) {
+      if (id.startsWith(PREFIX)) return `\0${id}`
+    },
+    load(id) {
+      if (!id.startsWith(`\0${PREFIX}`)) return
+      const name = id.slice(PREFIX.length + 1)
+      for (const file of Object.values(files)) this.addWatchFile(file)
+      // The same merge as src/i18n/resources.ts.
+      const all = {
+        ...JSON.parse(readFileSync(files.en, 'utf8')),
+        studiosDocs: JSON.parse(readFileSync(files.studiosDocs, 'utf8')),
+      }
+      const { core, parts } = splitCopy(all)
+      const copy = name === 'core' ? core : parts[name as keyof typeof COPY_PARTS]
+      if (!copy) this.error(`unknown copy part "${name}" — see src/i18n/copyParts.ts`)
+      // JSON.parse of a string literal parses faster than the same object as JS.
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(copy))})`
     },
   }
 }
@@ -56,7 +93,7 @@ function inlineCss(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), imagetools(), preloadCriticalFonts(), inlineCss()],
+  plugins: [react(), tailwindcss(), imagetools(), copyParts(), preloadCriticalFonts(), inlineCss()],
   build: {
     // scripts/prerender.mjs reads this to preload each route's own chunk, then deletes it.
     manifest: true,

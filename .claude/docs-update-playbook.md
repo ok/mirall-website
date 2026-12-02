@@ -76,6 +76,8 @@ Source files:
 
 All copy is data. Top-level relevant namespaces: `docs.*` and `changelog.*`.
 
+**`en.json` is one file to edit but several to download.** At build time it is cut into a small core every page loads and one chunk per part — `docs`, `changelog`, `support`, `privacy`, `impressum`, `studios`, `studiosDocs` — defined in `src/i18n/copyParts.ts`. A route names the parts it renders in `src/routes.ts` (`copy: ['docs']`). Adding docs content needs none of this. It matters when you add a **page** (declare its parts), or make a component on one page show a string from another page's part (keep that key in the core with `keep`). Get it wrong and the build says so: the prerender renders every route again with only the copy it declares and fails on any difference, naming the route.
+
 - `docs.hub` → `{ label, heading, intro, cards[], popular[] }`
 - `docs.tutorials` → `{ label, heading, intro, items: DocItem[] }`
 - `docs.guides` → `{ label, heading, intro, groups: [{ id, title, docs: DocItem[] }] }`

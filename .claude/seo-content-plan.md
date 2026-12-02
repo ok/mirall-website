@@ -62,9 +62,17 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       Measured on slow 4G: Android 0.211 → 0.000, iPhone 0.171 → 0.000, narrow desktop
       0.143 → 0.006, Mac/Windows/Linux 0.099 → 0.010. An unrecognised computer (ChromeOS)
       goes 0.008 → 0.061, still "good": its empty slot collapses once detection gives up.
-- [ ] Layout shift on `/studios` (≈0.15 on a slow connection): the hero is laid out piece by
-      piece while the HTML streams in. Smaller HTML (next item) helps; check with real-user data.
-- [ ] Split locale copy per route so a page ships only its own strings (`en.json` is ~330 KB).
+- [ ] Layout shift on `/studios`: about 0.22 on slow 4G (Google's "good" is under 0.1), up
+      from ~0.15 when first measured, so something added since has made it worse. Seen as the
+      hero laid out piece by piece while the HTML streams in. Next to investigate.
+- [x] Split the copy so a page ships only its own strings. `en.json` stays one file; the build
+      cuts it into a core and seven parts (`src/i18n/copyParts.ts`), each route declares its
+      parts in `src/routes.ts`, and they are preloaded with it. The prerender renders every
+      route again with only its declared copy and fails the build on any difference. JS loaded
+      up front, gzipped: home 226 → 133 KB, Download 234 → 141 KB, Studios 236 → 143 KB,
+      changelog 233 → 160 KB, docs 233 → 188 KB. The main bundle is 33 KB instead of 346 KB.
+- [ ] The docs pages still load all of the docs copy (~163 KB raw, ~45 KB gzipped); one part
+      per docs section would cut it further.
 - [ ] Per-page Open Graph images (Studios, Download, Docs first).
 - [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
 - [ ] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).
