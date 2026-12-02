@@ -411,7 +411,9 @@ Confirm the images render, the chrome looks current, and the sidebar works. Spot
 
 **Lint baseline:** `npm run lint` reports **2 pre-existing errors** — `src/components/Navbar.tsx` (set-state-in-effect) and `src/components/Seo.tsx` (missing `react/no-danger` rule def). They are **not yours**; confirm they're identical on `stage` and don't chase them. Add **zero** new lint problems.
 
-**SPA note:** per-route `<title>`/meta are applied client-side (React 19 metadata) — view-source shows the base title. Expected.
+**Prerendered, then hydrated.** Every route's HTML carries its own `<title>`, meta and content (view-source shows them), and the client hydrates that markup instead of rendering it again. A hydration mismatch logs React error #418 in the console and the page re-renders from scratch, so check the console after changing anything that renders differently in the browser than at build time.
+
+**`vite preview` serves the homepage HTML for every path** and lets the client render the route. That is fine for the visual check above, but it hides prerender problems: to see what Vercel serves, open `dist/<route>/index.html` itself, or serve `dist/` with a server that maps `/x` to `x/index.html` and unknown paths to `404.html`.
 
 ---
 

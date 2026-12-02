@@ -58,6 +58,8 @@ function inlineCss(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), imagetools(), preloadCriticalFonts(), inlineCss()],
   build: {
+    // scripts/prerender.mjs reads this to preload each route's own chunk, then deletes it.
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {

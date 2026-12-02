@@ -14,7 +14,7 @@
  * symptom this change exists to fix. So: strip the shell's page-specific tags,
  * lift the rendered ones out of the body, and splice them into the head.
  */
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -32,7 +32,15 @@ const PAGE_META = [
   /\s*<link\s+rel="canonical"[^>]*>/gi,
 ]
 
-/** Same tags, plus JSON-LD, as they come back out of renderToString. */
+/**
+ * Same tags, as they come back out of renderToString. These are the ones React 19 itself
+ * hoists into <head>, and on hydration it looks for them there, so that is where they go.
+ *
+ * JSON-LD is deliberately absent. React does not hoist a <script>: it hydrates it where
+ * the component rendered it, in the body. Moving it to <head> made every page with
+ * structured data fail hydration (React error #418) and re-render from scratch. Search
+ * engines read JSON-LD anywhere in the document.
+ */
 const HOISTABLE = [
   /<title>[\s\S]*?<\/title>/gi,
   /<meta\s+name="description"[^>]*\/?>/gi,
@@ -40,7 +48,6 @@ const HOISTABLE = [
   /<meta\s+property="og:[^"]*"[^>]*\/?>/gi,
   /<meta\s+name="twitter:[^"]*"[^>]*\/?>/gi,
   /<link\s+rel="canonical"[^>]*\/?>/gi,
-  /<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,
 ]
 
 function extractHoistable(markup) {
@@ -66,16 +73,20 @@ function stripShellMeta(html) {
 
 const shell = stripShellMeta(await readFile(join(dist, 'index.html'), 'utf8'))
 const { render, paths, notFoundPath } = await import(join(root, 'dist-ssr', 'entry-server.js'))
+const failures = []
+const routeChunks = await loadRouteChunks(shell)
 
 function page(path) {
   const { body, head } = extractHoistable(render(path))
+  const preloads = (routeChunks.get(path) ?? []).map(
+    (file) => `<link rel="modulepreload" crossorigin href="/${file}">`,
+  )
   const html = shell
-    .replace('</head>', `${head.join('\n    ')}\n  </head>`)
+    .replace('</head>', `${[...preloads, ...head].join('\n    ')}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
   return { body, html }
 }
 
-const failures = []
 const titles = new Map()
 /** path → hash of what a reader sees, for the sitemap's <lastmod>. Indexable pages only. */
 const contentHashes = new Map()
@@ -125,6 +136,7 @@ if (distinct.size !== titles.size) {
 
 // Vercel serves dist/404.html, with a 404 status, for any path it has no file for.
 {
+  routeChunks.set(notFoundPath, routeChunks.get('*'))
   const { body, html } = page(notFoundPath)
   if (!/<h1/i.test(body)) failures.push('404: no <h1> in rendered markup')
   if (!/<meta\s+name="robots"[^>]*noindex/i.test(html)) failures.push('404: not noindex')
@@ -133,6 +145,8 @@ if (distinct.size !== titles.size) {
 }
 
 await writeSitemap(contentHashes)
+// The manifest is a build input for this script, not something to publish.
+await rm(join(dist, '.vite'), { recursive: true, force: true })
 
 if (failures.length) {
   console.error(`\nprerender failed:\n${failures.map((f) => `  ✗ ${f}`).join('\n')}`)
@@ -203,4 +217,44 @@ async function writeSitemap(hashes) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
   await writeFile(join(dist, 'sitemap.xml'), xml)
   console.log(`  sitemap.xml → ${urls.length} URLs`)
+}
+
+/**
+ * path → the JS files that route needs beyond what the shell already loads.
+ *
+ * The client hydrates the prerendered page rather than rendering it again, and to do
+ * that it must have the route's lazy chunk before its first render (src/main.tsx).
+ * Without a preload the browser only discovers that chunk after the main bundle has run,
+ * one full round trip late. With it, the chunk downloads alongside the main bundle.
+ *
+ * The route → source file mapping comes from the import() calls in src/routes.ts;
+ * Vite's manifest maps each source file to its chunk and the chunks it imports.
+ */
+async function loadRouteChunks(shellHtml) {
+  const manifest = JSON.parse(await readFile(join(dist, '.vite', 'manifest.json'), 'utf8'))
+  const routesSrc = await readFile(join(root, 'src', 'routes.ts'), 'utf8')
+  const already = new Set([...shellHtml.matchAll(/(?:src|href)="\/([^"]+\.js)"/g)].map((m) => m[1]))
+
+  const chunks = new Map()
+  const decl = /path:\s*'([^']+)',\s*load:\s*\(\)\s*=>\s*import\('\.\/([^']+)'\)/g
+  for (const [, path, mod] of routesSrc.matchAll(decl)) {
+    const key = Object.keys(manifest).find((k) => k === `src/${mod}.tsx` || k === `src/${mod}.ts`)
+    if (!key) {
+      failures.push(`${path}: no manifest entry for ./${mod} — route chunk cannot be preloaded`)
+      continue
+    }
+    const files = []
+    const visit = (k) => {
+      const entry = manifest[k]
+      if (!entry || files.includes(entry.file)) return
+      if (!already.has(entry.file)) files.push(entry.file)
+      for (const dep of entry.imports ?? []) visit(dep)
+    }
+    visit(key)
+    chunks.set(path, files)
+  }
+  for (const path of [...paths, '*']) {
+    if (!chunks.has(path)) failures.push(`${path}: not found in src/routes.ts — route chunk cannot be preloaded`)
+  }
+  return chunks
 }
