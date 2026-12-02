@@ -78,9 +78,14 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       so a docs page loads only its own section. JS up front, gzipped: hub 188 → 140 KB,
       tutorials → 142, explanation → 148, reference → 150, guides → 168. The Studios docs stay
       one part (12 KB gzipped in all). Per-article copy belongs with per-article URLs (Phase 3).
-- [ ] Layout shift on `/docs/reference` (0.068, "good"): its tables size their columns to
-      their content, so columns re-flow while rows stream in. Fixed column widths
-      (`table-layout: fixed` with a width per column) would hold them still.
+- [ ] Low priority: `/docs/reference` shifts 0.068 ("good") when its HTML arrives
+      uncompressed and slowly, because its tables size their columns to the rows that have
+      arrived so far. Served compressed, as Vercel does, it measures 0.000. Fixed column
+      widths (`table-layout: fixed`) would remove it if field data ever shows it.
+      Measuring note: a local test server must compress its responses like Vercel does
+      (brotli). Uncompressed, the HTML arrives in many small pieces, which makes streaming
+      shifts look far worse than real visitors see. The `/studios` numbers above were taken
+      that way; compressed, `/studios` measured 0.000 both before and after its fix.
 - [ ] Per-page Open Graph images (Studios, Download, Docs first).
 - [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
 - [ ] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).
