@@ -43,8 +43,10 @@ alt text and dimensions on every image; open source (AGPL) is visible.
 - [x] Soften overclaims: "No Limits" (file-count caps exist), "no central server",
       and make clear a relay is one you or someone you know runs.
 - [x] "Is Mirall free?": free for personal and commercial use; Mirall for Studios is the paid offering.
-- [ ] **Manual:** make `www.mirall.app` → `mirall.app` a permanent (308) redirect in the
-      Vercel/Cloudflare domain settings (it is a 307 today).
+- [x] `www.mirall.app` → `mirall.app` is a permanent 301, by a Cloudflare Redirect Rule
+      ("Redirect from WWW to root"). Vercel's own `www` redirect (307) stays behind it as a
+      fallback. `www` has no DNS record of its own; the proxied `*` wildcard covers it, so
+      Cloudflare's "may not be proxying traffic" warning on the rule is a false alarm.
 
 ## Phase 2: engineering
 
