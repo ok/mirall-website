@@ -1,4 +1,4 @@
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '../lib/schema'
+import { SITE_NAME, SITE_URL, ogImageFor } from '../lib/schema'
 
 type JsonLd = Record<string, unknown>
 
@@ -16,7 +16,7 @@ export default function Seo({
   title,
   description,
   path,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage = ogImageFor(path),
   ogType = 'website',
   jsonLd,
   noindex = false,

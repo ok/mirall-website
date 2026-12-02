@@ -41,7 +41,7 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
     <>
     {newsletter && <Newsletter tone={tone} />}
     <footer className={`${c.footer} w-full py-12 px-8`}>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
         <div className="space-y-4">
           <Link to="/" aria-label="Mirall home" className="inline-block">
             <BrandLogo inverse={tone === 'dark'} />
@@ -62,6 +62,8 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
           <ul className="space-y-3 font-body text-sm">
             <li><Link className={`${c.link} transition-all`} to="/docs">{t('footer.resources.docs')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/support">{t('footer.resources.support')}</Link></li>
+            <li><Link className={`${c.link} transition-all`} to="/contact">{t('footer.resources.contact')}</Link></li>
+            <li><Link className={`${c.link} transition-all`} to="/security">{t('footer.resources.security')}</Link></li>
           </ul>
         </div>
         <div>
@@ -69,7 +71,6 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
           <ul className="space-y-3 font-body text-sm">
             <li><Link className={`${c.link} transition-all`} to="/impressum">{t('footer.legal.impressum')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/privacy">{t('footer.legal.privacy')}</Link></li>
-            <li><a className={`${c.link} transition-all`} href="#">{t('footer.legal.terms')}</a></li>
           </ul>
         </div>
       </div>

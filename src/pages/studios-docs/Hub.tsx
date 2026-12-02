@@ -36,7 +36,7 @@ export default function StudiosDocsHub() {
       header={studiosDocsHeader(t)}
       seo={
         <Seo
-          title="Mirall for Studios Documentation — the Console, Keys & Configuration"
+          title="Mirall for Studios Docs — Console, Keys & Configuration"
           description="How to run Mirall across a studio: set up the Mirall Console, issue license keys, publish configuration to every install, and connect each computer."
           path={STUDIOS_DOCS}
           jsonLd={breadcrumbSchema(studiosDocsCrumbs())}

@@ -39,13 +39,13 @@
     ],
     "popularTitle": "Popular",
     "popular": [
-      { "label": "Set up your studio in the Console", "to": "/studios/documentation/tutorials#set-up-your-studio" },
-      { "label": "Issue a license key", "to": "/studios/documentation/guides#issue-a-license-key" },
-      { "label": "Connect Mirall to your organization", "to": "/studios/documentation/guides#connect-to-an-organization" },
-      { "label": "Change a setting for everyone", "to": "/studios/documentation/guides#change-and-publish-a-profile" },
-      { "label": "Point every install at your relay", "to": "/studios/documentation/guides#use-your-studios-relay" },
-      { "label": "The settings the Console manages", "to": "/studios/documentation/reference#managed-settings" },
-      { "label": "What the Console sees", "to": "/studios/documentation/explanation#what-the-console-does" }
+      { "label": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
+      { "label": "Issue a license key", "to": "/studios/documentation/guides/issue-a-license-key" },
+      { "label": "Connect Mirall to your organization", "to": "/studios/documentation/guides/connect-to-an-organization" },
+      { "label": "Change a setting for everyone", "to": "/studios/documentation/guides/change-and-publish-a-profile" },
+      { "label": "Point every install at your relay", "to": "/studios/documentation/guides/use-your-studios-relay" },
+      { "label": "The settings the Console manages", "to": "/studios/documentation/reference/managed-settings" },
+      { "label": "What the Console sees", "to": "/studios/documentation/explanation/what-the-console-does" }
     ]
   },
   "tutorials": {
@@ -67,7 +67,7 @@
           { "type": "p", "text": "The **Overview** shows how the organization is set up: its address, your role, and whether its plan has team features." },
           { "type": "image", "src": "/studios-docs-overview.webp", "alt": "The Console Overview for Northlight Pictures: the Organization card lists the address northlight-pictures, the role Owner, and Team features enabled.", "width": 1344, "height": 1165 },
           { "type": "subheading", "text": "3. Protect your account" },
-          { "type": "p", "text": "As the owner you can reveal license keys and decide who has access, so the Overview asks you to turn on two-factor authentication until you do. Click **Turn it on** and follow [Turn on two-factor authentication](/studios/documentation/guides#turn-on-two-factor)." },
+          { "type": "p", "text": "As the owner you can reveal license keys and decide who has access, so the Overview asks you to turn on two-factor authentication until you do. Click **Turn it on** and follow [Turn on two-factor authentication](/studios/documentation/guides/turn-on-two-factor)." },
           { "type": "subheading", "text": "4. Say who people can ask" },
           { "type": "p", "text": "Open **Organization**. Every computer you manage shows your organization's name beside each setting it locks, and the support contacts when someone is asked to connect. Add a **Support page** and a **Support email**, then click **Save**." },
           { "type": "image", "src": "/studios-docs-settings-organization.webp", "alt": "The Organization page: What managed installs show, with the name Northlight Pictures, the support page https://it.northlight.example/mirall and the support email it@northlight.example.", "width": 1344, "height": 1165 },
@@ -89,9 +89,9 @@
           { "type": "p", "text": "You have an organization, a published configuration and a computer that reports to you. Issue a key for each person next, and invite whoever helps you run the Console." }
         ],
         "related": [
-          { "label": "Issue a license key", "to": "/studios/documentation/guides#issue-a-license-key" },
-          { "label": "Invite a member", "to": "/studios/documentation/guides#invite-a-member" },
-          { "label": "Keys, seats and computers", "to": "/studios/documentation/explanation#keys-and-seats" }
+          { "label": "Issue a license key", "to": "/studios/documentation/guides/issue-a-license-key" },
+          { "label": "Invite a member", "to": "/studios/documentation/guides/invite-a-member" },
+          { "label": "Keys, seats and computers", "to": "/studios/documentation/explanation/keys-and-seats" }
         ]
       }
     ]
@@ -132,12 +132,13 @@
               { "type": "note", "text": "Fill in both the support page and the support email: saving while either is empty fails in the current Console." }
             ],
             "related": [
-              { "label": "On a managed computer", "to": "/studios/documentation/reference#on-a-managed-computer" }
+              { "label": "On a managed computer", "to": "/studios/documentation/reference/on-a-managed-computer" }
             ]
           },
           {
             "id": "turn-on-two-factor",
             "title": "Turn on two-factor authentication",
+            "description": "Add a code from an authenticator app to your Mirall Console account, step by step.",
             "intro": "Adds a code from an authenticator app to your Console account. It is recommended for everyone who manages license keys, and the Overview asks every owner until it is on.",
             "blocks": [
               { "type": "steps", "items": [
@@ -165,7 +166,7 @@
               { "type": "note", "text": "An email address belongs to one organization in the Console. Someone already in another organization can't accept." }
             ],
             "related": [
-              { "label": "Roles and what they may do", "to": "/studios/documentation/reference#roles" }
+              { "label": "Roles and what they may do", "to": "/studios/documentation/reference/roles" }
             ]
           },
           {
@@ -201,13 +202,13 @@
                 { "text": "Click **Issue key**, then copy the key or the activation link." },
                 { "text": "Click **I've stored the key**." }
               ] },
-              { "type": "p", "text": "The dialog is the only place the full key is shown without a record. After that, the list shows only the key's first characters, and seeing the whole key again is a [recorded reveal](/studios/documentation/guides#send-an-activation-link)." },
+              { "type": "p", "text": "The dialog is the only place the full key is shown without a record. After that, the list shows only the key's first characters, and seeing the whole key again is a [recorded reveal](/studios/documentation/guides/send-an-activation-link)." },
               { "type": "image", "src": "/studios-docs-licenses.webp", "alt": "The License keys page: four keys with the person's email, the Default profile, a status, the number of computers and the date issued; one key is revoked.", "width": 1344, "height": 1165 },
               { "type": "p", "text": "The line under the heading counts the seats in use. Going over your plan is shown, never blocked." }
             ],
             "related": [
-              { "label": "Send someone their activation link", "to": "/studios/documentation/guides#send-an-activation-link" },
-              { "label": "Keys, seats and computers", "to": "/studios/documentation/explanation#keys-and-seats" }
+              { "label": "Send someone their activation link", "to": "/studios/documentation/guides/send-an-activation-link" },
+              { "label": "Keys, seats and computers", "to": "/studios/documentation/explanation/keys-and-seats" }
             ]
           },
           {
@@ -225,7 +226,7 @@
               { "type": "note", "text": "The activation link becomes available once configuration delivery is set up for your organization. Until then the details say so instead of offering the buttons." }
             ],
             "related": [
-              { "label": "Connect Mirall to your organization", "to": "/studios/documentation/guides#connect-to-an-organization" }
+              { "label": "Connect Mirall to your organization", "to": "/studios/documentation/guides/connect-to-an-organization" }
             ]
           },
           {
@@ -254,7 +255,7 @@
               { "type": "note", "text": "Revoking does not remove configuration a computer has already applied, and it cannot recall anything already shared with that computer." }
             ],
             "related": [
-              { "label": "License key statuses", "to": "/studios/documentation/reference#key-statuses" }
+              { "label": "License key statuses", "to": "/studios/documentation/reference/statuses#key-statuses" }
             ]
           }
         ]
@@ -279,8 +280,8 @@
               { "type": "note", "text": "**Publish** waits while the form has unsaved changes. If delivery fails, the line reads **Failed** and offers **Retry**." }
             ],
             "related": [
-              { "label": "The settings the Console manages", "to": "/studios/documentation/reference#managed-settings" },
-              { "label": "Profiles, templates and locks", "to": "/studios/documentation/explanation#profiles-templates-and-locks" }
+              { "label": "The settings the Console manages", "to": "/studios/documentation/reference/managed-settings" },
+              { "label": "Profiles, templates and locks", "to": "/studios/documentation/explanation/profiles-templates-and-locks" }
             ]
           },
           {
@@ -298,7 +299,7 @@
               { "type": "p", "text": "To delete a profile, open it and choose **Delete profile** from the **⋯** menu. That works only when no key uses it." }
             ],
             "related": [
-              { "label": "Move a key to another profile", "to": "/studios/documentation/guides#move-a-key-to-another-profile" }
+              { "label": "Move a key to another profile", "to": "/studios/documentation/guides/move-a-key-to-another-profile" }
             ]
           },
           {
@@ -345,8 +346,8 @@
               { "type": "note", "text": "Backups stay encrypted with each person's own passphrase. Your organization stores them; it cannot open them." }
             ],
             "related": [
-              { "label": "Backup folder paths", "to": "/studios/documentation/reference#backup-folder-paths" },
-              { "label": "Back up Mirall", "to": "/docs/guides#back-up-mirall" }
+              { "label": "Backup folder paths", "to": "/studios/documentation/reference/backup-folder-paths" },
+              { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" }
             ]
           }
         ]
@@ -358,6 +359,7 @@
           {
             "id": "use-your-studios-relay",
             "title": "Point every install at your relay",
+            "description": "Hand your studio's relay to every computer from the Mirall Console: set the relay key and when to use the relay in a profile, then publish it.",
             "intro": "Your studio's relay carries the connections a firewall would otherwise stop. We set it up with you as part of the rollout; this is how the Console hands it to every computer.",
             "blocks": [
               { "type": "steps", "items": [
@@ -368,8 +370,8 @@
               { "type": "p", "text": "The relay key is not a secret: anyone who has it can use the relay, and it can't read what it carries. Each computer shows both settings as set by your organization." }
             ],
             "related": [
-              { "label": "Your studio's relay", "to": "/studios/documentation/explanation#studio-relay" },
-              { "label": "Relays, and what they can see", "to": "/docs/explanation#relays" }
+              { "label": "Your studio's relay", "to": "/studios/documentation/explanation/studio-relay" },
+              { "label": "Relays, and what they can see", "to": "/docs/explanation/relays" }
             ]
           }
         ]
@@ -381,6 +383,7 @@
           {
             "id": "connect-to-an-organization",
             "title": "Connect Mirall to your organization",
+            "description": "For the person at the computer: connect Mirall to your organization with the activation link your administrator sent, and what connecting means.",
             "intro": "For the person at the computer. Your organization can manage some of Mirall's settings on the computers it looks after, and your administrator sends you an activation link to connect this one.",
             "blocks": [
               { "type": "steps", "items": [
@@ -396,9 +399,9 @@
               { "type": "note", "text": "While connected, Mirall tells your organization this computer's name, its Mirall version and operating system, which of the organization's settings are in effect, and whether its backup is working — and that it left, when you leave. Never your files, your spaces, or who you share with. The [privacy policy](/privacy#managed) has the details." }
             ],
             "related": [
-              { "label": "Back up Mirall", "to": "/docs/guides#back-up-mirall" },
-              { "label": "Choose what Mirall records", "to": "/docs/guides#configure-activity-recording" },
-              { "label": "Connect through a relay", "to": "/docs/guides#use-a-relay" }
+              { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" },
+              { "label": "Choose what Mirall records", "to": "/docs/guides/configure-activity-recording" },
+              { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" }
             ]
           },
           {
@@ -416,8 +419,8 @@
               { "type": "note", "text": "Everything here is reported by the app. Nothing on this page is enforced, and no report blocks anyone." }
             ],
             "related": [
-              { "label": "Computer statuses", "to": "/studios/documentation/reference#instance-statuses" },
-              { "label": "What computers report", "to": "/studios/documentation/explanation#what-computers-report" }
+              { "label": "Computer statuses", "to": "/studios/documentation/reference/statuses#instance-statuses" },
+              { "label": "What computers report", "to": "/studios/documentation/explanation/what-computers-report" }
             ]
           }
         ]
@@ -440,7 +443,7 @@
               { "type": "p", "text": "**Who** names the member, or **Mirall app** for a computer that connected or left, or **System**. **Export CSV** downloads the entries that match the filters." }
             ],
             "related": [
-              { "label": "Audit log actions", "to": "/studios/documentation/reference#audit-actions" }
+              { "label": "Audit log actions", "to": "/studios/documentation/reference/audit-actions" }
             ]
           }
         ]
@@ -492,6 +495,7 @@
       {
         "id": "managed-settings",
         "title": "Settings the Console manages",
+        "description": "Every setting a Mirall Console profile or template can set. A setting you set is locked; Security settings only tighten; Policy settings are honoured, not enforced.",
         "intro": "Every setting a profile or template can set. A setting set there is locked on every install; one left alone stays each person's own, at the app's default until they change it. **Security** settings can only be tightened; **Policy** settings are honoured by the app, not enforced.",
         "table": {
           "columns": ["Setting", "Values", "App default", "Kind"],
@@ -501,7 +505,7 @@
             ["Record local activity (`audit.enabled`)", "**Required**. Can be required, never turned off; the person always sees that it is on.", "On", "Security"],
             ["Keep activity for (`audit.retentionDays`)", "30, 90 or 365 days", "90 days", "Policy"],
             ["Send activity to this Console (`audit.forwardingEnabled`)", "Shown, but can't be set yet: it waits for the Mirall release that forwards activity.", "Off", "Security"],
-            ["Backup folder — Windows (`backup.folder.windows`)", "A [folder path](#backup-folder-paths) with `{install}`", "None", "Policy"],
+            ["Backup folder — Windows (`backup.folder.windows`)", "A [folder path](/studios/documentation/reference/backup-folder-paths) with `{install}`", "None", "Policy"],
             ["Backup folder — macOS (`backup.folder.macos`)", "The same, as the share is mounted on macOS, e.g. `/Volumes/…`", "None", "Policy"],
             ["Backup folder — Linux (`backup.folder.linux`)", "The same, as the share is mounted on Linux, e.g. `/mnt/…`", "None", "Policy"],
             ["Require a backup (`backup.required`)", "**Required**. Each computer must keep a backup; the person still chooses their own passphrase.", "Off", "Security"]
@@ -522,53 +526,54 @@
         ]
       },
       {
-        "id": "key-statuses",
-        "title": "License key statuses",
-        "table": {
-          "columns": ["Status", "Means"],
-          "rows": [
-            ["Active", "In use. Computers can connect with it and receive its profile."],
-            ["Suspended", "Paused. **Resume key** makes it active again."],
-            ["Revoked", "Ended for good. It stopped receiving configuration, freed its seat and retired its computers. It can't be changed again."]
-          ]
-        }
-      },
-      {
-        "id": "delivery-statuses",
-        "title": "Profile delivery",
-        "intro": "The **Delivery** column on **Profiles** and the line at the top of a profile.",
-        "table": {
-          "columns": ["Status", "Means"],
-          "rows": [
-            ["Not published", "Nothing has been sent to your fleet yet."],
-            ["Unpublished changes", "Saved changes have not been published. On the profile's own page this reads **Not delivered**."],
-            ["Publishing", "A version is on its way to your fleet."],
-            ["Live", "The version reached your fleet, on the date shown."],
-            ["Failed", "The version could not be delivered. **Retry** sends it again."]
-          ]
-        }
-      },
-      {
-        "id": "instance-statuses",
-        "title": "Computer statuses",
-        "intro": "What the columns on **Instances** and a computer's details say.",
-        "table": {
-          "columns": ["Column", "Value", "Means"],
-          "rows": [
-            ["Status", "Active", "Reported in the last 14 days."],
-            ["Status", "Dormant", "No report for 14 days. Its next report makes it active again."],
-            ["Status", "Retired", "It left the organization, or its key was revoked. Hidden until you click **Show retired**."],
-            ["Configuration", "Up to date", "It applied its profile's live version."],
-            ["Configuration", "Behind by <n>", "It applied an older version of its profile."],
-            ["Configuration", "Other profile", "It applied a version of another profile, such as before its key was moved."],
-            ["Configuration", "Nothing applied", "It hasn't applied any of your configuration yet."],
-            ["Backup", "Protected · At risk · Stopped", "How its backup is doing, as the app judges it."],
-            ["Backup", "Not set up", "It has no backup."],
-            ["Computer", "New on this key", "It joined the key in the last 14 days while another computer still used the key."],
-            ["Details", "Not applied", "Settings it received but did not apply."],
-            ["Details", "Not locked, ignored", "Settings it received without a lock, which it ignores."]
-          ]
-        }
+        "id": "statuses",
+        "title": "Statuses",
+        "intro": "What the statuses in the Console mean: for license keys, for a profile's delivery, and for each computer.",
+        "blocks": [
+          { "type": "subheading", "id": "key-statuses", "text": "License keys" },
+          {
+            "type": "table",
+            "columns": ["Status", "Means"],
+            "rows": [
+              ["Active", "In use. Computers can connect with it and receive its profile."],
+              ["Suspended", "Paused. **Resume key** makes it active again."],
+              ["Revoked", "Ended for good. It stopped receiving configuration, freed its seat and retired its computers. It can't be changed again."]
+            ]
+          },
+          { "type": "subheading", "id": "delivery-statuses", "text": "Profile delivery" },
+          { "type": "p", "text": "The **Delivery** column on **Profiles** and the line at the top of a profile." },
+          {
+            "type": "table",
+            "columns": ["Status", "Means"],
+            "rows": [
+              ["Not published", "Nothing has been sent to your fleet yet."],
+              ["Unpublished changes", "Saved changes have not been published. On the profile's own page this reads **Not delivered**."],
+              ["Publishing", "A version is on its way to your fleet."],
+              ["Live", "The version reached your fleet, on the date shown."],
+              ["Failed", "The version could not be delivered. **Retry** sends it again."]
+            ]
+          },
+          { "type": "subheading", "id": "instance-statuses", "text": "Computers" },
+          { "type": "p", "text": "What the columns on **Instances** and a computer's details say." },
+          {
+            "type": "table",
+            "columns": ["Column", "Value", "Means"],
+            "rows": [
+              ["Status", "Active", "Reported in the last 14 days."],
+              ["Status", "Dormant", "No report for 14 days. Its next report makes it active again."],
+              ["Status", "Retired", "It left the organization, or its key was revoked. Hidden until you click **Show retired**."],
+              ["Configuration", "Up to date", "It applied its profile's live version."],
+              ["Configuration", "Behind by <n>", "It applied an older version of its profile."],
+              ["Configuration", "Other profile", "It applied a version of another profile, such as before its key was moved."],
+              ["Configuration", "Nothing applied", "It hasn't applied any of your configuration yet."],
+              ["Backup", "Protected · At risk · Stopped", "How its backup is doing, as the app judges it."],
+              ["Backup", "Not set up", "It has no backup."],
+              ["Computer", "New on this key", "It joined the key in the last 14 days while another computer still used the key."],
+              ["Details", "Not applied", "Settings it received but did not apply."],
+              ["Details", "Not locked, ignored", "Settings it received without a lock, which it ignores."]
+            ]
+          }
+        ]
       },
       {
         "id": "audit-actions",
@@ -609,6 +614,7 @@
       {
         "id": "what-the-console-does",
         "title": "What the Console does, and what it never sees",
+        "description": "What the Mirall Console holds (keys, profiles, members, the audit log and computer reports) and what it never sees: your files, your spaces, who shares with whom.",
         "blocks": [
           { "type": "p", "text": "Mirall moves files directly between the computers that need them. The Console sits beside that, not in the middle of it: it issues license keys, holds the configuration each computer should have, and shows what each computer reports about itself." },
           { "type": "p", "text": "So the Console holds your organization's keys, profiles, members and audit log, and the reports computers send. It never holds your files, your spaces, or who shares with whom; none of that passes through it." },
@@ -618,6 +624,7 @@
       {
         "id": "keys-and-seats",
         "title": "Keys, seats and computers",
+        "description": "Why a Mirall license key belongs to a person rather than a computer, how seats are counted, and why a license never stops a transfer.",
         "blocks": [
           { "type": "p", "text": "A license key belongs to one person, not to a computer. Someone with a laptop and an edit-suite workstation uses one key on both, and both receive the profile the key carries. The key is what you move, suspend or revoke when that person's situation changes." },
           { "type": "p", "text": "Each person with an active key takes one seat, however many computers they use. The seat count is a signal for you and for us, never a lock: going over your plan shows on **License keys**, and no transfer ever stops because of a license." },
@@ -628,6 +635,7 @@
       {
         "id": "profiles-templates-and-locks",
         "title": "Profiles, templates and locks",
+        "description": "How profiles, templates and locks fit together in the Mirall Console: a setting you set is locked, and everything else stays the person's own.",
         "blocks": [
           { "type": "p", "text": "A profile is a set of settings for a group of people, and each key carries one. A template is a baseline several profiles share: a profile based on one inherits its settings, adds its own, and can't undo what the template locks." },
           { "type": "p", "text": "Setting a value is the same as locking it. A computer applies the settings its organization locks and shows each as **Set by <organization>**; everything else stays the person's own choice. That keeps the line clear for the person at the computer: a setting is either theirs or yours, never a default you might quietly change later." },
@@ -647,6 +655,7 @@
       {
         "id": "what-computers-report",
         "title": "What computers report, and why nothing is enforced",
+        "description": "What a connected computer reports to the Mirall Console and when, and why the Console never blocks a computer, a person or a transfer because of it.",
         "blocks": [
           { "type": "p", "text": "A connected computer reports its name, its Mirall version and operating system, which of your configuration it has applied and anything it could not apply, and whether its backup is set up and working. It reports when it starts, when its configuration changes, once a day, and when it leaves." },
           { "type": "p", "text": "**Instances** shows those reports as they are. A computer behind on its configuration, or with a backup at risk, is something to follow up on: the Console never blocks a computer, a person or a transfer because of a report. The privacy policy sets out exactly what a report holds, in [section 8](/privacy#managed)." }

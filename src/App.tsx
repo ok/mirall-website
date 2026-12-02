@@ -1,9 +1,7 @@
-import { lazy, Suspense, useEffect, createElement, type ComponentType } from 'react'
+import { Suspense, useEffect, createElement, type ComponentType } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { routes } from './routes'
-
-/** Code-split on the client — one chunk per route, fetched on navigation. */
-const lazyComponents = new Map(routes.map((r) => [r.path, r.eager ?? lazy(r.load)]))
+import { notFoundRoute, routes } from './routes'
+import { lazyComponents } from './lazyComponents'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -32,16 +30,21 @@ export function AppRoutes({
           {routes.map((r) => (
             <Route key={r.path} path={r.path} element={createElement(components.get(r.path)!)} />
           ))}
+          <Route path={notFoundRoute.path} element={createElement(components.get(notFoundRoute.path)!)} />
         </Routes>
       </Suspense>
     </>
   )
 }
 
-export default function App() {
+/**
+ * `components` lets `main.tsx` hand in the landing route already resolved, so the first
+ * render matches the prerendered HTML instead of suspending on its chunk.
+ */
+export default function App({ components }: { components?: Map<string, ComponentType> }) {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <AppRoutes components={components} />
     </BrowserRouter>
   )
 }

@@ -39,16 +39,16 @@
       "description": "Share single files, or a whole folder that keeps itself in sync as you work. Others can browse it and take what they need, or mirror it to their own device as a live copy that follows every change."
     },
     "noLimits": {
-      "title": "No Limits, No Meter",
-      "description": "Move a 500 GB master as easily as a PDF. No size caps and no per-GB bill — ever. Transfers pause and resume, pick themselves back up when the other person returns, and every finished file is checked against the original."
+      "title": "No Size Caps, No Meter",
+      "description": "Move a 500 GB master as easily as a PDF — single files run into the terabytes, with no per-GB bill, ever. Transfers pause and resume, pick themselves back up when the other person returns, and every finished file is checked against the original."
     },
     "direct": {
       "title": "Direct Device-to-Device",
-      "description": "Files move straight between devices over encrypted connections, served in place from the originals. No server stores your files, and when a blocked network needs a relay in between, it forwards ciphertext it cannot read."
+      "description": "Files move straight between devices over encrypted connections, served in place from the originals. No server stores your files, and when a blocked network needs a relay — one you or someone you know runs — it forwards ciphertext it cannot read."
     },
     "encrypted": {
       "title": "Encrypted by Default",
-      "description": "Every connection between devices is end-to-end encrypted, with no keys to manage. On your device, Mirall encrypts its own records — which spaces you're in, who's in them, and what you share — and keeps your identity key in the system keychain, so a stolen laptop reveals none of it."
+      "description": "Every connection between devices is end-to-end encrypted, with no keys to manage. On your device, Mirall encrypts its own records — your spaces, your downloads, your activity — and locks your identity key with the system keychain, so a copy of Mirall's data can't pass for you."
     }
   },
   "howItWorks": {
@@ -94,7 +94,7 @@
       },
       {
         "question": "Is it really encrypted?",
-        "answer": "Yes. Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces, and there's no central server that could be breached. On your own device, Mirall's records are encrypted at rest and your identity key is wrapped using your operating system's keychain, so copying Mirall's data folder gives up neither."
+        "answer": "Yes. Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces — and since no server ever holds your files, there's no central store of them to breach. On your own device, Mirall's records are encrypted at rest and your identity key is wrapped using your operating system's keychain, so copying Mirall's data folder gives up neither. Your profile is the exception: your name, your picture and the names of the folders you share are stored as the members of your spaces receive them, unencrypted."
       },
       {
         "question": "What if my computer is lost or replaced?",
@@ -122,7 +122,7 @@
       },
       {
         "question": "Is Mirall free?",
-        "answer": "Mirall is free for personal use, and we plan to offer additional paid services in the future."
+        "answer": "Yes. The Mirall app is free for personal and commercial use — no size caps, no per-GB fees, no subscription. [Mirall for Studios](/studios), for teams that run Mirall across a studio, is the paid offering."
       },
       {
         "question": "How do I keep Mirall up to date?",
@@ -135,6 +135,7 @@
     "title": "Download Mirall",
     "description": "Available for macOS, Windows, and Linux. Pick your platform and start moving data directly between devices in seconds. Once installed, Mirall keeps itself up to date — new versions arrive in the background.",
     "downloadFor": "Download for {{platform}}",
+    "allPlatforms": "All platforms",
     "otherPlatforms": "Other platforms",
     "anotherComputer": "Downloading for another computer?",
     "desktop": "Desktop app",
@@ -147,9 +148,90 @@
     },
     "install": {
       "mac": "Open the `.dmg` and drag Mirall to your **Applications** folder.",
-      "windows": "Double-click the `.msix` and choose **Install**. If Windows says the app package can't be opened, [install it from PowerShell instead](/docs/guides#install-on-windows).",
+      "windows": "Double-click the `.msix` and choose **Install**. If Windows says the app package can't be opened, [install it from PowerShell instead](/docs/guides/install-on-windows).",
       "linux": "The AppImage needs the executable bit before it will run: `chmod +x Mirall.AppImage && ./Mirall.AppImage`"
+    },
+    "requirementsHeading": "System requirements",
+    "installSteps": "Install steps for {{os}}",
+    "updates": "Mirall updates itself on Mac, Windows and with the Linux AppImage. [Update Mirall](/docs/guides/update-mirall) covers choosing to be asked first.",
+    "osNames": {
+      "mac": "Mac",
+      "windows": "Windows",
+      "linux": "Linux"
     }
+  },
+  "downloadPages": {
+    "labels": {
+      "version": "Latest version",
+      "released": "{{version}}, released {{date}}",
+      "releaseNotes": "Release notes",
+      "requires": "Requires",
+      "package": "Package",
+      "signing": "Signing",
+      "updates": "Updates",
+      "install": "Install Mirall",
+      "otherPlatforms": "Mirall for other computers",
+      "allDownloads": "All downloads"
+    },
+    "mac": {
+      "seoTitle": "Download Mirall for Mac (Apple Silicon and Intel)",
+      "seoDescription": "Mirall for macOS 12 or later, on Apple Silicon and Intel Macs. Signed and notarized by Apple, and it updates itself. Free peer-to-peer file transfer.",
+      "title": "Mirall for Mac",
+      "intro": "Send large files straight from your Mac to the people you share with. Nothing goes through a cloud, and there is no size cap.",
+      "builds": [
+        { "platform": "darwin-arm64", "label": "Download for Apple Silicon" },
+        { "platform": "darwin-x64", "label": "Download for Intel" }
+      ],
+      "which": "Not sure which Mac you have? Open the Apple menu and choose **About This Mac**. A **Chip** line means Apple Silicon; a **Processor** line means Intel.",
+      "requires": "macOS 12 Monterey or later",
+      "package": "A `.dmg` disk image, one for Apple Silicon and one for Intel",
+      "signing": "Signed and notarized by Apple",
+      "updates": "Mirall updates itself in the background. A new version installs when you next quit and reopen Mirall, or straight away with **Restart now**.",
+      "steps": [
+        { "title": "Open the disk image", "text": "Double-click `Mirall.dmg` in your **Downloads** folder." },
+        { "title": "Copy Mirall to Applications", "text": "Drag **Mirall** onto the **Applications** folder in the window that opens." },
+        { "title": "Open Mirall", "text": "Open it from **Applications** or Launchpad. The first time, macOS asks whether to open an app downloaded from the internet: choose **Open**." }
+      ]
+    },
+    "windows": {
+      "seoTitle": "Download Mirall for Windows 10 and 11",
+      "seoDescription": "Mirall for Windows 10 version 1903 or later and Windows 11, on x64. A signed MSIX package that updates itself. Free peer-to-peer file transfer.",
+      "title": "Mirall for Windows",
+      "intro": "Send large files straight from your PC to the people you share with. Nothing goes through a cloud, and there is no size cap.",
+      "builds": [
+        { "platform": "win32-x64", "label": "Download for Windows" }
+      ],
+      "requires": "Windows 10 version 1903 or later, or Windows 11, on x64",
+      "package": "An `.msix` package",
+      "signing": "Signed with a code-signing certificate",
+      "updates": "Mirall updates itself in the background. A new version installs the next time you quit and reopen Mirall.",
+      "steps": [
+        { "title": "Open the package", "text": "Double-click `Mirall.msix` in your **Downloads** folder and choose **Install**." },
+        { "title": "If Windows can't open it", "text": "When Windows says the app package can't be opened, [install it from PowerShell instead](/docs/guides/install-on-windows): one command, no administrator rights." },
+        { "title": "Allow Mirall through the firewall", "text": "On first launch Windows asks about **Mirall** and its background process, **bare**. Allow both, or devices on the same network can't reach each other ([how to fix it later](/docs/guides/allow-mirall-through-a-firewall))." }
+      ]
+    },
+    "linux": {
+      "seoTitle": "Download Mirall for Linux (AppImage, x64 and ARM64)",
+      "seoDescription": "Mirall for Linux as an AppImage, on x64 and ARM64. Runs without FUSE and updates itself in place. Free peer-to-peer file transfer.",
+      "title": "Mirall for Linux",
+      "intro": "Send large files straight from your Linux machine to the people you share with. Nothing goes through a cloud, and there is no size cap.",
+      "builds": [
+        { "platform": "linux-x64", "label": "Download for x64" },
+        { "platform": "linux-arm64", "label": "Download for ARM64" }
+      ],
+      "which": "Not sure which you need? `uname -m` prints `x86_64` for x64 and `aarch64` for ARM64.",
+      "requires": "64-bit Linux with a graphical desktop, on x64 or ARM64. No FUSE or `libfuse2` needed.",
+      "package": "An AppImage, one for x64 and one for ARM64",
+      "signing": "Not signed",
+      "updates": "The AppImage updates itself in place. A new version installs when you next quit and reopen Mirall, or straight away with **Restart now**.",
+      "steps": [
+        { "title": "Make it executable", "text": "Run `chmod +x Mirall.AppImage` in the folder you saved it to." },
+        { "title": "Start Mirall", "text": "Run `./Mirall.AppImage`, or double-click it in your file manager." },
+        { "title": "Check your firewall", "text": "A firewall that refuses incoming traffic, such as `ufw` once it is on, keeps devices on the same network apart. [Allow Mirall through your firewall](/docs/guides/allow-mirall-through-a-firewall) has the rule." }
+      ]
+    },
+    "notifyMe": "Prefer to decide each time? Set **Install updates** to **Notify me** in **Settings → General** ([Update Mirall](/docs/guides/update-mirall))."
   },
   "preview": {
     "label": "Preview",
@@ -159,7 +241,7 @@
   },
   "cta": {
     "title": "Your files. Your devices. No copies in between.",
-    "description": "Join the movement that share files the way it should be — direct, encrypted, and free from cloud lock-in.",
+    "description": "Share files the way it should work — direct, encrypted, and free from cloud lock-in.",
     "primaryButton": "Download Mirall",
     "secondaryButton": "Read the Docs",
     "studios": "Running a studio?",
@@ -177,7 +259,7 @@
   },
   "handoff": {
     "title": "Mirall runs on your computer",
-    "text": "Mirall is a desktop app for macOS, Windows and Linux, free for personal use. Send yourself the link and open it on your computer.",
+    "text": "Mirall is a free desktop app for macOS, Windows and Linux. Send yourself the link and open it on your computer.",
     "share": "Send to my computer",
     "copy": "Copy link",
     "copied": "Link copied",
@@ -202,13 +284,14 @@
     "resources": {
       "title": "Resources",
       "docs": "Documentation",
-      "support": "Support"
+      "support": "Support",
+      "contact": "Contact",
+      "security": "Security"
     },
     "legal": {
       "title": "Legal",
       "impressum": "Impressum",
-      "privacy": "Privacy Policy",
-      "terms": "Terms of Service"
+      "privacy": "Privacy Policy"
     }
   },
   "newsletter": {
@@ -246,10 +329,87 @@
       "again": "Subscribe again"
     }
   },
+  "contact": {
+    "seoTitle": "Contact Mirall — Support, Studios, Security & Press",
+    "seoDescription": "How to reach the people who build Mirall: in-app feedback for problems in the app, email for installs, Studios, security, privacy and everything else.",
+    "title": "Contact",
+    "heading": "Talk to the people who build Mirall.",
+    "intro": "We read every message ourselves. Pick what fits, and it reaches the right place first time.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyAria": "Copy {{email}}",
+    "routes": [
+      {
+        "title": "Something's wrong in Mirall",
+        "text": "Click **Send Feedback** in the top right corner of the app. Mirall attaches the version you're running and your platform, so we start from the same facts. Add your email if you'd like a reply.",
+        "links": [
+          { "label": "Fixes for common problems", "to": "/support" }
+        ]
+      },
+      {
+        "title": "Mirall won't install or open",
+        "text": "Write to us with your operating system and its version, the file you downloaded, and the exact message you saw. If Mirall opens but can't connect, attach a diagnostics file.",
+        "email": "support@mirall.app",
+        "links": [
+          { "label": "Install Mirall on Windows when the package won't open", "to": "/docs/guides/install-on-windows" },
+          { "label": "Send us a diagnostics file", "to": "/docs/guides/save-diagnostics" }
+        ]
+      },
+      {
+        "title": "Studios and teams",
+        "text": "Studios join through the closed beta. Tell us how you move files today, and we'll get in touch to set you up. Already in the beta? Write to us.",
+        "email": "support@mirall.app",
+        "links": [
+          { "label": "Request beta access", "to": "/studios#beta" },
+          { "label": "Studios documentation", "to": "/studios/documentation" }
+        ]
+      },
+      {
+        "title": "A security problem",
+        "text": "Report it privately, never in a public issue. A private advisory on GitHub is preferred; email works if you don't use GitHub.",
+        "email": "security@mirall.app",
+        "links": [
+          { "label": "Report a vulnerability on GitHub", "to": "https://github.com/ok/mirall/security/advisories/new" },
+          { "label": "How Mirall protects your files", "to": "/security" }
+        ]
+      },
+      {
+        "title": "Privacy and your data",
+        "text": "Questions about the privacy policy, or about data we hold about you.",
+        "email": "privacy@mirall.app",
+        "links": [
+          { "label": "Privacy policy", "to": "/privacy" }
+        ]
+      },
+      {
+        "title": "Everything else",
+        "text": "Press, partnerships, or just hello.",
+        "email": "hello@mirall.app",
+        "links": []
+      }
+    ],
+    "follow": "Follow Mirall",
+    "company": "Mirall is made by Zsapping Software in Berlin. We answer in English and German.",
+    "impressum": "Impressum"
+  },
+  "notFound": {
+    "seoTitle": "Page not found — Mirall",
+    "label": "404",
+    "title": "This page doesn't exist",
+    "text": "The link may be mistyped, or the page may have moved. Everything Mirall is one click away from here.",
+    "home": "Back to mirall.app",
+    "links": {
+      "download": "Download",
+      "docs": "Documentation",
+      "support": "Support",
+      "contact": "Contact",
+      "changelog": "Changelog"
+    }
+  },
   "studios": {
     "seo": {
       "title": "Mirall for Studios — File Transfer Without the Cloud",
-      "description": "Move plates, renders and masters straight between your studio's computers. No cloud upload, no transfer service, no third party holding a copy. Request access to the closed beta."
+      "description": "Move plates, renders and masters straight between your studio's computers — no cloud upload, no transfer service, no third party holding a copy."
     },
     "nav": {
       "how": "How it works",
@@ -273,7 +433,7 @@
         "title": "Working on your own?",
         "link": "Get the free desktop app"
       },
-      "facts": ["No cloud storage", "No accounts", "Encrypted end to end", "Computer to computer", "macOS · Windows · Linux"],
+      "facts": ["No cloud storage", "No accounts on any computer", "Encrypted end to end", "Computer to computer", "macOS · Windows · Linux"],
       "imageAlt": "The Mirall app showing the Northlight · Ep 104 space: two shared folders, one of them mirrored, three shared files with one downloading, a drop zone and five members"
     },
     "replaces": {
@@ -389,8 +549,8 @@
     },
     "relayPage": {
       "seo": {
-        "title": "Relay — Mirall for Studios",
-        "description": "When a network blocks direct connections, a Mirall relay carries them without being able to read them, on infrastructure your studio owns. Set up with you as part of your rollout."
+        "title": "Self-Hosted Relay — Mirall for Studios",
+        "description": "When a network blocks direct connections, a Mirall relay on your studio's own infrastructure carries them without being able to read them."
       },
       "crumb": "Mirall for Studios",
       "crumbHere": "Relay",
@@ -438,7 +598,7 @@
         "Hit send — we'll get back to you"
       ]
     },
-    "note": "No external ticketing system, no email chains. Everything stays in the app.",
+    "note": "Can't open Mirall at all? Write to **support@mirall.app**, or see [every way to reach us](/contact).",
     "problems": {
       "title": "Common problems",
       "intro": "These come up often enough to be worth naming. Each one links to the part of the documentation that goes further.",
@@ -447,127 +607,127 @@
           "symptom": "On Windows, the installer says the app package can't be opened",
           "check": "The error comes from **App Installer**, the Windows component behind a double-clicked `.msix` — not from Mirall, and not from the part of Windows that does the installing. One PowerShell command installs it directly and skips App Installer entirely. Mirall needs **Windows 10 version 1903 or later**; on anything older, neither way installs it.",
           "linkLabel": "Install Mirall on Windows when the package won't open",
-          "to": "/docs/guides#install-on-windows"
+          "to": "/docs/guides/install-on-windows"
         },
         {
           "symptom": "Your avatar has a coloured ring, or a transfer won't start",
           "check": "Red means Mirall can't reach anyone — this device has no network, or the network is blocking Mirall. Amber means it is still connecting, or can reach some people but not others. The notification's **What can I do?** opens a page that names the likely cause and lists what to try, in order. When this device has no network at all, the button reads **Show details** instead.",
           "linkLabel": "Fix a connection problem",
-          "to": "/docs/guides#fix-a-connection-problem"
+          "to": "/docs/guides/fix-a-connection-problem"
         },
         {
           "symptom": "Your relay reads “Unreachable” and people stop connecting",
           "check": "A relay that doesn't answer can get in the way of connections that would otherwise work. In **Settings → Network**, switch off **Use a relay** until whoever runs it has it back up, then switch it on again and run **Test** from the row's menu.",
           "linkLabel": "Connect through a relay",
-          "to": "/docs/guides#use-a-relay"
+          "to": "/docs/guides/use-a-relay"
         },
         {
           "symptom": "Someone you invited is stuck on “Waiting to be let into…”",
           "check": "A member of the space has to be online and reachable before anyone can be let in. That includes **auto-approve**, which removes the approval step but not the hand-over — the link carries the address of the space, never the key to it.",
           "linkLabel": "Fix a join that gets stuck",
-          "to": "/docs/guides#fix-a-stuck-join"
+          "to": "/docs/guides/fix-a-stuck-join"
         },
         {
           "symptom": "An invite link is refused",
           "check": "Every link carries an expiry — 2 hours, 2 days, or 2 weeks. Once it lapses, Mirall reads **This invite link has expired**; if a member's device only catches the expiry while checking the request, it arrives as **declined** instead. **That invite link wasn't valid** means the link was cut short or altered on the way — copy it again in full. Either way, a fresh link from a member fixes it.",
           "linkLabel": "Invite people to a space",
-          "to": "/docs/guides#invite-people"
+          "to": "/docs/guides/invite-people"
         },
         {
           "symptom": "A file reads “Not available” or “Owner offline” and won't download",
           "check": "Files are served from the device that shared them, not from a server. The person who shared it has to be online, running Mirall and reachable from your network while you download.",
           "linkLabel": "Spaces, members & availability",
-          "to": "/docs/explanation#spaces-members-availability"
+          "to": "/docs/explanation/spaces-members-availability"
         },
         {
           "symptom": "Two of your devices on the same Wi-Fi show each other as offline",
           "check": "When everyone else sees both devices online, the two are on one network and the firewall on each is refusing the other. Allow Mirall through the firewall on one of them — either one is enough.",
           "linkLabel": "Allow Mirall through your firewall",
-          "to": "/docs/guides#allow-mirall-through-a-firewall"
+          "to": "/docs/guides/allow-mirall-through-a-firewall"
         },
         {
           "symptom": "A large download stopped part-way",
           "check": "A download keeps what it has received and carries on from there once you're both online again — unless you paused it yourself, in which case it waits for **Resume**. It starts over only if the sharer changed the file in the meantime. If the row names a local problem — **Permission denied** or **Download folder unavailable** — fix that and it resumes on its own. **Disk full** does too when Mirall caught it before starting; if the disk filled up partway, free some space and press **Retry**.",
           "linkLabel": "Pause, resume, cancel, or retry a transfer",
-          "to": "/docs/guides#manage-a-transfer"
+          "to": "/docs/guides/manage-a-transfer"
         },
         {
           "symptom": "A notification says the download folder is unavailable",
           "check": "Mirall can't reach the folder it saves into — usually an external drive or a network share that went away. Reconnect it, or use **Choose another folder** on the notification to pick another for that space, and the waiting downloads resume on their own while the sharer is online. In a different folder they start from the beginning.",
           "linkLabel": "Fix a download folder Mirall can't reach",
-          "to": "/docs/guides#fix-a-missing-download-folder"
+          "to": "/docs/guides/fix-a-missing-download-folder"
         },
         {
           "symptom": "A download stops with “File integrity check failed”",
           "check": "What arrived didn't match the file the sharer published, so Mirall throws it away rather than keep a damaged copy. It usually means the file changed on their computer while you were downloading. Once their Mirall has picked up the change, the download starts over on its own — or press **Retry**.",
           "linkLabel": "Pause, resume, cancel, or retry a transfer",
-          "to": "/docs/guides#manage-a-transfer"
+          "to": "/docs/guides/manage-a-transfer"
         },
         {
           "symptom": "Mirall won't let you share or mirror a folder",
           "check": "Some places are off limits, and the dialog names the rule: a top-level personal folder such as Desktop or Documents (pick a subfolder instead), anything inside the folder Mirall downloads into — **Downloads**, unless you changed it — a folder synced by Dropbox, iCloud Drive, OneDrive or a similar service, and system folders. A mirror also can't go in a folder that starts programs or holds keys, such as `~/.ssh`. On Windows with OneDrive backing up your Desktop and Documents, everything in them counts as cloud-synced.",
           "linkLabel": "Share a whole folder",
-          "to": "/docs/guides#share-a-folder"
+          "to": "/docs/guides/share-a-folder"
         },
         {
           "symptom": "A folder is too big to share, or a space won't take more files",
           "check": "A shared folder holds up to **5,000 files** — the preview says so, and **Add Folder** stays unavailable — and a space takes up to **100 files** shared on their own. Every file counts, including generated or hidden folders such as `node_modules` and `.git`. Share a smaller folder, split it into several shares, or gather loose files into a folder and share that.",
           "linkLabel": "Share a whole folder",
-          "to": "/docs/guides#share-a-folder"
+          "to": "/docs/guides/share-a-folder"
         },
         {
           "symptom": "On a Mac, a folder in Desktop or Documents says “Permission denied”",
           "check": "macOS asks before any app reads those folders, and a **Don't Allow** sticks. Open **System Settings → Privacy & Security → Files and Folders**, switch on Desktop or Documents for Mirall, then press **Try again** on the folder.",
           "linkLabel": "Share a whole folder",
-          "to": "/docs/guides#share-a-folder"
+          "to": "/docs/guides/share-a-folder"
         },
         {
           "symptom": "Your edits in a mirrored folder keep being undone",
           "check": "A mirror is read-only: it always matches the owner's folder. An edited file reads **Edited locally**, the owner's version comes back within seconds, and your edit is kept beside it as `name (conflicted copy).ext`. A file you delete comes back the same way. Copy a file out of the mirror before you work on it.",
           "linkLabel": "Mirroring & the read-only model",
-          "to": "/docs/explanation#mirroring-read-only"
+          "to": "/docs/explanation/mirroring-read-only"
         },
         {
           "symptom": "Files the owner deleted are still in your mirror",
           "check": "When a large part of a folder disappears at once, a mirror holds back from deleting it, so an incomplete file list can never wipe your disk. If the owner really did remove more than half the folder, the leftovers stay. Delete them yourself — they won't come back, because the owner no longer shares them.",
           "linkLabel": "Mirroring & the read-only model",
-          "to": "/docs/explanation#mirroring-read-only"
+          "to": "/docs/explanation/mirroring-read-only"
         },
         {
           "symptom": "After a restore, Mirall won't let you change anything",
           "check": "A backup can be older than what your contacts last saw from you, so Mirall holds changes until someone you share a space with comes online and confirms nothing newer exists. If nobody does, ask anyone in one of your spaces for an invite code and use **Rejoin with invite**.",
           "linkLabel": "Restore from a backup on a new computer",
-          "to": "/docs/guides#restore-from-a-backup"
+          "to": "/docs/guides/restore-from-a-backup"
         },
         {
           "symptom": "Mirall opens on “Mirall can't open your data”",
           "check": "Your operating system's secure storage changed — after a reset, a migration or on a new user account — so Mirall can no longer unlock your identity. Your data is still on the device. **Restore from a backup** brings everything back; **Try again** helps when the keychain was only briefly unavailable. Without a backup, **Start fresh and create a new identity** sets the old data aside, and you rejoin your spaces with new invites.",
           "linkLabel": "Open your data when Mirall can't",
-          "to": "/docs/guides#if-mirall-cant-open-your-data"
+          "to": "/docs/guides/if-mirall-cant-open-your-data"
         },
         {
           "symptom": "You've forgotten your backup passphrase",
           "check": "Nobody can reset it, us included. While your current computer still runs Mirall, use **Change passphrase** in **Settings → Backup** — it doesn't ask for the old one, and the backup switches to the new passphrase at once. Without that computer, the backup can't be opened.",
           "linkLabel": "Back up Mirall",
-          "to": "/docs/guides#back-up-mirall"
+          "to": "/docs/guides/back-up-mirall"
         },
         {
           "symptom": "Backup says another computer is backing up into this folder",
           "check": "Each computer needs a backup folder of its own, so choose a separate one for this computer. And restore onto a new computer only once the old installation is gone: the same identity on two computers at once breaks it for the people you share with. To use Mirall on a second computer, install it fresh there and join your spaces with invites.",
           "linkLabel": "Back up Mirall",
-          "to": "/docs/guides#back-up-mirall"
+          "to": "/docs/guides/back-up-mirall"
         },
         {
           "symptom": "Desktop notifications don't arrive",
           "check": "**Mute when Mirall is focused** is on to start with, so nothing pops up while Mirall's window is in front, and **Online status changes** and **Download paused** start switched off. Mirall can't see your operating system's own settings either: check that Focus or Do Not Disturb is off and that notifications are allowed for Mirall.",
           "linkLabel": "Configure notifications",
-          "to": "/docs/guides#configure-notifications"
+          "to": "/docs/guides/configure-notifications"
         },
         {
           "symptom": "Mirall shows “Mirall needs to be restarted”, “Mirall's background service stopped” or “Mirall is already running”",
           "check": "**Mirall needs to be restarted** means parts of Mirall no longer match, usually after an update: quit Mirall completely and open it again, and reinstall the latest version if it keeps coming back. **Mirall's background service stopped** means the part that runs in the background failed several times in a row — quit and reopen Mirall, and if it happens again, tell us with **Send Feedback**. **Mirall is already running** means another copy — a beta beside the regular app, say — is using the same data: quit the other copy, then quit this one and open it again.",
           "linkLabel": "Update Mirall",
-          "to": "/docs/guides#update-mirall"
+          "to": "/docs/guides/update-mirall"
         }
       ]
     },
@@ -595,6 +755,14 @@
       "explanation": "Explanation",
       "changelog": "Changelog",
       "onThisPage": "On this page"
+    },
+    "pager": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "sidebar": {
+      "showAll": "Show all {{count}}",
+      "showFewer": "Show fewer"
     },
     "hub": {
       "label": "Documentation",
@@ -628,17 +796,17 @@
       ],
       "popularTitle": "Popular",
       "popular": [
-        { "label": "Send your first files", "to": "/docs/tutorials#send-your-first-files" },
-        { "label": "Invite people to a space", "to": "/docs/guides#invite-people" },
-        { "label": "Approve or deny join requests", "to": "/docs/guides#approve-join-requests" },
-        { "label": "Fix a join that gets stuck", "to": "/docs/guides#fix-a-stuck-join" },
-        { "label": "Fix a connection problem", "to": "/docs/guides#fix-a-connection-problem" },
-        { "label": "Connect through a relay", "to": "/docs/guides#use-a-relay" },
-        { "label": "Share a whole folder", "to": "/docs/guides#share-a-folder" },
-        { "label": "Mirror a folder to disk", "to": "/docs/guides#mirror-a-folder-to-disk" },
-        { "label": "File statuses", "to": "/docs/reference#file-statuses" },
-        { "label": "Keyboard shortcuts", "to": "/docs/reference#keyboard-shortcuts" },
-        { "label": "Review what happened in your spaces", "to": "/docs/guides#review-your-activity" },
+        { "label": "Send your first files", "to": "/docs/tutorials/send-your-first-files" },
+        { "label": "Invite people to a space", "to": "/docs/guides/invite-people" },
+        { "label": "Approve or deny join requests", "to": "/docs/guides/approve-join-requests" },
+        { "label": "Fix a join that gets stuck", "to": "/docs/guides/fix-a-stuck-join" },
+        { "label": "Fix a connection problem", "to": "/docs/guides/fix-a-connection-problem" },
+        { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" },
+        { "label": "Share a whole folder", "to": "/docs/guides/share-a-folder" },
+        { "label": "Mirror a folder to disk", "to": "/docs/guides/mirror-a-folder-to-disk" },
+        { "label": "File statuses", "to": "/docs/reference/file-statuses" },
+        { "label": "Keyboard shortcuts", "to": "/docs/reference/keyboard-shortcuts" },
+        { "label": "Review what happened in your spaces", "to": "/docs/guides/review-your-activity" },
         { "label": "What's new", "to": "/changelog" }
       ]
     },
@@ -668,9 +836,9 @@
             { "type": "note", "text": "Nothing downloads automatically. Members always see what's available and choose what to pull onto their own device." }
           ],
           "related": [
-            { "label": "Invite people to a space", "to": "/docs/guides#invite-people" },
-            { "label": "Approve or deny join requests", "to": "/docs/guides#approve-join-requests" },
-            { "label": "File statuses", "to": "/docs/reference#file-statuses" }
+            { "label": "Invite people to a space", "to": "/docs/guides/invite-people" },
+            { "label": "Approve or deny join requests", "to": "/docs/guides/approve-join-requests" },
+            { "label": "File statuses", "to": "/docs/reference/file-statuses" }
           ]
         },
         {
@@ -691,9 +859,9 @@
             { "type": "note", "text": "Sharing a folder never doubles its disk usage — Mirall serves the files in place, from the originals." }
           ],
           "related": [
-            { "label": "Share a whole folder", "to": "/docs/guides#share-a-folder" },
-            { "label": "Mirror a folder to disk", "to": "/docs/guides#mirror-a-folder-to-disk" },
-            { "label": "Sharing without a second copy", "to": "/docs/explanation#sharing-in-place" }
+            { "label": "Share a whole folder", "to": "/docs/guides/share-a-folder" },
+            { "label": "Mirror a folder to disk", "to": "/docs/guides/mirror-a-folder-to-disk" },
+            { "label": "Sharing without a second copy", "to": "/docs/explanation/sharing-in-place" }
           ]
         }
       ]
@@ -710,6 +878,7 @@
             {
               "id": "create-a-space",
               "title": "Create a space",
+              "description": "Create a Mirall space: give it a name and an icon, and initialize it. You invite people from inside the space afterwards.",
               "blocks": [
                 { "type": "steps", "items": [
                   { "text": "Click **Create Space** on the Shared Spaces screen." },
@@ -720,12 +889,13 @@
                 { "type": "note", "text": "Creating a space doesn't hand you an invite. Open the space and use **Invite** when you're ready to add someone." }
               ],
               "related": [
-                { "label": "Invite people to a space", "to": "/docs/guides#invite-people" }
+                { "label": "Invite people to a space", "to": "/docs/guides/invite-people" }
               ]
             },
             {
               "id": "join-a-space",
               "title": "Join a space",
+              "description": "Join a Mirall space with an invite link or code, and what happens while you wait for a member to approve you.",
               "blocks": [
                 { "type": "steps", "items": [
                   { "text": "Click **Join Space** on the Shared Spaces screen." },
@@ -740,13 +910,14 @@
               ],
               "image": { "src": "/docs-join-waiting.webp", "alt": "Mirall waiting to be let into a space, naming who sent the invite as not verified yet, with a Cancel request button", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Approve or deny join requests", "to": "/docs/guides#approve-join-requests" },
-                { "label": "Fix a join that gets stuck", "to": "/docs/guides#fix-a-stuck-join" }
+                { "label": "Approve or deny join requests", "to": "/docs/guides/approve-join-requests" },
+                { "label": "Fix a join that gets stuck", "to": "/docs/guides/fix-a-stuck-join" }
               ]
             },
             {
               "id": "invite-people",
               "title": "Invite people to a space",
+              "description": "Create an invite link for a Mirall space: choose whether people need your approval, when the link expires, and whether it also works as a web link.",
               "blocks": [
                 { "type": "p", "text": "Open the space and click **Invite**. The dialog asks you three things before it mints a link:" },
                 { "type": "bullets", "items": [
@@ -759,9 +930,9 @@
               ],
               "image": { "src": "/docs-invite-to-space.webp", "alt": "Mirall's Invite to Space dialog with Auto-approve and Web link toggles and a link expiry choice of 2 hours, 2 days, or 2 weeks", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Approve or deny join requests", "to": "/docs/guides#approve-join-requests" },
-                { "label": "Membership & approval", "to": "/docs/explanation#membership-approval" },
-                { "label": "Fix a join that gets stuck", "to": "/docs/guides#fix-a-stuck-join" }
+                { "label": "Approve or deny join requests", "to": "/docs/guides/approve-join-requests" },
+                { "label": "Membership & approval", "to": "/docs/explanation/membership-approval" },
+                { "label": "Fix a join that gets stuck", "to": "/docs/guides/fix-a-stuck-join" }
               ]
             },
             {
@@ -777,8 +948,8 @@
               ],
               "image": { "src": "/docs-approval-review.webp", "alt": "Mirall's “Requests to Join” dialog listing people waiting to join, with Approve selected and Approve all buttons", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Membership & approval", "to": "/docs/explanation#membership-approval" },
-                { "label": "Fix a join that gets stuck", "to": "/docs/guides#fix-a-stuck-join" }
+                { "label": "Membership & approval", "to": "/docs/explanation/membership-approval" },
+                { "label": "Fix a join that gets stuck", "to": "/docs/guides/fix-a-stuck-join" }
               ]
             },
             {
@@ -790,20 +961,21 @@
                   { "title": "Check both devices are running Mirall", "text": "A join request travels straight from one device to the other, so a member of the space has to be online and running Mirall at the moment the link is used. A closed app or a sleeping laptop on your side is enough to stall it. Running in the background counts — Mirall in the menu bar or the notification area is reachable." },
                   { "title": "Look where the request actually appears", "text": "The banner is **inside the space**. From the Shared Spaces overview all you get is a **“1 waiting”** pill on that space's tile. Mirall also raises a notice with a **Review** button, and a desktop notification — unless **Join requests** is switched off in **Settings → Notifications**, or Mirall isn't running at all." },
                   { "title": "Check your own connection", "text": "Open your **Profile** page and click **Connection**. If the headline reads **Connecting to the Mirall network…** rather than **Network is healthy**, nothing can reach you yet. Read the **Suggestions** under the headline — that is where the warnings about your network type appear, such as **Your connection uses changing ports** or **Your network keeps dropping traffic to the Mirall network**. A relay carries the connections a network like that will not." },
-                  { "title": "Rule out a firewall or a VPN", "text": "Mirall connects over UDP, and a VPN, a company network, or a firewall that blocks it will stop two devices finding each other. On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare** — Windows asks about each on first launch, and those prompts are easy to dismiss by accident. A Linux firewall can keep two devices on the same network apart in the same way; [Allow Mirall through your firewall](/docs/guides#allow-mirall-through-a-firewall) has the rule for it. If you are on a VPN, try again with it off. Sharing a phone's connection has the same effect: both devices end up behind the carrier's network, where a direct connection often cannot be made." },
+                  { "title": "Rule out a firewall or a VPN", "text": "Mirall connects over UDP, and a VPN, a company network, or a firewall that blocks it will stop two devices finding each other. On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare** — Windows asks about each on first launch, and those prompts are easy to dismiss by accident. A Linux firewall can keep two devices on the same network apart in the same way; [Allow Mirall through your firewall](/docs/guides/allow-mirall-through-a-firewall) has the rule for it. If you are on a VPN, try again with it off. Sharing a phone's connection has the same effect: both devices end up behind the carrier's network, where a direct connection often cannot be made." },
                   { "title": "Leave both apps running", "text": "A device that is waiting keeps knocking on its own, so once you are reachable the request arrives without anyone having to paste the link again." }
                 ] },
                 { "type": "note", "text": "**Auto-approve** changes none of this. It removes the decision, not the hand-over: the link carries the address of the space, never the key to it, so a device that is already a member still has to be reachable to let someone in. Until one is, the person joining waits exactly as they would without it." }
               ],
               "related": [
-                { "label": "Fix a connection problem", "to": "/docs/guides#fix-a-connection-problem" },
-                { "label": "Network status", "to": "/docs/reference#network-status" },
-                { "label": "Membership & approval", "to": "/docs/explanation#membership-approval" }
+                { "label": "Fix a connection problem", "to": "/docs/guides/fix-a-connection-problem" },
+                { "label": "Network status", "to": "/docs/reference/network-status" },
+                { "label": "Membership & approval", "to": "/docs/explanation/membership-approval" }
               ]
             },
             {
               "id": "favorite-a-space",
               "title": "Favorite a space",
+              "description": "Pin a space as a favorite to filter the Shared Spaces list, and open your first nine favorites from anywhere with Cmd/Ctrl + 1 to 9.",
               "blocks": [
                 { "type": "p", "text": "Open the space, open the **More** menu, and choose **Add to Favorites**. Back on the Shared Spaces screen you can then filter the list by **All Spaces** or **Favorites**. Once a space is pinned, the same menu entry reads **Remove from Favorites**." },
                 { "type": "p", "text": "Each favorite gets its own keyboard shortcut: `Cmd/Ctrl + 1` to `9` open your first nine favorites, oldest favorite first, from anywhere in Mirall. A favorite keeps its number while the list reorders, and its card shows the number when you hover over or focus it." },
@@ -813,6 +985,7 @@
             {
               "id": "leave-a-space",
               "title": "Leave a space",
+              "description": "Leave a Mirall space, or withdraw a request to join one. Files you've downloaded and folders you mirror stay on your device.",
               "blocks": [
                 { "type": "p", "text": "Open the space, open the **More** menu, and choose **Leave Space**. Mirall cancels any in-flight transfers and drops the space's records from your device. Files you've already downloaded, and any folder you were mirroring, stay where they are — they're yours." },
                 { "type": "p", "text": "If you're waiting to be approved rather than already a member, the same button reads **Cancel request** and simply withdraws your request." }
@@ -833,9 +1006,9 @@
                 { "type": "note", "text": "The **Space Storage** panel still works on an unsupported space, so you can see what it takes up before you go, and leaving reclaims it. Anything you already downloaded from it is an ordinary file on your disk and stays there after you leave." }
               ],
               "related": [
-                { "label": "Create a space", "to": "/docs/guides#create-a-space" },
-                { "label": "Leave a space", "to": "/docs/guides#leave-a-space" },
-                { "label": "Privacy & security model", "to": "/docs/explanation#privacy-security" }
+                { "label": "Create a space", "to": "/docs/guides/create-a-space" },
+                { "label": "Leave a space", "to": "/docs/guides/leave-a-space" },
+                { "label": "Privacy & security model", "to": "/docs/explanation/privacy-security" }
               ]
             }
           ]
@@ -846,34 +1019,39 @@
           "docs": [
             {
               "id": "share-files",
-              "title": "Share individual files",
+              "title": "Share and unshare individual files",
+              "description": "Share files of any size with a Mirall space straight from where they sit on your disk, and stop offering one when you no longer want to.",
               "blocks": [
                 { "type": "p", "text": "Drag files onto the **Drop to Share** zone in the sidebar, or use **Share…** to pick them from your computer. While you drag a file over the space, the drop zone grows to fill the whole area, so you don't have to aim carefully. Mirall offers the file to the space right away." },
                 { "type": "p", "text": "Mirall shares the file **in place**, straight from the original on your disk. Sharing never doubles a file's disk usage, and when you edit a shared file, the change is picked up where it lies." },
                 { "type": "p", "text": "There's no size limit. Hundreds of gigabytes, or a file into the terabytes, all work the same way — content is streamed in chunks rather than uploaded as a whole. Mirall does need a moment to index a file before sharing can start, so expect a short **Preparing** step on something that large. Members waiting on it can watch that preparation progress rather than staring at a blank spinner." },
-                { "type": "p", "text": "Each file you share shows how many members already have it — see [See who has your file](/docs/guides#see-who-is-downloading)." },
-                { "type": "note", "text": "Want to share a whole folder instead of picking files? See **Share a whole folder**." }
+                { "type": "p", "text": "Each file you share shows how many members already have it — see [See who has your file](/docs/guides/see-who-is-downloading)." },
+                { "type": "note", "text": "Want to share a whole folder instead of picking files? See **Share a whole folder**." },
+                { "type": "subheading", "id": "unshare-a-file", "text": "Stop sharing a file" },
+                { "type": "p", "text": "Hover over a file you added, or move to it with the keyboard, and click the trash button — **Unshare from Space** — so it's no longer offered to other members. To remove several at once, tick them and use **Unshare N** (see [Download or unshare several files at once](/docs/guides/select-several-files)). Files members have already downloaded stay on their devices — unsharing only stops offering new copies. Your own original is untouched." }
               ]
             },
             {
               "id": "download-a-file",
               "title": "Download a file",
+              "description": "Download a file another member shared, directly from their device to yours, and choose the folder it goes to.",
               "blocks": [
                 { "type": "p", "text": "Click **Download to…** on any file shared by another member. A menu opens with the space's download folder ticked, any other folders you've used recently, and **Choose Folder…**. Pick one and the file transfers directly from their device to yours, showing live progress, average speed, and an estimate of the time remaining." },
                 { "type": "image", "src": "/docs-download-to-menu.webp", "alt": "A shared file in Mirall with its Download to… menu open, the space's Downloads folder ticked above Choose Folder…", "width": 1344, "height": 1165 },
-                { "type": "p", "text": "Every space has its own download folder, and the folder you pick becomes it — Mirall confirms with **Downloads from <space> now go to <folder>**. A file from a shared folder keeps its subfolders under it. To pick the folder before you download anything, see [Choose where a space's downloads go](/docs/guides#set-a-space-download-folder)." },
+                { "type": "p", "text": "Every space has its own download folder, and the folder you pick becomes it — Mirall confirms with **Downloads from <space> now go to <folder>**. A file from a shared folder keeps its subfolders under it. To pick the folder before you download anything, see [Choose where a space's downloads go](/docs/guides/set-a-space-download-folder)." },
                 { "type": "p", "text": "When a download finishes, a green shield appears next to the file. That's Mirall confirming the contents it received match the owner's original exactly." }
               ],
               "related": [
-                { "label": "Download or unshare several files at once", "to": "/docs/guides#select-several-files" },
-                { "label": "File statuses", "to": "/docs/reference#file-statuses" }
+                { "label": "Download or unshare several files at once", "to": "/docs/guides/select-several-files" },
+                { "label": "File statuses", "to": "/docs/reference/file-statuses" }
               ]
             },
             {
               "id": "manage-a-transfer",
               "title": "Pause, resume, cancel, or retry a transfer",
+              "description": "Pause, resume, cancel or retry a download in Mirall, and what happens on its own when your network drops or the sender goes offline.",
               "blocks": [
-                { "type": "p", "text": "If your network drops or the member you're downloading from goes offline, the transfer pauses on its own and picks back up from where it left off once that person is back. A member who has set an upload limit is a different case — they are still there, just sending slowly — so the transfer waits its turn instead of failing, and an interrupted download keeps retrying on its own for as long as it makes progress. Only a few downloads run at once; the rest read **Waiting** until one ahead of them finishes. You can also take control by hand — the buttons on a file row change with its state. The [Transfers page](/docs/guides#see-all-transfers) carries the same buttons for every download in every space, and pauses or resumes them all at once:" },
+                { "type": "p", "text": "If your network drops or the member you're downloading from goes offline, the transfer pauses on its own and picks back up from where it left off once that person is back. A member who has set an upload limit is a different case — they are still there, just sending slowly — so the transfer waits its turn instead of failing, and an interrupted download keeps retrying on its own for as long as it makes progress. Only a few downloads run at once; the rest read **Waiting** until one ahead of them finishes. You can also take control by hand — the buttons on a file row change with its state. The [Transfers page](/docs/guides/see-all-transfers) carries the same buttons for every download in every space, and pauses or resumes them all at once:" },
                 { "type": "bullets", "items": [
                   "**Pause Download** — stop a running download. Its progress is kept, so resuming costs you nothing.",
                   "**Cancel** — stop a running download outright and throw away what's been received.",
@@ -886,7 +1064,7 @@
                 { "type": "p", "text": "A mirrored folder has no per-file download controls. To hold or stop everything a folder is pulling, use the mirror's own **Pause syncing**, **Resume syncing**, and **Unmount Mirror** actions, or the **Pause** in the band above its file list." }
               ],
               "related": [
-                { "label": "Pause, resume, move, or stop a mirror", "to": "/docs/guides#manage-a-mirror" }
+                { "label": "Pause, resume, move, or stop a mirror", "to": "/docs/guides/manage-a-mirror" }
               ]
             },
             {
@@ -905,9 +1083,9 @@
                 { "type": "note", "text": "A download is listed while it is running, waiting, paused or failed. A file its owner is still indexing isn't listed yet, and a finished download leaves the page." }
               ],
               "related": [
-                { "label": "Pause, resume, cancel, or retry a transfer", "to": "/docs/guides#manage-a-transfer" },
-                { "label": "Limit how much bandwidth Mirall uses", "to": "/docs/guides#limit-bandwidth" },
-                { "label": "The Transfers page", "to": "/docs/reference#transfers-page" }
+                { "label": "Pause, resume, cancel, or retry a transfer", "to": "/docs/guides/manage-a-transfer" },
+                { "label": "Limit how much bandwidth Mirall uses", "to": "/docs/guides/limit-bandwidth" },
+                { "label": "The Transfers page", "to": "/docs/reference/transfers-page" }
               ]
             },
             {
@@ -924,13 +1102,6 @@
                 { "type": "note", "text": "This works for loose files in a space and for files inside a folder you share. It only appears on files you own — you don't see who has other people's files." }
               ],
               "image": { "src": "/docs-peer-downloads.webp", "alt": "A shared file in Mirall expanded to show each person downloading it, with their avatar and progress", "width": 1344, "height": 1165 }
-            },
-            {
-              "id": "unshare-a-file",
-              "title": "Unshare a file",
-              "blocks": [
-                { "type": "p", "text": "Hover over a file you added, or move to it with the keyboard, and click the trash button — **Unshare from Space** — so it's no longer offered to other members. To remove several at once, tick them and use **Unshare N** (see [Download or unshare several files at once](/docs/guides#select-several-files)). Files members have already downloaded stay on their devices — unsharing only stops offering new copies. Your own original is untouched." }
-              ]
             },
             {
               "id": "select-several-files",
@@ -951,8 +1122,8 @@
                 { "type": "note", "text": "Selecting works on a space's own files and on folders you browse. A folder you share or mirror has no boxes." }
               ],
               "related": [
-                { "label": "Download a file", "to": "/docs/guides#download-a-file" },
-                { "label": "Find a file in a big folder", "to": "/docs/guides#find-a-file-in-a-folder" }
+                { "label": "Download a file", "to": "/docs/guides/download-a-file" },
+                { "label": "Find a file in a big folder", "to": "/docs/guides/find-a-file-in-a-folder" }
               ]
             }
           ]
@@ -977,8 +1148,8 @@
               ],
               "image": { "src": "/docs-add-folder.webp", "alt": "Mirall's Add Folder dialog with a folder path, a share name field, and a Next: Preview button", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Sharing without a second copy", "to": "/docs/explanation#sharing-in-place" },
-                { "label": "Pause adding a folder", "to": "/docs/guides#pause-adding-a-folder" }
+                { "label": "Sharing without a second copy", "to": "/docs/explanation/sharing-in-place" },
+                { "label": "Pause adding a folder", "to": "/docs/guides/pause-adding-a-folder" }
               ]
             },
             {
@@ -999,14 +1170,15 @@
                 { "type": "p", "text": "A folder you mirror carries the same band and the same **Pause**, holding the download instead of the reading." }
               ],
               "related": [
-                { "label": "Share a whole folder", "to": "/docs/guides#share-a-folder" },
-                { "label": "Pause, resume, move, or stop a mirror", "to": "/docs/guides#manage-a-mirror" },
-                { "label": "The folder screen", "to": "/docs/reference#folder-screen" }
+                { "label": "Share a whole folder", "to": "/docs/guides/share-a-folder" },
+                { "label": "Pause, resume, move, or stop a mirror", "to": "/docs/guides/manage-a-mirror" },
+                { "label": "The folder screen", "to": "/docs/reference/folder-screen" }
               ]
             },
             {
               "id": "browse-a-shared-folder",
               "title": "Browse a folder someone shared",
+              "description": "Look through a folder another member shared without downloading it: open its subfolders, see what each one holds, and pick the files you want.",
               "blocks": [
                 { "type": "p", "text": "Open a folder another member shared to see what's inside without downloading everything. A folder you're only looking through is marked **Browse**." },
                 { "type": "p", "text": "Subfolders are rows you can open and close. Each one tells you what's inside before you open it: how many files it holds and their total size, how many are already on your device, how many are downloading right now, and how many subfolders it contains. Above the list sit the **Select files** button, the filter, a button naming where downloads go, and **Expand all** — it opens the whole tree at once, and flips to **Collapse all** to fold it back up." },
@@ -1016,13 +1188,14 @@
               ],
               "image": { "src": "/docs-folder-browse.webp", "alt": "A shared folder in Mirall browsed as a tree, with a select box, a filter box, a Downloads button and Collapse all above the list and the People and Folder tiles beside it", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Find a file in a big folder", "to": "/docs/guides#find-a-file-in-a-folder" },
-                { "label": "Mirror a folder to disk", "to": "/docs/guides#mirror-a-folder-to-disk" }
+                { "label": "Find a file in a big folder", "to": "/docs/guides/find-a-file-in-a-folder" },
+                { "label": "Mirror a folder to disk", "to": "/docs/guides/mirror-a-folder-to-disk" }
               ]
             },
             {
               "id": "find-a-file-in-a-folder",
               "title": "Find a file in a big folder",
+              "description": "Narrow a shared folder of thousands of files to the ones you need by filtering on any part of a name, with Cmd/Ctrl + F.",
               "intro": "A shared folder can hold thousands of files. The filter above the list narrows it as you type — on your screen only, and without touching what anyone else sees. A space's own files have the same filter.",
               "blocks": [
                 { "type": "steps", "items": [
@@ -1041,8 +1214,8 @@
                 { "type": "note", "text": "The filter never leaves your screen: it shares nothing, unshares nothing, and members see the folder in full. Clearing it restores exactly the subfolders you had open before you started typing." }
               ],
               "related": [
-                { "label": "Browse a folder someone shared", "to": "/docs/guides#browse-a-shared-folder" },
-                { "label": "The folder screen", "to": "/docs/reference#folder-screen" }
+                { "label": "Browse a folder someone shared", "to": "/docs/guides/browse-a-shared-folder" },
+                { "label": "The folder screen", "to": "/docs/reference/folder-screen" }
               ]
             },
             {
@@ -1078,8 +1251,8 @@
               ],
               "image": { "src": "/docs-folder-mirrored.webp", "alt": "A mirrored folder in Mirall with every file marked “On your device” and confirmed by a green verified shield, and a Folder tile reading Up to date", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Rename a folder, or move it on disk", "to": "/docs/guides#edit-a-folder" },
-                { "label": "Mirroring & the read-only model", "to": "/docs/explanation#mirroring-read-only" }
+                { "label": "Rename a folder, or move it on disk", "to": "/docs/guides/edit-a-folder" },
+                { "label": "Mirroring & the read-only model", "to": "/docs/explanation/mirroring-read-only" }
               ]
             },
             {
@@ -1109,13 +1282,14 @@
                 { "type": "p", "text": "The name belongs to whoever owns the folder, so on a mirror it's shown but not editable: **Michael owns this folder, so only they can rename it.**" }
               ],
               "related": [
-                { "label": "Pause, resume, move, or stop a mirror", "to": "/docs/guides#manage-a-mirror" },
-                { "label": "What the activity log records", "to": "/docs/reference#activity-events" }
+                { "label": "Pause, resume, move, or stop a mirror", "to": "/docs/guides/manage-a-mirror" },
+                { "label": "What the activity log records", "to": "/docs/reference/activity-events" }
               ]
             },
             {
               "id": "see-who-is-mirroring",
               "title": "See who has a folder, and how they're doing",
+              "description": "See who owns a shared folder, who keeps a live copy of it, and how far each of them has synced.",
               "intro": "Every folder names the people who have it. The **People** tile beside the file list shows the owner first, then everyone keeping a live copy — and it reads the same whether the folder is yours or someone else's.",
               "blocks": [
                 { "type": "p", "text": "Under **Owner** is the person the folder belongs to, with a dot for whether they're online. Under **Mirroring · 3** is everyone mirroring it. One person shows by name with their state underneath; several stack into a row of faces with a summary beneath — **1 Syncing… · 2 Synced** — and **Show all** opens the full list." },
@@ -1124,8 +1298,8 @@
               ],
               "image": { "src": "/docs-folder-people.webp", "alt": "The People tile on a shared folder in Mirall, naming the folder's owner and the one person mirroring it with their sync state beneath", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Mirroring & the read-only model", "to": "/docs/explanation#mirroring-read-only" },
-                { "label": "The folder screen", "to": "/docs/reference#folder-screen" }
+                { "label": "Mirroring & the read-only model", "to": "/docs/explanation/mirroring-read-only" },
+                { "label": "The folder screen", "to": "/docs/reference/folder-screen" }
               ]
             }
           ]
@@ -1149,14 +1323,15 @@
               ],
               "image": { "src": "/docs-space-download-folder.webp", "alt": "Mirall's Edit Space dialog with the space's name, its icon, and a Downloads go to field with a Change button", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Download a file", "to": "/docs/guides#download-a-file" },
-                { "label": "Choose the download folder for new spaces", "to": "/docs/guides#set-download-folder" },
-                { "label": "How Mirall uses your disk", "to": "/docs/explanation#storage-model" }
+                { "label": "Download a file", "to": "/docs/guides/download-a-file" },
+                { "label": "Choose the download folder for new spaces", "to": "/docs/guides/set-download-folder" },
+                { "label": "How Mirall uses your disk", "to": "/docs/explanation/storage-model" }
               ]
             },
             {
               "id": "set-download-folder",
               "title": "Choose the download folder for new spaces",
+              "description": "Choose where new spaces download to by default, and why Mirall refuses a folder that you share or mirror.",
               "blocks": [
                 { "type": "p", "text": "Open **Settings → Storage**. **Download Folder for New Spaces** at the top is where a space you create or join starts downloading. **Change** opens your OS picker, or paste a path into the field. It defaults to your OS Downloads folder." },
                 { "type": "p", "text": "Not every folder can be used. If the one you pick sits inside — or contains — a folder you share or mirror, Mirall refuses it, because anything downloaded there would be published to your peers. A folder that doesn't exist, or that Mirall can't write to, is refused too. Mirall never creates the folder for you." },
@@ -1164,13 +1339,14 @@
                 { "type": "note", "text": "Changing this folder doesn't change the spaces you already have — each keeps its own — and it doesn't move files you've already downloaded." }
               ],
               "related": [
-                { "label": "Choose where a space's downloads go", "to": "/docs/guides#set-a-space-download-folder" },
-                { "label": "Fix a download folder Mirall can't reach", "to": "/docs/guides#fix-a-missing-download-folder" }
+                { "label": "Choose where a space's downloads go", "to": "/docs/guides/set-a-space-download-folder" },
+                { "label": "Fix a download folder Mirall can't reach", "to": "/docs/guides/fix-a-missing-download-folder" }
               ]
             },
             {
               "id": "see-what-mirall-uses",
               "title": "See how much disk space Mirall uses",
+              "description": "See how much disk space Mirall itself uses, by space and by category, under Settings → Storage. It never keeps a second copy of the files you share.",
               "blocks": [
                 { "type": "p", "text": "Open **Settings → Storage** and look at **App Storage**. This is what Mirall itself occupies on your device — not your files. Because Mirall shares your files in place, it never keeps a second copy of them. A coloured bar shows how the total divides up." },
                 { "type": "p", "text": "**Show details** lists it by category:" },
@@ -1188,7 +1364,7 @@
               ],
               "image": { "src": "/docs-settings-storage.webp", "alt": "Mirall's Storage settings showing the download folder and App Storage broken down by space, shared-file index, Activity Log, download history, installed version, app updates and other data", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "How Mirall uses your disk", "to": "/docs/explanation#storage-model" }
+                { "label": "How Mirall uses your disk", "to": "/docs/explanation/storage-model" }
               ]
             },
             {
@@ -1202,8 +1378,8 @@
                 { "type": "note", "text": "**Settings → Storage** warns separately when the folder for new spaces can't be reached. It doesn't affect the spaces you already have." }
               ],
               "related": [
-                { "label": "Choose where a space's downloads go", "to": "/docs/guides#set-a-space-download-folder" },
-                { "label": "Choose the download folder for new spaces", "to": "/docs/guides#set-download-folder" }
+                { "label": "Choose where a space's downloads go", "to": "/docs/guides/set-a-space-download-folder" },
+                { "label": "Choose the download folder for new spaces", "to": "/docs/guides/set-download-folder" }
               ]
             }
           ]
@@ -1215,6 +1391,7 @@
             {
               "id": "edit-your-profile",
               "title": "Edit your profile",
+              "description": "Change your display name and picture in Mirall. The update reaches every space you're in, and only their members see it.",
               "blocks": [
                 { "type": "p", "text": "Click your avatar in the top-right to open the **Profile** page. The card at the top holds your display name and picture — change either, then click **Save Changes**, which appears once there's something to save. The update propagates to every space you're in. Your profile goes only to the members of your spaces, and a picture must be under 16 MB." }
               ]
@@ -1243,8 +1420,8 @@
               ],
               "image": { "src": "/docs-settings-backup.webp", "alt": "Mirall's Backup settings reading You're protected, with Back up automatically switched on, the backup folder, and the passphrase section below", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Restore from a backup", "to": "/docs/guides#restore-from-a-backup" },
-                { "label": "How backups work", "to": "/docs/explanation#backups" }
+                { "label": "Restore from a backup", "to": "/docs/guides/restore-from-a-backup" },
+                { "label": "How backups work", "to": "/docs/explanation/backups" }
               ]
             },
             {
@@ -1265,13 +1442,14 @@
                 { "type": "p", "text": "**Details** opens **Settings → Backup**, which follows the check: **Waiting for someone you share a space with to come online…**, then **Receiving your profile…**, and finally **Your profile is confirmed — you can change it again.** If nobody comes online, ask anyone in one of your spaces for an invite code and use **Rejoin with invite**: you rejoin without approval, and your profile comes back through them." }
               ],
               "related": [
-                { "label": "Back up Mirall", "to": "/docs/guides#back-up-mirall" },
-                { "label": "How backups work", "to": "/docs/explanation#backups" }
+                { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" },
+                { "label": "How backups work", "to": "/docs/explanation/backups" }
               ]
             },
             {
               "id": "if-mirall-cant-open-your-data",
               "title": "Open your data when Mirall can't",
+              "description": "What to do when Mirall opens on “Mirall can't open your data” after a reset, a migration or a new user account. Your data is still on the device.",
               "intro": "Your identity in Mirall is a key held on your device, locked by your operating system's secure storage — the macOS Keychain, or its equivalent on Windows and Linux. If that storage changes, after a reset, a migration or on a new user account, Mirall can no longer unlock it and opens on **Mirall can't open your data** instead of your spaces.",
               "blocks": [
                 { "type": "p", "text": "Your data is still on the device. The screen offers three ways on:" },
@@ -1283,13 +1461,14 @@
                 { "type": "note", "text": "Without a backup, starting fresh is the only way on. Setting one up now is what makes this screen a minor inconvenience rather than a fresh start." }
               ],
               "related": [
-                { "label": "Back up Mirall", "to": "/docs/guides#back-up-mirall" },
-                { "label": "Privacy & security model", "to": "/docs/explanation#privacy-security" }
+                { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" },
+                { "label": "Privacy & security model", "to": "/docs/explanation/privacy-security" }
               ]
             },
             {
               "id": "fix-a-connection-problem",
               "title": "Fix a connection problem",
+              "description": "What the ring around your avatar means when other people can't reach you, and how to work through Mirall's Connection Problem page.",
               "intro": "Mirall judges whether other people can actually reach this device, not just whether you have internet — so it can tell you your network is the problem instead of leaving you to guess.",
               "blocks": [
                 { "type": "p", "text": "Your avatar gains a soft pulsing ring when something is wrong — red when Mirall can't reach other people at all, amber when it can reach some but not others. No ring means you're connected and ready." },
@@ -1307,7 +1486,7 @@
                 { "type": "subheading", "text": "Things worth checking" },
                 { "type": "bullets", "items": [
                   "**A VPN.** Many route or block the traffic Mirall needs. Try again with it off.",
-                  "**Your firewall.** On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare** — Windows asks about each on first launch, and those prompts are easy to dismiss by accident. On Linux, a firewall that refuses incoming traffic keeps two devices on the same network apart; [Allow Mirall through your firewall](/docs/guides#allow-mirall-through-a-firewall) has the rule for it.",
+                  "**Your firewall.** On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare** — Windows asks about each on first launch, and those prompts are easy to dismiss by accident. On Linux, a firewall that refuses incoming traffic keeps two devices on the same network apart; [Allow Mirall through your firewall](/docs/guides/allow-mirall-through-a-firewall) has the rule for it.",
                   "**A company or campus network.** Strict networks often block a direct connection between two devices outright.",
                   "**A phone's shared connection.** Tethering puts both devices behind the carrier's network, where a direct connection frequently cannot be made."
                 ] },
@@ -1315,12 +1494,12 @@
                 { "type": "note", "text": "**Settings → Network** is a different screen — it holds your transfer limits and your relay, and shows no connection status. The diagnostics live on **Network Status**, which you reach from **Profile → This Device → Connection**. Each screen links to the other." }
               ],
               "related": [
-                { "label": "Network status", "to": "/docs/reference#network-status" },
-                { "label": "Send us a diagnostics file", "to": "/docs/guides#save-diagnostics" },
-                { "label": "Why Mirall can tell your network is the problem", "to": "/docs/explanation#reachability" },
-                { "label": "Connect through a relay", "to": "/docs/guides#use-a-relay" },
-                { "label": "Fix a join that gets stuck", "to": "/docs/guides#fix-a-stuck-join" },
-                { "label": "Allow Mirall through your firewall", "to": "/docs/guides#allow-mirall-through-a-firewall" }
+                { "label": "Network status", "to": "/docs/reference/network-status" },
+                { "label": "Send us a diagnostics file", "to": "/docs/guides/save-diagnostics" },
+                { "label": "Why Mirall can tell your network is the problem", "to": "/docs/explanation/reachability" },
+                { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" },
+                { "label": "Fix a join that gets stuck", "to": "/docs/guides/fix-a-stuck-join" },
+                { "label": "Allow Mirall through your firewall", "to": "/docs/guides/allow-mirall-through-a-firewall" }
               ]
             },
             {
@@ -1342,9 +1521,9 @@
                 { "type": "p", "text": "Once one device accepts incoming traffic, the two find each other within a few minutes." }
               ],
               "related": [
-                { "label": "Fix a connection problem", "to": "/docs/guides#fix-a-connection-problem" },
-                { "label": "Fix a join that gets stuck", "to": "/docs/guides#fix-a-stuck-join" },
-                { "label": "Network status", "to": "/docs/reference#network-status" }
+                { "label": "Fix a connection problem", "to": "/docs/guides/fix-a-connection-problem" },
+                { "label": "Fix a join that gets stuck", "to": "/docs/guides/fix-a-stuck-join" },
+                { "label": "Network status", "to": "/docs/reference/network-status" }
               ]
             },
             {
@@ -1352,7 +1531,7 @@
               "title": "Connect through a relay",
               "intro": "Some networks — office Wi-Fi, a hotel, a mobile carrier — stop two devices reaching each other, and a space simply never syncs. A relay forwards the connection for you, without being able to read what crosses it.",
               "blocks": [
-                { "type": "p", "text": "Mirall runs no relay of its own. A relay is something you run, or something someone you know runs and lets you into — so you either paste a key you were given, or an invite from whoever runs it." },
+                { "type": "p", "text": "Mirall runs no relay for its users. A relay is something you run, or something someone you know runs and lets you into — so you either paste a key you were given, or an invite from whoever runs it." },
                 { "type": "subheading", "text": "Add one" },
                 { "type": "steps", "items": [
                   { "text": "Open **Settings → Network** and find **Relay**. With nothing configured it reads **No relay configured**; click **Add relay**." },
@@ -1379,10 +1558,10 @@
               ],
               "image": { "src": "/docs-settings-network.webp", "alt": "Mirall's Network settings, with the Relay section below the transfer limits: a configured relay named Office relay, its masked key, an Open relay badge and a Reachable status", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Run your own relay", "to": "/docs/guides#run-your-own-relay" },
-                { "label": "Relays, and what they can see", "to": "/docs/explanation#relays" },
-                { "label": "Fix a connection problem", "to": "/docs/guides#fix-a-connection-problem" },
-                { "label": "Network status", "to": "/docs/reference#network-status" }
+                { "label": "Run your own relay", "to": "/docs/guides/run-your-own-relay" },
+                { "label": "Relays, and what they can see", "to": "/docs/explanation/relays" },
+                { "label": "Fix a connection problem", "to": "/docs/guides/fix-a-connection-problem" },
+                { "label": "Network status", "to": "/docs/reference/network-status" }
               ]
             },
             {
@@ -1423,9 +1602,9 @@
                 { "type": "p", "text": "One side supplying a relay is enough for a connection to be made, but the recovery is asymmetric: if the side **without** a relay is the one behind the restrictive network, the connection only comes back after the other side's direct attempt has timed out. Both sides configured means neither has to wait for that." }
               ],
               "related": [
-                { "label": "Connect through a relay", "to": "/docs/guides#use-a-relay" },
-                { "label": "Relays, and what they can see", "to": "/docs/explanation#relays" },
-                { "label": "Network status", "to": "/docs/reference#network-status" }
+                { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" },
+                { "label": "Relays, and what they can see", "to": "/docs/explanation/relays" },
+                { "label": "Network status", "to": "/docs/reference/network-status" }
               ]
             },
             {
@@ -1444,8 +1623,8 @@
                 { "type": "note", "text": "Turning **Remove identifying details** off saves the same file with nothing withheld, and the preview says so in as many words. Only do that if we've asked you to." }
               ],
               "related": [
-                { "label": "Fix a connection problem", "to": "/docs/guides#fix-a-connection-problem" },
-                { "label": "Network status", "to": "/docs/reference#network-status" }
+                { "label": "Fix a connection problem", "to": "/docs/guides/fix-a-connection-problem" },
+                { "label": "Network status", "to": "/docs/reference/network-status" }
               ]
             }
           ]
@@ -1470,13 +1649,14 @@
               ],
               "image": { "src": "/docs-activity-log.webp", "alt": "Mirall's Activity Log listing recent events — files shared and downloaded, a folder mirrored, and members joining and leaving — with a search box and space, person and date filters above", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "Choose what Mirall records", "to": "/docs/guides#configure-activity-recording" },
-                { "label": "What the activity log can tell you", "to": "/docs/explanation#activity-log-model" }
+                { "label": "Choose what Mirall records", "to": "/docs/guides/configure-activity-recording" },
+                { "label": "What the activity log can tell you", "to": "/docs/explanation/activity-log-model" }
               ]
             },
             {
               "id": "configure-activity-recording",
               "title": "Choose what Mirall records",
+              "description": "Turn Mirall's activity recording on or off, choose how long events are kept (30, 90 or 365 days), and export them as JSON.",
               "blocks": [
                 { "type": "p", "text": "Open **Settings → Activity Log**. **Record activity** turns recording on and off — it's on to begin with, and it covers connection problems as well as what happens in your spaces. Turning it off stops new events being written; it doesn't delete anything already recorded, and those events stay searchable and exportable." },
                 { "type": "p", "text": "**Keep events for** sets how long they're retained — **30 days**, **90 days**, or **365 days**, with 90 the starting point. Anything older is deleted automatically." },
@@ -1484,7 +1664,7 @@
                 { "type": "note", "text": "An export contains raw identifiers — public keys, file paths, and content hashes — rather than the readable sentences you see in the app. Treat the file as sensitive." }
               ],
               "related": [
-                { "label": "Review what happened in your spaces", "to": "/docs/guides#review-your-activity" }
+                { "label": "Review what happened in your spaces", "to": "/docs/guides/review-your-activity" }
               ]
             }
           ]
@@ -1507,13 +1687,14 @@
                 { "type": "note", "text": "Shortcuts keep out of your way while you're typing: only **⌘K**, **⌘,**, **⌘/** and **⌘F** stay live inside a text field." }
               ],
               "related": [
-                { "label": "Keyboard shortcuts", "to": "/docs/reference#keyboard-shortcuts" },
-                { "label": "Getting around", "to": "/docs/reference#navigation" }
+                { "label": "Keyboard shortcuts", "to": "/docs/reference/keyboard-shortcuts" },
+                { "label": "Getting around", "to": "/docs/reference/navigation" }
               ]
             },
             {
               "id": "background-mode",
               "title": "Run Mirall in the background",
+              "description": "Keep Mirall running in the menu bar or system tray so transfers continue with the window closed, start it at login, or quit it outright.",
               "blocks": [
                 { "type": "p", "text": "Mirall lives in your menu bar (macOS) or system tray (Windows and Linux). Closing the window keeps the app running so peers stay connected, transfers keep going, and notifications still arrive — click the icon to bring the window back." },
                 { "type": "p", "text": "**Settings → General** lets you opt out: **Show Mirall in the menu bar** on macOS, **Run in the background** on Windows and Linux. **Launch at login** starts Mirall quietly with your computer." },
@@ -1521,18 +1702,15 @@
               ]
             },
             {
-              "id": "change-language",
-              "title": "Change the language",
+              "id": "appearance-and-language",
+              "title": "Change the theme, display size and language",
+              "description": "Switch Mirall between light, dark and system themes, change the display size and zoom, and choose one of its five languages.",
               "blocks": [
-                { "type": "p", "text": "Mirall ships in five languages — English, German, French, Spanish, and Italian. Your OS locale is detected on first launch. Switch any time under **Settings → Appearance → Language**; your choice persists across restarts." }
-              ]
-            },
-            {
-              "id": "theme-and-display-size",
-              "title": "Change the theme and display size",
-              "blocks": [
+                { "type": "subheading", "id": "theme-and-display-size", "text": "Theme and display size" },
                 { "type": "p", "text": "Under **Settings → Appearance**, pick a **Theme Mode** — Light, System, or Dark (System follows your OS automatically). Set the **Display Size** to Compact, Cozy, Default, or Spacious, or step through any zoom level with `Cmd/Ctrl +`, `−`, and `0`. Your choice persists across restarts." },
-                { "type": "p", "text": "On Windows and Linux, **Auto-hide the menu bar** tucks the menu bar away until you press `Alt`. Keyboard shortcuts keep working either way." }
+                { "type": "p", "text": "On Windows and Linux, **Auto-hide the menu bar** tucks the menu bar away until you press `Alt`. Keyboard shortcuts keep working either way." },
+                { "type": "subheading", "id": "change-language", "text": "Language" },
+                { "type": "p", "text": "Mirall ships in five languages — English, German, French, Spanish, and Italian. Your OS locale is detected on first launch. Switch any time under **Settings → Appearance → Language**; your choice persists across restarts." }
               ]
             },
             {
@@ -1560,14 +1738,14 @@
               "title": "Limit how much bandwidth Mirall uses",
               "intro": "Cap how fast Mirall transfers files, so a big download doesn't take the whole line with it.",
               "blocks": [
-                { "type": "p", "text": "Open **Settings → Network**. Under **Transfer Limits** there's a row for **Download** and one for **Upload**, each offering **Unlimited**, **1 MB/s**, **5 MB/s**, **25 MB/s**, or **Custom**. Both start out unlimited. The [Transfers page](/docs/guides#see-all-transfers) offers the same presets under **Transfer Limits**, next to the speed they act on." },
+                { "type": "p", "text": "Open **Settings → Network**. Under **Transfer Limits** there's a row for **Download** and one for **Upload**, each offering **Unlimited**, **1 MB/s**, **5 MB/s**, **25 MB/s**, or **Custom**. Both start out unlimited. The [Transfers page](/docs/guides/see-all-transfers) offers the same presets under **Transfer Limits**, next to the speed they act on." },
                 { "type": "p", "text": "**Custom** reveals a box where you type a figure in kilobytes per second — a plain number, no units to pick. Enter `0` for no limit. Anything below 32 KB/s is rounded up to it, and Mirall tells you so. A limit counts the way Mirall shows speed, so a download under a **5 MB/s** limit reads about 5 MB/s." },
                 { "type": "p", "text": "A change takes hold within a moment, including on transfers already running. There's nothing to restart and nothing to reconnect. If Mirall can't save a limit, it says **Couldn't save that limit. The previous one is still in use.**" },
                 { "type": "note", "text": "A limit is a **total, not a figure per transfer**. Two downloads running under a 5 MB/s cap get roughly half each rather than 5 MB/s apiece, and serving several people at once splits one upload cap between them." }
               ],
               "image": { "src": "/docs-settings-network.webp", "alt": "Mirall's Network settings showing Transfer limits at the top, with separate Download and Upload rows offering Unlimited, 1 MB/s, 5 MB/s, 25 MB/s, or a custom figure", "width": 1344, "height": 1165 },
               "related": [
-                { "label": "What bandwidth limits cover", "to": "/docs/explanation#bandwidth-limits" }
+                { "label": "What bandwidth limits cover", "to": "/docs/explanation/bandwidth-limits" }
               ]
             },
             {
@@ -1597,7 +1775,7 @@
               ],
               "related": [
                 { "label": "Before you report a problem", "to": "/support" },
-                { "label": "Update Mirall", "to": "/docs/guides#update-mirall" }
+                { "label": "Update Mirall", "to": "/docs/guides/update-mirall" }
               ]
             },
             {
@@ -1629,32 +1807,33 @@
         {
           "id": "file-statuses",
           "title": "File statuses",
+          "description": "What each file status in Mirall means, from Shared by you to Drive not connected, what its colour signals, and what the green verified shield confirms.",
           "intro": "What each label on a file means. Colour carries meaning: green when a file is on your device, blue while it's moving, yellow when it needs your attention, red for an error, and grey when it's offered but not yet yours.",
-          "table": {
-            "columns": ["Status", "Colour", "Meaning"],
-            "rows": [
-              ["Shared by you", "Green", "A file you added to the space. It stays where it is on your disk and is offered to other members."],
-              ["On your device", "Green", "A file you downloaded from another member. It's yours to keep and works offline. If it sits outside the space's current download folder, **In <path>** under it says where."],
-              ["Downloading", "Blue", "A transfer is in progress, showing progress, speed, and time remaining."],
-              ["Waiting", "Grey", "Only a few downloads run at once. This one starts when a download ahead of it finishes."],
-              ["Verifying…", "Blue", "The download finished and Mirall is checking the contents match the owner's original."],
-              ["Preparing…", "Blue", "The owner is still indexing this file, or it is waiting its turn to be indexed. You can watch their progress while you wait."],
-              ["Adding", "Blue", "A file you just added is being indexed so other members can fetch it."],
-              ["Queued", "Grey", "A file you added along with others, waiting for the ones ahead of it to finish adding. Members already see it listed, as **Preparing…**."],
-              ["Paused", "Yellow", "A download stopped — because you paused it, or because it was interrupted. Resume to continue."],
-              ["Edited locally", "Yellow", "The copy on your device changed after it was downloaded and verified. In a mirror, the owner's version is restored and your edit kept as a conflicted copy."],
-              ["Failed", "Red", "A transfer errored out, and the row says why. **Disk full**, **Permission denied** and **Download folder unavailable** clear on their own once you fix the cause; otherwise Retry to try again, or dismiss it."],
-              ["Available", "Grey", "The member who shared this file is online, so you can pull it. Click **Download to…** and pick a folder."],
-              ["Owner offline", "Grey", "A partly downloaded file whose sharer is offline. The download resumes on its own once they're back, and the file keeps **Discard Partial**."],
-              ["Not available", "Grey", "The file can't be obtained right now — usually because the member who shared it is offline, which its download button says. It turns **Available** once they're back."],
-              ["Drive not connected", "Grey", "You downloaded this file to a drive that isn't connected now. Reconnect the drive, or download it again somewhere else."]
-            ]
-          }
-        },
-        {
-          "id": "verified-files",
-          "title": "The verified shield",
-          "intro": "A green shield next to a finished download means Mirall checked the file's contents against the owner's original and they match exactly. It appears only on a completed download, never on a file you shared yourself, and it comes off once the copy on your device changes — the file then reads **Edited locally**."
+          "blocks": [
+            {
+              "type": "table",
+              "columns": ["Status", "Colour", "Meaning"],
+              "rows": [
+                ["Shared by you", "Green", "A file you added to the space. It stays where it is on your disk and is offered to other members."],
+                ["On your device", "Green", "A file you downloaded from another member. It's yours to keep and works offline. If it sits outside the space's current download folder, **In <path>** under it says where."],
+                ["Downloading", "Blue", "A transfer is in progress, showing progress, speed, and time remaining."],
+                ["Waiting", "Grey", "Only a few downloads run at once. This one starts when a download ahead of it finishes."],
+                ["Verifying…", "Blue", "The download finished and Mirall is checking the contents match the owner's original."],
+                ["Preparing…", "Blue", "The owner is still indexing this file, or it is waiting its turn to be indexed. You can watch their progress while you wait."],
+                ["Adding", "Blue", "A file you just added is being indexed so other members can fetch it."],
+                ["Queued", "Grey", "A file you added along with others, waiting for the ones ahead of it to finish adding. Members already see it listed, as **Preparing…**."],
+                ["Paused", "Yellow", "A download stopped — because you paused it, or because it was interrupted. Resume to continue."],
+                ["Edited locally", "Yellow", "The copy on your device changed after it was downloaded and verified. In a mirror, the owner's version is restored and your edit kept as a conflicted copy."],
+                ["Failed", "Red", "A transfer errored out, and the row says why. **Disk full**, **Permission denied** and **Download folder unavailable** clear on their own once you fix the cause; otherwise Retry to try again, or dismiss it."],
+                ["Available", "Grey", "The member who shared this file is online, so you can pull it. Click **Download to…** and pick a folder."],
+                ["Owner offline", "Grey", "A partly downloaded file whose sharer is offline. The download resumes on its own once they're back, and the file keeps **Discard Partial**."],
+                ["Not available", "Grey", "The file can't be obtained right now — usually because the member who shared it is offline, which its download button says. It turns **Available** once they're back."],
+                ["Drive not connected", "Grey", "You downloaded this file to a drive that isn't connected now. Reconnect the drive, or download it again somewhere else."]
+              ]
+            },
+            { "type": "subheading", "id": "verified-files", "text": "The verified shield" },
+            { "type": "p", "text": "A green shield next to a finished download means Mirall checked the file's contents against the owner's original and they match exactly. It appears only on a completed download, never on a file you shared yourself, and it comes off once the copy on your device changes — the file then reads **Edited locally**." }
+          ]
         },
         {
           "id": "folder-types",
@@ -1694,12 +1873,14 @@
         {
           "id": "space-sidebar",
           "title": "The space sidebar",
+          "description": "The sidebar in every Mirall space: the Drop to Share zone, the members and who is online or reached via relay, and the space's storage.",
           "intro": "Each space view has a sidebar with a Drop to Share zone and two panels. **Members** comes first, with a count beside its heading, and folds away when you don't need it; it also switches between a row of avatars and the full list, with **Show all** and **Show less**. Each member reads **Online**, **Online · via relay** when you reach them through a relay, or **Offline**. While you wait to be let into a space, the person who invited you is marked **Unverified** until Mirall confirms they belong to it. **Space Storage** sits under it and always states its size. Each space remembers its own arrangement for as long as Mirall is running, so folding Members away in one space leaves the others as you had them. Quitting Mirall returns every space to the default — Members open, as avatars.",
           "image": { "src": "/docs-sidebar-collapsible.webp", "alt": "A Mirall space sidebar with the Members panel folded to its heading and count, and the Space Storage panel below it stating the space's size", "width": 1344, "height": 1165 }
         },
         {
           "id": "file-folder-actions",
           "title": "File & folder actions",
+          "description": "Every action Mirall offers on files and folders, from downloading and selecting several to revealing and unsharing, and what each one does.",
           "list": [
             "**Download to…** — pull a file another member is offering onto your device, into the space's download folder or one you pick.",
             "**Downloads go to <folder>** — the button beside the filter: change the space's download folder without downloading anything.",
@@ -1725,7 +1906,7 @@
         {
           "id": "transfers-page",
           "title": "The Transfers page",
-          "intro": "**Transfers** in the header opens it from any screen, as do `Cmd/Ctrl + Shift + T`, **View → Transfers** and **Open Transfers** in the command palette. It lists this device's downloads and the files members are fetching from it, grouped by space. See [See every transfer in one place](/docs/guides#see-all-transfers).",
+          "intro": "**Transfers** in the header opens it from any screen, as do `Cmd/Ctrl + Shift + T`, **View → Transfers** and **Open Transfers** in the command palette. It lists this device's downloads and the files members are fetching from it, grouped by space. See [See every transfer in one place](/docs/guides/see-all-transfers).",
           "table": {
             "columns": ["Part", "Item", "What it shows or does"],
             "rows": [
@@ -1776,7 +1957,7 @@
         {
           "id": "navigation",
           "title": "Getting around",
-          "intro": "Move through Mirall the way you would in a browser. Every screen can be reached from the keyboard — see [Get around with the keyboard](/docs/guides#use-the-keyboard).",
+          "intro": "Move through Mirall the way you would in a browser. Every screen can be reached from the keyboard — see [Get around with the keyboard](/docs/guides/use-the-keyboard).",
           "list": [
             "**Back** — your mouse's back button, a two-finger swipe on macOS, `Cmd/Ctrl + ←`, or **View → Back**.",
             "**Home** — click the Mirall logo, or press `Ctrl-H` (`Cmd-Shift-H` on macOS) to return to your Shared Spaces.",
@@ -1793,6 +1974,7 @@
         {
           "id": "settings",
           "title": "Settings",
+          "description": "Every page of Mirall's Settings (General, Appearance, Notifications, Network, Storage, Backup and Activity Log) and what each one controls.",
           "intro": "The gear icon opens Settings — your preferences for the app itself. Your profile, this device, and the version you're running live separately on the Profile page (click your avatar) and its About Mirall page.",
           "table": {
             "columns": ["Page", "What's there"],
@@ -1828,7 +2010,7 @@
         {
           "id": "about-mirall",
           "title": "The About Mirall page",
-          "intro": "**Profile → About Mirall** opens it, as do **About Mirall** in the application menu and **Open About Mirall** in the command palette. A card at the top shows the version, with a button to copy it. On a computer an organization manages, an **Organization** row comes first: the [Mirall for Studios docs](/studios/documentation/reference#on-a-managed-computer) describe it.",
+          "intro": "**Profile → About Mirall** opens it, as do **About Mirall** in the application menu and **Open About Mirall** in the command palette. A card at the top shows the version, with a button to copy it. On a computer an organization manages, an **Organization** row comes first: the [Mirall for Studios docs](/studios/documentation/reference/on-a-managed-computer) describe it.",
           "table": {
             "columns": ["Section", "Row", "What it's for"],
             "rows": [
@@ -1938,6 +2120,7 @@
         {
           "id": "platforms-languages",
           "title": "Platforms & languages",
+          "description": "The platforms Mirall runs on, its five languages, how updates arrive, and why there is no limit on file size.",
           "list": [
             "**Platforms** — macOS (Intel and Apple Silicon), Windows 10 version 1903 or later (x64), and Linux (x64 and ARM64).",
             "**Languages** — English, German, French, Spanish, and Italian, auto-detected from your OS on first launch.",
@@ -1956,6 +2139,7 @@
         {
           "id": "how-mirall-works",
           "title": "How Mirall works: peer-to-peer, no cloud storage",
+          "description": "How Mirall moves files directly between devices over encrypted connections, with no server storing them, and what travels ahead of the files themselves.",
           "blocks": [
             { "type": "p", "text": "Mirall connects your devices directly. When you share a file, its contents stay on your device — right where they already are — and other members download it straight from you over an encrypted connection. No server stores your files, and anything that forwards traffic on the way sees only ciphertext." },
             { "type": "p", "text": "What does travel ahead of time is lightweight **metadata** — names, sizes, and which member is offering what — so everyone can see what's available in a space. The actual bytes of a file move only when someone chooses to download it." },
@@ -1965,14 +2149,16 @@
         {
           "id": "privacy-security",
           "title": "Privacy & security model",
+          "description": "Mirall's privacy and security model: end-to-end encryption between devices, no server holding your files, no accounts or tracking, and what a relay still sees.",
           "blocks": [
-            { "type": "p", "text": "Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces, and there's no central server that could be breached. There are no accounts and no tracking. A relay, if you use one, still sees when you are online and who you connect to — [Relays](/docs/explanation#relays) covers what that means." },
+            { "type": "p", "text": "Every connection between devices is end-to-end encrypted, so nobody in between can see your files, their names, or what's in your spaces — and since no server ever holds your files, there's no central store of them to breach. There are no accounts and no tracking. A relay, if you use one, still sees when you are online and who you connect to — [Relays](/docs/explanation/relays) covers what that means." },
             { "type": "subheading", "text": "Getting in is not the same as being able to read" },
             { "type": "p", "text": "A space's contents are protected by a key of their own. That key is handed to you only once an existing member approves your request to join. Reaching a space, or holding a link to it, is therefore not the same as being able to read what's shared in it — a pending member is outside the door, not merely unlisted." },
             { "type": "p", "text": "Every space Mirall creates or joins works this way, without exception. A space made before that became true can't be brought up to it: the key would have to be minted by whoever created the space and handed out to every member again, which is a coordinated change across everyone's devices rather than something your own copy can do. Such a space is marked **Unsupported** rather than left half-working." },
             { "type": "subheading", "text": "Your device at rest" },
-            { "type": "p", "text": "Mirall's local bookkeeping — your list of spaces, mirrored folders, downloads, and similar details — is encrypted on your device with a key tied to your identity. Your identity itself is a signing key, wrapped using your operating system's secure keychain. Copying Mirall's data folder off your machine gives up neither your records nor your identity. If that keychain changes underneath Mirall — after a reset or on a new user account — Mirall can't unlock your identity and offers to restore it from your backup." },
+            { "type": "p", "text": "Mirall's local bookkeeping — your list of spaces, mirrored folders, downloads, and similar details — is encrypted on your device with a key tied to your identity. Your identity itself is a signing key, wrapped using your operating system's secure keychain. Copying Mirall's data folder off your machine gives up neither your records nor your identity. On Linux this needs a keyring service such as GNOME Keyring or KWallet; on a desktop without one, the identity key is wrapped with a fixed key instead, and what protects it is your disk encryption. If that keychain changes underneath Mirall — after a reset or on a new user account — Mirall can't unlock your identity and offers to restore it from your backup." },
             { "type": "p", "text": "The activity log is part of that bookkeeping: it's encrypted the same way, and it is never replicated to anyone. The only way an event leaves your device is if you export the log yourself." },
+            { "type": "p", "text": "Your profile is not bookkeeping, and it is not encrypted. It is what the members of your spaces read from you: your display name and avatar, the names of the folders you share, the people you approved, and the invite links you made. They receive it as it is stored, so someone with a copy of Mirall's data folder can read it too. Your files, the names of your spaces and your activity are not in it." },
             { "type": "subheading", "text": "Unfriendly peers" },
             { "type": "p", "text": "Because peers talk to each other directly, Mirall assumes some of them may misbehave. Connection rate limits, size caps, and a firewall for badly-behaved peers keep a flood of requests or oversized data from exhausting your memory or CPU. Oversized avatars and over-long display names sent by a peer are rejected rather than rendered." },
             { "type": "p", "text": "Your profile — display name and avatar — and the lists of what you share go only to the members of your spaces. Someone who reaches your device without being admitted to a space gets neither." }
@@ -1981,6 +2167,7 @@
         {
           "id": "backups",
           "title": "How backups work",
+          "description": "Why Mirall has no account to recover, what a backup holds, and why its passphrase can't be reset, which is what makes a cloud-synced folder a safe place for it.",
           "blocks": [
             { "type": "p", "text": "Mirall has no server, so there's no account to recover. Everything that identifies you to the people you share with — your identity key, your spaces, who's in them and what's shared — lives on your device. A backup is a copy of that, kept somewhere else." },
             { "type": "subheading", "text": "Why the passphrase cannot be reset" },
@@ -1995,6 +2182,7 @@
         {
           "id": "membership-approval",
           "title": "Membership & approval",
+          "description": "Why joining a Mirall space is a request: an invite link never carries the space's key, and only an existing member's approval hands it over.",
           "blocks": [
             { "type": "p", "text": "Joining a space is a **request**, not an entitlement. Someone who follows your invite link becomes a pending member: they're visible to the space, but they hold none of its contents and can take no member-only action until an existing member approves them. Approving them is what hands over the key." },
             { "type": "p", "text": "The link itself is not the key. An invite carries the address of the space and enough detail to show you what you are joining — never the key to its contents. That key is handed over by a device that is already a member, which is why joining needs one of them to be online and reachable, and why a link that gets forwarded lets someone knock rather than read." },
@@ -2007,6 +2195,7 @@
         {
           "id": "spaces-members-availability",
           "title": "Spaces, members & availability",
+          "description": "What a Mirall space is, and why a shared file can be downloaded only while the member who shared it is online.",
           "blocks": [
             { "type": "p", "text": "A space is a private group with its own members and its own files. Because files live on members' devices rather than a server, a file is downloadable only while the member who shared it is **online**." },
             { "type": "p", "text": "Whoever shared a file is the one who serves it. Downloading it gives you a copy that's yours to keep and works offline, but it doesn't make you a second source others can pull from — so if the person who shared it goes offline, the file reads **Not available**, and its download button says the owner is offline, until they're back, and any download in flight picks up where it left off. If another member happens to share the same file themselves, Mirall notes that it's **also shared by** them, and either copy can be downloaded." },
@@ -2038,8 +2227,8 @@
             { "type": "p", "text": "A relay is a third machine with an address both sides can reach. When the direct path cannot be made, each device connects out to the relay instead and the relay forwards the bytes between them. The connection is slower and it costs somebody bandwidth, but it exists." },
             { "type": "subheading", "text": "Blind, and what that does and doesn't mean" },
             { "type": "p", "text": "The relays Mirall uses are **blind**. The two devices run their own end-to-end encryption over the relayed connection, so the relay never holds a session key and has nothing to decrypt with. It cannot see your files, their names, the folders they sit in, which spaces you are in, or who the people on either end are in Mirall's terms." },
-            { "type": "p", "text": "What it can see is what any machine in the middle sees: the addresses of both ends, the keys they present to each other, when they talk, and how much crosses. Blind to content is not blind to metadata. That is not a flaw waiting to be fixed — it is what forwarding traffic means — so the question worth asking is not whether a relay can be trusted with your files, but whose machine it is." },
-            { "type": "p", "text": "Which is why Mirall operates no relay of its own and ships no default. There is no relay you fall back to without having chosen it. A relay is something you run, or something someone you know runs and lets you into." },
+            { "type": "p", "text": "What it can see is what any machine in the middle sees: the addresses of both ends, the key each end presents to the relay, when they talk, and how much crosses. Blind to content is not blind to metadata. That is not a flaw waiting to be fixed — it is what forwarding traffic means — so the question worth asking is not whether a relay can be trusted with your files, but whose machine it is." },
+            { "type": "p", "text": "Which is why Mirall runs no relay for its users and ships no default. There is no relay you fall back to without having chosen it. A relay is something you run, or something someone you know runs and lets you into." },
             { "type": "subheading", "text": "Open and private" },
             { "type": "p", "text": "An **open relay** admits anyone holding its key, and that key can be passed on. It is the shape of a relay run for a group whose membership nobody needs to police." },
             { "type": "p", "text": "A **private relay** admits only the people its operator has minted an invite for, and that invite can be revoked. The invite also carries a lasting identity for your device on that relay, which is the difference that matters: an open relay sees a key that changes every time Mirall starts, a private one sees the same member every time." },
@@ -2076,6 +2265,7 @@
         {
           "id": "storage-model",
           "title": "How Mirall uses your disk",
+          "description": "The three kinds of data on your disk: the originals you share, the files you pull, and Mirall's own records. Only the last belongs to Mirall.",
           "blocks": [
             { "type": "p", "text": "There are three distinct things on your device, and only one of them is Mirall's:" },
             { "type": "bullets", "items": [
@@ -2092,6 +2282,7 @@
         {
           "id": "activity-log-model",
           "title": "What the activity log can tell you",
+          "description": "What Mirall's activity log records, why it stays on your device and is never sent to peers, and what an export of it contains.",
           "blocks": [
             { "type": "p", "text": "The activity log is a record of what **your** device saw. It notes what you did — spaces created and left, files shared and downloaded — alongside what the members you're connected to did in the spaces you share with them." },
             { "type": "p", "text": "It stays on your device. It is stored with Mirall's other records, encrypted the same way, and it is never replicated to peers: nobody can ask your device for it. Exporting it yourself is the only way an event leaves the machine, and an export holds raw identifiers — keys, paths, hashes — rather than the readable sentences the app shows you." },
@@ -2131,6 +2322,10 @@
     "label": "Changelog",
     "heading": "What's new",
     "intro": "Notable changes you'll notice as a user. Internal refactors and build-pipeline tweaks are intentionally left out.",
+    "feed": "Follow new releases with the Atom feed",
+    "released": "Released {{date}}",
+    "newer": "Newer release",
+    "older": "Older release",
     "releases": [
       {
         "version": "1.14.0",
@@ -2898,10 +3093,104 @@
       }
     ]
   },
+  "security": {
+    "label": "Security",
+    "title": "How Mirall protects your files",
+    "intro": "What is protected, what isn't, and what each party along the way can see. Mirall's source code is public, so every statement on this page can be checked against it.",
+    "sections": [
+      {
+        "id": "at-a-glance",
+        "title": "Who can see what",
+        "blocks": [
+          {"type": "p", "text": "Mirall has no server that holds your files. They move directly between the computers of the people you share with, so what matters is what each party along the way can see."},
+          {"type": "p", "text": "**The members of your spaces** see the files you share with them, once they download them, and your profile: display name, avatar, the names of the folders you share, and whom you approved. They can't see the files in spaces they aren't in."},
+          {"type": "p", "text": "**A relay**, if a connection needs one, sees the addresses of both computers, when they talk, how much crosses, and the key each end presents to it. It can't see your files, their names, your spaces, or who either end is in Mirall."},
+          {"type": "p", "text": "**The discovery network**, public nodes Mirall doesn't run, sees your IP address and the identifiers your spaces are announced under. Nothing inside a space."},
+          {"type": "p", "text": "**Mirall** sees your IP address and a key that changes every launch, when your app connects to look for updates, and feedback, only when you send it. Never your files, your spaces or the people you share with. There is no account, no analytics and no crash reporting."},
+          {"type": "p", "text": "**Your organization**, on a computer it manages, sees the computer's name, its Mirall version and operating system, which managed settings are in effect, and whether its backup works. Never your files, your spaces or the people you share with."}
+        ]
+      },
+      {
+        "id": "in-transit",
+        "title": "On the way between computers",
+        "blocks": [
+          {"type": "p", "text": "Every connection is encrypted end to end between the two computers, with the Noise protocol (the IK handshake, Ed25519 keys) and then XChaCha20-Poly1305. A relay forwards that encrypted stream without ever holding a key to it. [Relays, and what they can see](/docs/explanation/relays) explains what that does and doesn't hide."},
+          {"type": "p", "text": "Before two computers exchange anything about a space, each proves who it is: messages about membership carry a signature by the person's identity key, bound to that one connection. Files are served only to approved members of a space that holds them, and a refusal looks the same as a file that isn't there."},
+          {"type": "p", "text": "Every chunk of a file is checked against its BLAKE2b-256 hash as it arrives, and the finished file against the hash its owner published. The **Verified** mark next to a file means exactly that: it matches what the person who shared it published."}
+        ]
+      },
+      {
+        "id": "getting-in",
+        "title": "Who gets into a space",
+        "blocks": [
+          {"type": "p", "text": "A space is reached through an invite link. Anyone holding a live link can ask to join, so pass it on through a channel you trust. Asking is not getting in: a space's contents are encrypted with a key of its own, and that key is handed over, sealed to the newcomer's identity, only once an existing member approves them. A link stops working at the expiry its creator chose."},
+          {"type": "p", "text": "**Auto-approve** skips that review: with it switched on, anyone holding the link is let in. Any member of a space can approve a request. [Membership & approval](/docs/explanation/membership-approval) covers the model in full."}
+        ]
+      },
+      {
+        "id": "at-rest",
+        "title": "On your computer",
+        "blocks": [
+          {"type": "p", "text": "Mirall encrypts its own records: your spaces and their members, your downloads, the folders you mirror, and the activity log, which never leaves your computer unless you export it. Your identity key is encrypted with a key that the operating system's keychain protects, so a copy of Mirall's data folder can't be used to pass for you."},
+          {"type": "p", "text": "**Your files are not encrypted by Mirall.** What you share stays where it is on your disk, and what you download or mirror arrives as ordinary files. On a lost or stolen computer, what protects them is your operating system's disk encryption."},
+          {"type": "p", "text": "**Your profile is not encrypted either**, because the members of your spaces read it from you: your display name and avatar, the names of the folders you share, whom you approved and the invite links you made."},
+          {"type": "p", "text": "**On Linux without a keyring service** such as GNOME Keyring or KWallet, the identity key can only be wrapped with a fixed key, so disk encryption is what protects it. The **Profile** page shows which protection your computer has."},
+          {"type": "p", "text": "A backup is encrypted with XChaCha20-Poly1305. Its key is derived from your passphrase with Argon2id, and a passphrase must be at least ten characters. The backup folder together with the passphrase restores your whole identity, so keep the passphrase somewhere other than next to the backup."}
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "Updates and builds",
+        "blocks": [
+          {"type": "p", "text": "Mirall updates itself over its own peer-to-peer channel. Every update is signed with Mirall's release key, and the app only ever moves to a newer version. As with any app that updates itself, whoever holds that key can ship a new version to every installation. You can set Mirall to ask before it downloads an update."},
+          {"type": "p", "text": "**macOS:** signed and notarized by Apple."},
+          {"type": "p", "text": "**Windows:** the MSIX package is signed with a code-signing certificate."},
+          {"type": "p", "text": "**Linux:** the AppImage and the .deb package are not signed. The .deb package doesn't update itself."},
+          {"type": "p", "text": "The app's windows run sandboxed, with no access to Node.js from the page, and the build switches off Electron features an attacker could use to run code through the app."}
+        ]
+      },
+      {
+        "id": "studios",
+        "title": "Computers an organization manages",
+        "blocks": [
+          {"type": "p", "text": "With [Mirall for Studios](/studios), an organization can manage some settings on the computers it looks after. Each configuration it publishes is signed by the Mirall Console, whose key is built into the app, and encrypted so that only the computers holding the license keys it was published to can read it. A computer refuses a configuration that is older than the one it already has."},
+          {"type": "p", "text": "Settings come in two kinds. **Security** settings, such as requiring the activity log or a backup, can only ever be made stricter: the Console refuses to relax one, and so does the app. **Policy** settings, such as the relay, are honoured by the app but not enforced by cryptography, so a modified copy of Mirall could ignore them. The person at the computer can always see what is managed, and can leave the organization, which hands their settings back to them."},
+          {"type": "p", "text": "A managed computer reports its name, Mirall version, operating system, the settings in effect and whether its backup works. Never its files, its spaces, or who it shares with. The [privacy policy](/privacy#managed) has the details."}
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Limits worth knowing",
+        "blocks": [
+          {"type": "p", "text": "**Both computers have to be online.** No server keeps a copy, so a file is only available while the person who shared it is."},
+          {"type": "p", "text": "**On a direct connection, the other computer sees your IP address.** A relay carries a connection only when a direct one can't be made, so using one doesn't guarantee your address stays hidden."},
+          {"type": "p", "text": "**Nobody can be removed from a space.** People leave on their own, and a space's key is never replaced. If someone should no longer see what a space shares, create a new space without them."},
+          {"type": "p", "text": "**Whoever holds an invite link can ask to join until it expires**, and gets straight in if the space auto-approves."}
+        ]
+      },
+      {
+        "id": "audits",
+        "title": "Audits and source code",
+        "blocks": [
+          {"type": "p", "text": "Mirall has not had an independent security audit yet. Its source is public under the AGPL-3.0 in the [Mirall repository on GitHub](https://github.com/ok/mirall), so everything on this page can be checked against the code."}
+        ]
+      },
+      {
+        "id": "report",
+        "title": "Reporting a vulnerability",
+        "blocks": [
+          {"type": "p", "text": "Please don't report a security problem in a public issue. Report it privately instead:"},
+          {"type": "p", "text": "[Report a vulnerability on GitHub](https://github.com/ok/mirall/security/advisories/new), preferred. The report stays private between you and us."},
+          {"type": "p", "text": "Email **security@mirall.app**, if you don't use GitHub."},
+          {"type": "p", "text": "Tell us what you found, how to reproduce it, and which Mirall version and operating system you used. Only the latest release is supported, so check the problem is still there after updating. The [security policy](https://github.com/ok/mirall/security/policy) has the details. This site's [security.txt](/.well-known/security.txt) lists the same contacts."}
+        ]
+      }
+    ]
+  },
   "privacy": {
     "label": "Legal",
     "title": "Privacy Policy",
-    "updated": "Last updated: November 30, 2026",
+    "updated": "Last updated: December 2, 2026",
     "intro": "Mirall is built so that we don't have your data — not as a promise, but as an architecture. Your files never pass through a server we control, because there is no such server. This policy sets out precisely what stays on your device, what necessarily leaves it, and the few cases where you choose to send something to us.",
     "sections": [
       {
@@ -2959,7 +3248,7 @@
           { "type": "subheading", "text": "4.1 Your files" },
           { "type": "p", "text": "They stay exactly where they are. Sharing a file doesn't move it, copy it, or import it into Mirall. Files you download from others are ordinary files, in the download folder you chose." },
           { "type": "subheading", "text": "4.2 Mirall's own records" },
-          { "type": "p", "text": "Mirall keeps a record of your spaces, their members, the folders you mirror, and your transfers. That record is encrypted at rest with a key tied to your identity, so copying Mirall's data folder off your machine doesn't reveal it." },
+          { "type": "p", "text": "Mirall keeps a record of your spaces, their members, the folders you mirror, and your transfers. That record is encrypted at rest with a key tied to your identity, so copying Mirall's data folder off your machine doesn't reveal it. Your profile ([2.2](/privacy#leaves-device)) is the exception: your display name, avatar, the names of the folders you share, and whom you approved into a space are stored as the members of your spaces receive them, unencrypted." },
           { "type": "subheading", "text": "4.3 The Activity Log" },
           { "type": "p", "text": "Mirall keeps a log of what happens in your spaces and on this device's connection: who joined, left or was approved; which files and folders were shared, downloaded or mirrored, and by whom; requests Mirall refused; and when this device or a member went offline, came back, or connected through a relay. Each entry records the people involved, by name and identity key, the names of the space, file or folder, and when it happened." },
           { "type": "p", "text": "The log stays on this device. It is never sent to other members or to us, and it is encrypted at rest along with Mirall's other records. Recording is on by default, and entries are deleted automatically after 90 days. **Settings → Activity Log** lets you turn recording off, keep entries for a different length of time, export the log to a file, or delete it." },
@@ -2987,11 +3276,11 @@
         "title": "6. This website",
         "blocks": [
           { "type": "subheading", "text": "6.1 Hosting" },
-          { "type": "p", "text": "mirall.app is hosted by Vercel. As any web host must, Vercel processes what is needed to serve you a page — your IP address, your browser's user agent, and the page you asked for — and holds it in short-lived operational logs. We don't combine it with anything else, and we don't use it to build a picture of you." },
+          { "type": "p", "text": "mirall.app is hosted by Vercel, and every request reaches it through Cloudflare, which runs the network in front of this domain. As any web host must, both process what is needed to serve you a page — your IP address, your browser's user agent, and the page you asked for — and holds it in short-lived operational logs. We don't combine it with anything else, and we don't use it to build a picture of you." },
           { "type": "subheading", "text": "6.2 Downloading the app" },
-          { "type": "p", "text": "The installers are not served from this site. A download button sends you to `dl.mirall.app`, our release storage at Cloudflare, which — as any file host must — sees your IP address in order to hand you the file. We keep nothing else about the download, and we don't tie it to anything." },
+          { "type": "p", "text": "The installers are not served from this site. A download button goes through a small service of ours at Cloudflare, which counts the download and sends you on to `dl.mirall.app`, our release storage there. As any file host must, both see your IP address in order to hand you the file. To count downloads, we record the platform and release you picked, your country, whether the request came from a browser, a command-line tool or an automated client, and the host name of the site that linked you there, if any. We record no IP address and no browser details, set no cookie, and tie a count to nothing else. Cloudflare keeps the counts for three months." },
           { "type": "subheading", "text": "6.3 No analytics, no cookies" },
-          { "type": "p", "text": "This site runs no analytics, no tracking pixels, and no third-party scripts. Fonts, images and code are all served from this domain, so reading these pages causes your browser to contact nobody else. We set no cookies." },
+          { "type": "p", "text": "Its pages run no analytics, no tracking pixels, and no third-party scripts. Fonts, images and code are all served from this domain, so reading these pages causes your browser to contact nobody else. We set no cookies." },
           { "type": "p", "text": "Your browser does keep one value in its local storage, remembering which language you last read the site in. It never leaves your browser, and you can clear it from your browser's settings at any time." },
           { "type": "subheading", "text": "6.4 Asking to join the studios beta" },
           { "type": "p", "text": "The form at the end of [Mirall for Studios](/studios) sends us what you fill in, and only when you press **Request beta access**. It goes to `api.mirall.app`, our gateway at Cloudflare, which passes it on to the Console ([section 7](/privacy#console)). We store:" },

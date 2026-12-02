@@ -1,35 +1,31 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { RssSimple } from '@phosphor-icons/react'
 import Seo from '../components/Seo'
 import DocsLayout, { DocsHeader } from '../components/docs/DocsLayout'
-import { RichText } from '../components/docs/blocks'
+import ReleaseNotes from '../components/ReleaseNotes'
 import { breadcrumbSchema } from '../lib/schema'
+import { FEED_PATH, formatDate, releasePath, type Release } from '../lib/changelog'
 
-interface Release {
-  version: string
-  date: string
-  sections: Array<{ heading: string; items: string[] }>
-}
-
-const HEADING_STYLES: Record<string, string> = {
-  Added: 'bg-primary-container/60 text-on-primary-container',
-  Changed: 'bg-secondary-fixed text-on-secondary-fixed-variant',
-  Fixed: 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
-}
-
+/**
+ * Every release, newest first, in full. Each also has its own page (ChangelogRelease); the
+ * `#v<version>` anchors here stay, as links to them predate those pages.
+ */
 export default function Changelog() {
   const { t } = useTranslation()
   const releases = t('changelog.releases', { returnObjects: true }) as unknown as Release[]
 
-  const sections = releases.map((r) => ({ id: `v${r.version}`, label: `v${r.version}` }))
+  const sections = releases.map((r) => ({ id: `v${r.version}`, label: `v${r.version}`, to: releasePath(r.version) }))
 
   return (
     <DocsLayout
       active="changelog"
       sections={sections}
+      collapseAfter={5}
       seo={
         <Seo
           title="Mirall Changelog — What's New"
-          description="Release notes for Mirall. Folder sharing and mirroring, on-demand sharing, per-folder storage, navigation, accessibility, and every user-facing change before it."
+          description="Release notes for every Mirall version: new features, changes and fixes to the peer-to-peer large file transfer app for macOS, Windows and Linux."
           path="/changelog"
           jsonLd={breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -43,47 +39,29 @@ export default function Changelog() {
         heading={t('changelog.heading')}
         intro={t('changelog.intro')}
       />
+      {/* A file, not a route: a plain link, not a client-side one. */}
+      <a
+        href={FEED_PATH}
+        className="-mt-6 mb-12 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-emerald-500 transition-colors"
+      >
+        <RssSimple size={16} weight="bold" aria-hidden="true" />
+        {t('changelog.feed')}
+      </a>
 
       <div className="space-y-14">
         {releases.map((release) => (
           <section key={release.version} id={`v${release.version}`} className="scroll-mt-28">
             <div className="flex items-baseline gap-3 mb-6">
               <h2 className="text-2xl font-black font-headline text-on-surface">
-                v{release.version}
+                <Link to={releasePath(release.version)} className="hover:text-primary transition-colors">
+                  v{release.version}
+                </Link>
               </h2>
               <time className="text-sm text-on-surface-variant font-medium" dateTime={release.date}>
-                {release.date}
+                {formatDate(release.date)}
               </time>
             </div>
-            <div className="space-y-6">
-              {release.sections.map((section, si) => (
-                <div key={si}>
-                  <h3 className="mb-3">
-                    <span
-                      className={`inline-block text-xs font-bold uppercase tracking-[0.08em] rounded-full px-2.5 py-1 ${
-                        HEADING_STYLES[section.heading] || 'bg-surface-container text-on-surface-variant'
-                      }`}
-                    >
-                      {section.heading}
-                    </span>
-                  </h3>
-                  <ul className="space-y-2.5 pl-1">
-                    {section.items.map((item, ii) => (
-                      <li key={ii} className="flex items-start gap-3">
-                        <span
-                          className="mt-2 h-1.5 w-1.5 rounded-full bg-outline shrink-0"
-                          aria-hidden="true"
-                        />
-                        <RichText
-                          text={item}
-                          className="text-on-surface-variant leading-relaxed"
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <ReleaseNotes sections={release.sections} />
           </section>
         ))}
       </div>

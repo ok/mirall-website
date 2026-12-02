@@ -75,3 +75,24 @@
 .ambient-shadow {
   box-shadow: 0 8px 30px rgba(7, 0, 108, 0.08);
 }
+
+/*
+ * Download page: the slot for the main action (src/pages/Download.tsx). Which action
+ * applies is only known after the page has loaded, so every variant sits in one grid
+ * cell and the slot is as tall as the tallest of them. Detection then only switches
+ * one on, so nothing below the slot moves.
+ *
+ * A touch-first device (a phone or tablet) gets the send-to-a-computer panel, so on
+ * one only that panel reserves space; on a computer only the platform downloads do.
+ * The .is-active rules come last: if the page and this guess disagree, the page wins.
+ */
+.dl-slot { display: grid; }
+.dl-slot.is-empty { display: none; }
+.dl-slot > * { grid-area: 1 / 1; visibility: hidden; }
+.dl-slot > .dl-handheld { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .dl-slot > .dl-desktop { display: none; }
+  .dl-slot > .dl-handheld { display: block; }
+}
+.dl-slot > .dl-desktop.is-active,
+.dl-slot > .dl-handheld.is-active { display: block; visibility: visible; }

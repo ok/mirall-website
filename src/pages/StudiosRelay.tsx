@@ -92,7 +92,7 @@ export default function StudiosRelay() {
           </div>
           <p className="st-for-it" data-reveal>
             {t('studios.relayPage.delivery.forIt')}{' '}
-            <Link to="/docs/guides#run-your-own-relay">{t('studios.relayPage.delivery.forItLink')}</Link>
+            <Link to="/docs/guides/run-your-own-relay">{t('studios.relayPage.delivery.forItLink')}</Link>
           </p>
         </div>
       </section>

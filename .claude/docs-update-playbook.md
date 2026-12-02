@@ -13,7 +13,7 @@ Read this top to bottom once, then work the **Procedure** checklist. The **Scree
 - **Diátaxis**: every document is exactly one of *Tutorial · How-to · Reference · Explanation*. Never blend modes in one doc.
 - **Content lives in `src/i18n/locales/en.json`** under the `docs` and `changelog` namespaces — structured data rendered by generic components. You almost never write JSX; you edit JSON.
 - **Features get REMOVED, not just added.** This is the single biggest trap — see §3.1. A release that deletes a feature silently makes whole guides and explanation topics *describe UI that no longer exists*. Budget as much time for deletions as additions.
-- **Section `id`s are a public interface — the desktop app deep-links to them.** Renaming one does **not** 404: the SPA answers `200 text/html` on every path, so the link simply lands on the page with no scroll and no error, and nothing in either repo notices. §2.5 lists the pinned set.
+- **An article's `id` is its URL** (`/docs/guides/create-a-space`), and the desktop app deep-links to some of them. Renaming one breaks every link to it; merging or retiring one needs a `MOVED` entry (§2.5). The build fails on any broken link between pages of the site, but it cannot see the app's links: §2.5 lists the pinned set.
 - **No version markers in the docs.** Never write "New in 1.6" / "now" / "previously". The docs describe how the app works *today*; the changelog is what records when things landed.
 - **All screenshots are LIGHT mode**, captured from the **current build**, every release, with **real names and avatars**.
 - **Re-shoot EVERY screenshot on every release — not just the new-feature ones.** Shared chrome (nav, buttons, status pills, badges, spacing, radii) changes between versions and silently makes *every* older screenshot wrong. **Never carry a screenshot over from a previous version.**
@@ -62,11 +62,24 @@ The app repo's `mirall-app` must be on the code that will ship and **up to date*
 /docs/guides           How-to guides (task-oriented, grouped: Spaces/Files/Folders/Storage/Account/App)
 /docs/reference        Reference   (tables/lists: statuses, badges, shortcuts, settings, app menu, …)
 /docs/explanation      Explanation (the "why": p2p, privacy & approval, sharing in place, mirroring, storage)
+/docs/<section>/<id>   One page per article, for every section above
 /changelog             Release notes (mirrored from mirall-app/CHANGELOG.md)
+/changelog/<x-y-z>     One page per release (1.14.0 → 1-14-0); feed at /changelog/feed.xml
 ```
 
+The Mirall for Studios docs (`/studios/documentation`, §9) have the same shape.
+
+**Every article has its own page**, and the section page (`/docs/guides`) is an index: each
+article's title and summary, grouped as the guides are. An article page gets its own title,
+meta description, breadcrumb and, for guides and tutorials with steps, HowTo markup.
+Old links of the form `/docs/guides#create-a-space` still work: the section page forwards them
+to the article. That is permanent, because installed copies of the app keep sending them.
+
 Source files:
-- Routes: `src/App.tsx` (lazy-loaded).
+- Routes: `src/routes.ts`. The article routes (`/docs/guides/:id`) carry `articles`, and the
+  prerender writes one page per article in the copy.
+- Article and index pages, both doc sets: `src/components/docs/DocPages.tsx`.
+- Doc sets, article paths, summaries and `MOVED`: `src/components/docs/docSets.ts`.
 - Shared shell + sidebar: `src/components/docs/DocsLayout.tsx`.
 - Page components: `src/pages/docs/{Hub,Tutorials,Guides,Reference,Explanation}.tsx`, `src/pages/Changelog.tsx`.
 - Generic renderers: `src/components/docs/blocks.tsx` (components) + `content.ts` (types + `stepsFromDoc`). **Keep `blocks.tsx` exporting components only** (`react-refresh/only-export-components` is enforced); put helpers/types in `content.ts`.
@@ -76,6 +89,8 @@ Source files:
 
 All copy is data. Top-level relevant namespaces: `docs.*` and `changelog.*`.
 
+**`en.json` is one file to edit but several to download.** At build time it is cut into a small core every page loads and one chunk per part — one per app docs section (`docsHub`, `docsTutorials`, `docsGuides`, `docsReference`, `docsExplanation`), then `changelog`, `support`, `privacy`, `impressum`, `studios`, `studiosDocs` — defined in `src/i18n/copyParts.ts`. A route names the parts it renders in `src/routes.ts` (`copy: ['docsGuides']`). Adding docs content needs none of this, as long as it stays inside its section: a string one docs page shows from another section's part is the case below. It matters when you add a **page** (declare its parts), or make a component on one page show a string from another page's part (keep that key in the core with `keep`). Get it wrong and the build says so: the prerender renders every route again with only the copy it declares and fails on any difference, naming the route.
+
 - `docs.hub` → `{ label, heading, intro, cards[], popular[] }`
 - `docs.tutorials` → `{ label, heading, intro, items: DocItem[] }`
 - `docs.guides` → `{ label, heading, intro, groups: [{ id, title, docs: DocItem[] }] }`
@@ -83,13 +98,21 @@ All copy is data. Top-level relevant namespaces: `docs.*` and `changelog.*`.
 - `docs.explanation` → `{ label, heading, intro, topics: DocItem[] }`
 - `changelog` → `{ label, heading, intro, releases: [{ version, date, sections: [{ heading, items[] }] }] }`
 
-**`DocItem`** = `{ id, title, intro?, blocks?: Block[], list?, table?, image?, related?: [{label,to}] }`.
-`id` becomes the in-page anchor (used by the sidebar, cross-page `#deep-links`, and the desktop app — §2.5).
+**`DocItem`** = `{ id, title, description?, intro?, blocks?: Block[], list?, table?, image?, related?: [{label,to}] }`.
+`id` becomes the article's URL, `/docs/<section>/<id>`: link to it as that, never as
+`/docs/<section>#<id>` and never as a bare `#<id>` (articles no longer share a page).
+
+**`description`** is the page's meta description and its line on the section index. Leave it
+out when the `intro` already says what the article is in a sentence or two: the summary is
+then taken from the intro, or else from the opening paragraph or first step, and cut at a
+sentence end. Write one (under about 160 characters, saying what the reader can do or learn)
+when there is no intro, or when the derived summary is cut off, ends on a colon, or is a bare
+first step ("Click **Create Space**…"). Check every summary on the section index after editing.
 
 **`Block`** discriminated union (rendered by `DocBlocks`):
 ```
 { type: "p",          text }
-{ type: "subheading", text }
+{ type: "subheading", text, id? }                 // `id` makes it a link target (#id)
 { type: "note",       text }                       // callout box
 { type: "bullets",    items: string[], icon?: "github" }  // `github` marks a list of repo links
 { type: "steps",      items: [{ title?, text }] }  // first steps block of a how-to → HowTo JSON-LD
@@ -102,17 +125,9 @@ All copy is data. Top-level relevant namespaces: `docs.*` and `changelog.*`.
 
 **Inline markup** inside any string: `**bold**`, `` `code` `` and `[label](href)` — that is the whole set. A bare `http` href opens in a new tab; anything else routes through React Router. There is **no italic**: a single `*` renders as a literal asterisk. And **do not wrap a link in `**`** — the bold alternative wins the match and the whole `[label](href)` prints raw; a link already renders bold, so it needs nothing. Escape JSON quotes as `\"`; prefer rephrasing over heavy escaping.
 
-**Which pages render what — verify before you invent a field:**
-
-| Field | Tutorials | Guides | Reference | Explanation |
-|---|---|---|---|---|
-| `intro` | ✅ | ✅ | ✅ | ❌ |
-| `blocks` | ✅ | ✅ | ❌ | ✅ |
-| `table` / `list` | ❌ | ❌ | ✅ | ❌ |
-| top-level `image` | ❌ | ✅ | ✅ | ❌ |
-| `related` | ✅ | ✅ | ❌ | ❌ |
-
-`image` **blocks** render anywhere `DocBlocks` runs (tutorials, guides, explanation). Reference and Explanation do **not** render `related` — adding it there is dead data that silently does nothing. (Both mistakes were made and caught during v1.7.0.)
+**Every article page renders every field**, in this order: `intro`, `blocks`, `table`, `list`,
+top-level `image`, `related`. A table inside the flow of an article is a `table` **block**.
+HowTo markup comes from the first `steps` block, on guides and tutorials only.
 
 ### 2.3 Diátaxis sorting rules
 
@@ -135,13 +150,15 @@ Docs images live in **`src/assets/docs/<name>.webp`** and are resolved through *
 Forget step 2 and the image silently falls back to a bare `src` that 404s (nothing is in `public/` any more).
 
 
-### 2.5 Anchors the desktop app links to (do not rename)
+### 2.5 Articles the desktop app links to (do not rename)
 
-Mirall's empty states link straight into these sections, and the Help menu opens `/docs`.
+Mirall's empty states link straight to these articles, and the Help menu opens `/docs`.
 The links are built from a typed union in the app (`src/renderer/shell/docs-links.js`),
-so a typo *there* is a compile error — but nothing on this side can see
-a rename *here*. The failure is silent in both directions: the reader lands on the right
-page, unscrolled, with no error anywhere.
+so a typo *there* is a compile error, but nothing on this side can see a rename *here*.
+The app sends them in the old form, `/docs/guides#create-a-space`, which the section page
+forwards to `/docs/guides/create-a-space`. Installed copies keep sending that form for
+years, so the forwarding and these ids are permanent. A renamed id lands the reader on
+the section index, unscrolled, with no error anywhere.
 
 | Route | `id` |
 |---|---|
@@ -155,13 +172,20 @@ page, unscrolled, with no error anywhere.
 | `/docs/explanation` | `membership-approval` |
 | `/docs/explanation` | `spaces-members-availability` |
 
-To rename or retire one, land the app change first (or in the same session): update the
+**Merging or retiring any article** (pinned or not): make its old id a `subheading` with
+that `id` in the article it moved to, add the old `<section>#<id>` → new `path#id` to
+`MOVED` in `src/components/docs/docSets.ts`, and point the site's own links at the new
+place. `MOVED` currently forwards seven ids (`change-language`, `theme-and-display-size`,
+`unshare-a-file`, `verified-files`, and the three Studios status tables). Never reuse a
+retired id for a different article.
+
+To rename a pinned id, land the app change first (or in the same session): update the
 anchor union and the matching locale label in `mirall-app`, whose
 `test/unit/docs-links.test.js` fails if the declared set and the linked set diverge. Then
-update this table. Re-homing a doc between Diátaxis modes (§2.3) changes its **route** as
-well as possibly its `id` — both halves of the link move, so the same rule applies.
+add the `MOVED` entry and update this table. Re-homing a doc between Diátaxis modes (§2.3)
+changes its **route** too, so the same rule applies.
 
-Verify a link end-to-end by loading it and confirming the page scrolls to the section;
+Verify a link end-to-end by loading the old form and confirming it arrives on the article;
 a `200` proves nothing here.
 
 ---
@@ -205,6 +229,21 @@ In `src/i18n/locales/en.json`: add/remove/re-home per §2.3 and §3.1. Keep pros
 ### 3.4 Update the changelog
 
 Mirror the new `CHANGELOG.md` entry into `changelog.releases[0]` (newest first), preserving the `Added/Security/Changed/Fixed` structure and the `**bold lead.**` style. Section headings render generically, so any heading works.
+
+That one entry is all there is to do: the build gives the release its own page (`/changelog/1-15-0`), adds it to the sitemap and the Atom feed, and writes its meta description from the bold leads, as many as fit in 160 characters. So write each lead as the change in one sentence; it is what a search result shows. The `date` is the release day, as `YYYY-MM-DD`: the page, its structured data and the feed are dated from it. The per-OS download pages show the same entry as the latest version.
+
+**Check the per-OS download pages** (`/download/mac`, `/download/windows`, `/download/linux`, copy in `downloadPages`). Each states facts a release can change; verify them on the release's tag:
+
+| Fact | Where it comes from in the app |
+|---|---|
+| Minimum macOS | the Electron version in `package.json`: its `Electron.app/Contents/Info.plist` `LSMinimumSystemVersion` (12.0 for Electron 42) |
+| Minimum Windows, architecture | `resources/win32/AppxManifest.xml`: `TargetDeviceFamily MinVersion`, `ProcessorArchitecture` |
+| Builds per platform | the build matrix in `.github/workflows/build-electron.yml` |
+| Signing | `forge.config.js` (macOS signing and notarization); the MSIX is signed after the build, outside CI (the workflow's closing summary says so); the Linux builds are unsigned |
+| How updates install, per platform | `src/main/updater.js` and `src/main/install-kind.js` |
+| No FUSE needed on Linux | `scripts/build/build-app-image.sh` (the extract-and-run runtime) |
+
+The same facts are on `/security` and in the reference's **Platforms** row; change them together.
 
 ### 3.5 Capture screenshots — §4.
 
@@ -393,7 +432,7 @@ npx tsc --noEmit -p tsconfig.app.json
 grep -o '/docs-[a-z-]*\.webp' src/i18n/locales/en.json | sort -u   # every one must appear in images.ts
 ```
 
-**Every internal anchor resolves** — cross-links break silently when you rename or delete a doc id. Walk the JSON: collect every `tutorials/guides/reference/explanation` `id`, collect every `related[].to` and `popular[].to`, and diff.
+**Every internal link resolves:** the build checks it. The prerender fails on any link between pages of the site whose path isn't a page it wrote (or a file, or a redirect) or whose `#fragment` isn't an id on that page. It can't see the desktop app's links (§2.5).
 
 **In-page render check (gold standard):**
 ```bash
@@ -411,7 +450,9 @@ Confirm the images render, the chrome looks current, and the sidebar works. Spot
 
 **Lint baseline:** `npm run lint` reports **2 pre-existing errors** — `src/components/Navbar.tsx` (set-state-in-effect) and `src/components/Seo.tsx` (missing `react/no-danger` rule def). They are **not yours**; confirm they're identical on `stage` and don't chase them. Add **zero** new lint problems.
 
-**SPA note:** per-route `<title>`/meta are applied client-side (React 19 metadata) — view-source shows the base title. Expected.
+**Prerendered, then hydrated.** Every route's HTML carries its own `<title>`, meta and content (view-source shows them), and the client hydrates that markup instead of rendering it again. A hydration mismatch logs React error #418 in the console and the page re-renders from scratch, so check the console after changing anything that renders differently in the browser than at build time.
+
+**`vite preview` serves the homepage HTML for every path** and lets the client render the route. That is fine for the visual check above, but it hides prerender problems: to see what Vercel serves, open `dist/<route>/index.html` itself, or serve `dist/` with a server that maps `/x` to `x/index.html` and unknown paths to `404.html`.
 
 ---
 
@@ -467,6 +508,8 @@ Homepage copy is the easiest place to ship a lie, because nothing type-checks it
 
 > **Read a limit's tense before you quote it.** A number in a comment or a provenance note is as likely to be a fixed bug as a live constraint. Find the code that *enforces* it — a real cap is a guard that throws, not a paragraph that explains why one used to.
 
+**`/security` is made of these claims.** `security` in `en.json` states ciphers, what each party sees, how updates and builds are signed, and the limits (no member removal, no key rotation, Linux unsigned, no audit yet). Re-check it against the release every time, like the homepage: a release that adds member removal or an audit makes the page wrong in the other direction.
+
 Before writing any capability claim, confirm it in `mirall-app/src/` (see §3.1). If you cannot find it in the source, it does not go on the homepage — and if you find it in a comment, confirm it's still true in the code.
 
 ---
@@ -481,8 +524,9 @@ Before writing any capability claim, confirm it in `mirall-app/src/` (see §3.1)
 - **No AI mentions** in content, commits, or PRs. No `Co-Authored-By`. Commit = `[type] Subject`, blank line, body.
 - **No time estimates** in plans. Use complexity language.
 - **Accessibility:** semantic headings in order, `alt` on every image, links with discernible text, tables with `<th scope>` (block components handle this). Don't regress it.
-- **SEO/perf:** §4.7 image spec; each route keeps its `<Seo>` (breadcrumb; `HowTo` JSON-LD on guides with steps). Add new routes to `public/sitemap.xml` (it has no `lastmod`, so nothing to bump).
+- **SEO/perf:** §4.7 image spec; each route keeps its `<Seo>` (breadcrumb; `HowTo` JSON-LD on guides with steps). `sitemap.xml` is generated by `scripts/prerender.mjs` from `routes.ts` (indexable routes only). Its `<lastmod>` comes from `scripts/sitemap-lastmod.json`, a per-page hash of the visible content: when a build reports *"sitemap-lastmod.json updated"*, commit that file with the change.
 - **Brand assets are copies, not links.** `public/favicon.svg` is `mirall-app/resources/brand/mirall-icon.svg` with its viewBox tightened to the artwork; `public/logo.svg` is `mirall-logo.svg` with `width`/`height` stripped so CSS sizes it. Nothing syncs them. When the app's brand changes, re-copy both and run `node scripts/generate-favicons.mjs` — it rebuilds the PNGs and the `.ico` from the SVG, and those are committed. Check the whole set: the site once carried the new wordmark and og-image while the favicon still showed the old mark.
+- **Share cards carry screenshots.** The link-preview images (`public/og-image.webp`, `public/og/*.webp`) each show an app screen from `src/assets/`. After re-shooting, run `node scripts/generate-og-image.mjs`, look at every card, and bump `OG_VERSION` in `src/lib/schema.ts` plus the two `?v=` tokens in `index.html`. Without the bump, Slack, X and co. keep showing the old card for weeks.
 - **Never push to `main` or `stage`.** Feature branch → PR into `stage`. No commits/pushes unless asked this turn.
 - **English-first.** Translations (DE/FR/ES/IT) are a separate, later effort.
 
@@ -525,7 +569,7 @@ It is kept apart so either set can be updated and published on its own:
 | | App docs | Studios docs |
 |---|---|---|
 | Copy | `en.json` → `docs.*` | `src/i18n/locales/studios-docs.en.json`, loaded as `studiosDocs.*` by `src/i18n/resources.ts` |
-| Pages | `src/pages/docs/*` | `src/pages/studios-docs/*` |
+| Pages | `src/pages/docs/*` (section indexes, `Article.tsx`) | `src/pages/studios-docs/*` (same) |
 | Screenshots | `src/assets/docs/`, `images.ts` | `src/assets/studios-docs/`, `studios-images.ts` (keys `/studios-docs-<name>.webp`) |
 | Sidebar + header | `DocsLayout` defaults | `STUDIOS_DOCS_NAV` and `studiosDocsHeader()` in `components/docs/studios.ts` |
 
