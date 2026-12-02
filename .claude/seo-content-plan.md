@@ -71,8 +71,13 @@ alt text and dimensions on every image; open source (AGPL) is visible.
       route again with only its declared copy and fails the build on any difference. JS loaded
       up front, gzipped: home 226 → 133 KB, Download 234 → 141 KB, Studios 236 → 143 KB,
       changelog 233 → 160 KB, docs 233 → 188 KB. The main bundle is 33 KB instead of 346 KB.
-- [ ] The docs pages still load all of the docs copy (~163 KB raw, ~45 KB gzipped); one part
-      per docs section would cut it further.
+- [x] The app docs copy is one part per Diátaxis section (`copyParts.ts` takes dotted paths),
+      so a docs page loads only its own section. JS up front, gzipped: hub 188 → 140 KB,
+      tutorials → 142, explanation → 148, reference → 150, guides → 168. The Studios docs stay
+      one part (12 KB gzipped in all). Per-article copy belongs with per-article URLs (Phase 3).
+- [ ] Layout shift on `/docs/reference` (0.068, "good"): its tables size their columns to
+      their content, so columns re-flow while rows stream in. Fixed column widths
+      (`table-layout: fixed` with a width per column) would hold them still.
 - [ ] Per-page Open Graph images (Studios, Download, Docs first).
 - [ ] `dateModified` in structured data; changelog RSS/Atom feed; one URL per release.
 - [ ] Basic security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`).

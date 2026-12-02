@@ -26,11 +26,11 @@ export interface RouteDef {
  */
 export const routes: RouteDef[] = [
   { path: '/', load: () => import('./pages/Home'), eager: Home },
-  { path: '/docs', load: () => import('./pages/docs/Hub'), copy: ['docs'] },
-  { path: '/docs/tutorials', load: () => import('./pages/docs/Tutorials'), copy: ['docs'] },
-  { path: '/docs/guides', load: () => import('./pages/docs/Guides'), copy: ['docs'] },
-  { path: '/docs/reference', load: () => import('./pages/docs/Reference'), copy: ['docs'] },
-  { path: '/docs/explanation', load: () => import('./pages/docs/Explanation'), copy: ['docs'] },
+  { path: '/docs', load: () => import('./pages/docs/Hub'), copy: ['docsHub'] },
+  { path: '/docs/tutorials', load: () => import('./pages/docs/Tutorials'), copy: ['docsTutorials'] },
+  { path: '/docs/guides', load: () => import('./pages/docs/Guides'), copy: ['docsGuides'] },
+  { path: '/docs/reference', load: () => import('./pages/docs/Reference'), copy: ['docsReference'] },
+  { path: '/docs/explanation', load: () => import('./pages/docs/Explanation'), copy: ['docsExplanation'] },
   { path: '/changelog', load: () => import('./pages/Changelog'), copy: ['changelog'] },
   { path: '/support', load: () => import('./pages/Support'), copy: ['support'] },
   { path: '/download', load: () => import('./pages/Download') },
