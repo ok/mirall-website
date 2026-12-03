@@ -2117,7 +2117,7 @@
             "columns": ["Kind", "What it covers"],
             "rows": [
               ["Members", "Spaces you created, joined, renamed, or left; invite links you created; join requests, and the ones you approved or declined; a member giving you access; an approval of yours that no longer applies; members joining and leaving."],
-              ["Files", "Files you shared or stopped sharing; downloads you finished or that failed; a file of yours someone else downloaded; files a member shared or stopped sharing."],
+              ["Files", "Files you shared or stopped sharing; a file Mirall stopped adding because reading it made no progress; downloads you finished or that failed; a file of yours someone else downloaded; files a member shared or stopped sharing."],
               ["Folders", "Folder shares you created, renamed, deleted, or moved; folders you mirrored, moved, or stopped mirroring; the same actions by other members, including someone mirroring a folder of yours, and a member having a complete copy of a folder of yours."],
               ["Security", "File requests Mirall refused, and why; files that failed their integrity check; a space reporting a conflicting owner; a note when repeated events were summarised."],
               ["Network", "Stretches when this device went offline, when Mirall couldn't reach anyone, and when a connection was limited — each closed by a restored entry carrying how long the gap lasted and the cause Mirall settled on. Also members dropping out and coming back, which is recorded only while your own connection is working, and each connection that is made through a relay, naming the relay as yours or as the one that person brought. A relayed member connected directly again, with how long they were relayed, and every change to your own relay settings: a relay added, replaced, removed, turned on or off, or used at a different time."]
@@ -2350,6 +2350,23 @@
     "newer": "Newer release",
     "older": "Older release",
     "releases": [
+      {
+        "version": "1.14.1",
+        "date": "2026-12-03",
+        "sections": [
+          {
+            "heading": "Fixed",
+            "items": [
+              "**Several large files added at once are all shared.** Files waiting their turn behind a slow one, such as a big video on a network share, could silently disappear. If Mirall does have to stop adding a file, it now says so and records it in the Activity Log.",
+              "**A member who left a space and joins again is taken back when you approve them.** While Mirall had stayed open since they left, your approval could be undone a moment later: they saw the space as joined, but your member list never showed them.",
+              "**On Windows, your Mirall data folder is limited to your account however Mirall is started.** Started from a Unix-style shell such as Git Bash, Mirall left the folder open to whoever its parent folder allows.",
+              "**Back up now runs on the folder you just chose.** Asked for right after a change of backup folder, it could answer for the backup still finishing in the old folder and leave the new one waiting.",
+              "**A download from a shared folder carries on when its owner moves that folder.** After the owner pointed Mirall at the folder's new place, a download in progress could stop as \"File no longer shared by owner\" and had to be started again, although the file had not changed.",
+              "**An update that is ready stays ready.** A later check for updates, your own or one Mirall runs in the background, showed it as downloading again while its files were copied a second time."
+            ]
+          }
+        ]
+      },
       {
         "version": "1.14.0",
         "date": "2026-11-24",
