@@ -53,4 +53,8 @@ Screenshots come from **`/Users/oliver/Code/mirall/mirall-docs-rig`** — a sepa
 - **No `Co-Authored-By` trailer.** No mention of AI anywhere in content, commits, or PRs.
 - **No version markers in the docs** ("New in 1.6", "now", "previously"). The docs describe how the app works *today*; the changelog records when things landed.
 - **Lint baseline:** `npm run lint` reports **2 pre-existing errors** (`src/components/Navbar.tsx`, `src/components/Seo.tsx`). They are not yours — confirm they're identical on `stage` and leave them. Add zero new lint problems.
+- **`public/email/` is linked from emails, not from this site.** The Console's sign-in email
+  (`mirall-console`, `supabase/templates/`) and the newsletter load `https://mirall.app/email/mirall-logo.png`.
+  Emails already in inboxes keep that address forever: never move, rename or delete a file there. A new
+  logo replaces the file in place, as a PNG (mail clients do not show SVG) of the same proportions.
 - `blocks.tsx` must export **components only** (`react-refresh/only-export-components` is enforced); helpers and types go in `content.ts`.
