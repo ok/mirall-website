@@ -5,7 +5,7 @@ import latest from 'virtual:latest-release'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
-import { RichText, Steps } from '../components/docs/blocks'
+import { CodeBlock, RichText, Steps } from '../components/docs/blocks'
 import NotFound from './NotFound'
 import { breadcrumbSchema, platformDownloadSchema } from '../lib/schema'
 import { formatDate, releasePath } from '../lib/changelog'
@@ -25,6 +25,8 @@ interface OsCopy {
   intro: string
   builds: Array<{ platform: string; label: string }>
   which?: string
+  /** Installing through a package manager instead (Homebrew on the Mac): a line, then the command. */
+  packageManager?: { text: string; command: string }
   requires: string
   package: string
   signing: string
@@ -125,9 +127,17 @@ export default function DownloadOs() {
               ))}
             </div>
             {copy.which && (
-              <p className="text-on-surface-variant leading-relaxed mb-14">
+              <p className={`text-on-surface-variant leading-relaxed ${copy.packageManager ? 'mb-8' : 'mb-14'}`}>
                 <RichText text={copy.which} />
               </p>
+            )}
+            {copy.packageManager && (
+              <div className="mb-8">
+                <p className="text-on-surface-variant leading-relaxed mb-3">
+                  <RichText text={copy.packageManager.text} />
+                </p>
+                <CodeBlock text={copy.packageManager.command} language="sh" />
+              </div>
             )}
 
             <dl className="rounded-2xl bg-surface-container-low px-8 py-4 mb-16">

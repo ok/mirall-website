@@ -147,7 +147,7 @@
       "linuxArm": "Linux (ARM64)"
     },
     "install": {
-      "mac": "Open the `.dmg` and drag Mirall to your **Applications** folder.",
+      "mac": "Open the `.dmg` and drag Mirall to your **Applications** folder. Or install it with Homebrew: `brew install --cask ok/tap/mirall`",
       "windows": "Double-click the `.msix` and choose **Install**. If Windows says the app package can't be opened, [install it from PowerShell instead](/docs/guides/install-on-windows).",
       "linux": "The AppImage needs the executable bit before it will run: `chmod +x Mirall.AppImage && ./Mirall.AppImage`"
     },
@@ -183,10 +183,11 @@
         { "platform": "darwin-x64", "label": "Download for Intel" }
       ],
       "which": "Not sure which Mac you have? Open the Apple menu and choose **About This Mac**. A **Chip** line means Apple Silicon; a **Processor** line means Intel.",
+      "packageManager": { "text": "Or install it with [Homebrew](https://brew.sh), which picks the build for your Mac ([more about the Homebrew install](/docs/guides/install-with-a-package-manager)):", "command": "brew install --cask ok/tap/mirall" },
       "requires": "macOS 12 Monterey or later",
-      "package": "A `.dmg` disk image, one for Apple Silicon and one for Intel",
+      "package": "A `.dmg` disk image, one for Apple Silicon and one for Intel, or the Homebrew cask `ok/tap/mirall`",
       "signing": "Signed and notarized by Apple",
-      "updates": "Mirall updates itself in the background. A new version installs when you next quit and reopen Mirall, or straight away with **Restart now**.",
+      "updates": "Mirall updates itself in the background, whether you installed it from here or with Homebrew. A new version installs when you next quit and reopen Mirall, or straight away with **Restart now**.",
       "steps": [
         { "title": "Open the disk image", "text": "Double-click `Mirall.dmg` in your **Downloads** folder." },
         { "title": "Copy Mirall to Applications", "text": "Drag **Mirall** onto the **Applications** folder in the window that opens." },
@@ -1779,6 +1780,27 @@
               ]
             },
             {
+              "id": "install-with-a-package-manager",
+              "title": "Install Mirall with Homebrew",
+              "intro": "On a Mac with [Homebrew](https://brew.sh), one command installs Mirall and picks the build for your Mac, Apple Silicon or Intel.",
+              "blocks": [
+                { "type": "p", "text": "Mirall needs **macOS 12 Monterey or later**. In Terminal, run:" },
+                { "type": "code", "language": "sh", "text": "brew install --cask ok/tap/mirall" },
+                { "type": "p", "text": "The first time, Homebrew adds the tap `ok/tap`, where the Mirall cask lives, then puts **Mirall** in your **Applications** folder. Open it from there or from Launchpad. The first time, macOS asks whether to open an app downloaded from the internet: choose **Open**." },
+                { "type": "subheading", "text": "Updates" },
+                { "type": "p", "text": "Mirall updates itself, as it does when you install it from the download page ([Update Mirall](/docs/guides/update-mirall)). `brew upgrade` leaves it alone, so there is nothing to run." },
+                { "type": "subheading", "text": "Uninstall" },
+                { "type": "code", "language": "sh", "text": "brew uninstall --cask mirall" },
+                { "type": "p", "text": "This removes the app and keeps your data, so installing Mirall again brings your spaces back." },
+                { "type": "note", "text": "`brew uninstall --zap --cask mirall` also deletes everything Mirall keeps on this Mac, your identity and your spaces included. [Back up Mirall](/docs/guides/back-up-mirall) first if you might want them again." }
+              ],
+              "related": [
+                { "label": "Download Mirall for Mac", "to": "/download/mac" },
+                { "label": "Update Mirall", "to": "/docs/guides/update-mirall" },
+                { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" }
+              ]
+            },
+            {
               "id": "update-mirall",
               "title": "Update Mirall",
               "blocks": [
@@ -1792,6 +1814,7 @@
                   { "text": "The update installs the next time you quit and reopen Mirall." }
                 ] },
                 { "type": "p", "text": "A version you put off stays on offer: the **About Mirall** page reads **Update available: v<version>** with an **Update** button, and the command palette has **Update Mirall**. Setting **Install updates** back to **Automatically** downloads a waiting version at once. If you switch to **Notify me** while an update is downloading, the download finishes but isn't installed until you choose **Update**." },
+                { "type": "p", "text": "A Mirall installed with Homebrew updates itself the same way. `brew upgrade` leaves it alone, so there is nothing to run." },
                 { "type": "note", "text": "On Linux, a Mirall installed from a `.deb` package is updated by your package manager instead. The About Mirall page says so, and **Install updates** is locked." }
               ]
             }
