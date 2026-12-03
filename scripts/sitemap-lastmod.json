@@ -12,8 +12,8 @@
     "lastmod": "2026-12-02"
   },
   "/docs/guides": {
-    "hash": "c73374489f028e6e",
-    "lastmod": "2026-12-02"
+    "hash": "db778fed3c3f971b",
+    "lastmod": "2026-12-03"
   },
   "/docs/reference": {
     "hash": "71c9976820b62426",
@@ -180,32 +180,36 @@
     "lastmod": "2026-12-02"
   },
   "/docs/guides/use-the-keyboard": {
-    "hash": "15512da74bc0cc22",
-    "lastmod": "2026-12-02"
+    "hash": "9c8b888adb3a1816",
+    "lastmod": "2026-12-03"
   },
   "/docs/guides/background-mode": {
-    "hash": "d47618b8c113f587",
-    "lastmod": "2026-12-02"
+    "hash": "5ba04543b8b254cd",
+    "lastmod": "2026-12-03"
   },
   "/docs/guides/appearance-and-language": {
-    "hash": "8de7faa23f99c244",
-    "lastmod": "2026-12-02"
+    "hash": "883026aa9bb05fc3",
+    "lastmod": "2026-12-03"
   },
   "/docs/guides/configure-notifications": {
-    "hash": "6403d85618198d20",
-    "lastmod": "2026-12-02"
+    "hash": "c58266fb880e395c",
+    "lastmod": "2026-12-03"
   },
   "/docs/guides/limit-bandwidth": {
-    "hash": "751e420c3ca265de",
-    "lastmod": "2026-12-02"
+    "hash": "05ff548b2e5d60de",
+    "lastmod": "2026-12-03"
   },
   "/docs/guides/install-on-windows": {
-    "hash": "9bad4db5af5bb09c",
-    "lastmod": "2026-12-02"
+    "hash": "3e23115f5c908fab",
+    "lastmod": "2026-12-03"
+  },
+  "/docs/guides/install-with-a-package-manager": {
+    "hash": "b50ca23058302985",
+    "lastmod": "2026-12-03"
   },
   "/docs/guides/update-mirall": {
-    "hash": "5e044a3cfef43477",
-    "lastmod": "2026-12-02"
+    "hash": "52ffcb9dfdd0af7d",
+    "lastmod": "2026-12-03"
   },
   "/docs/reference/file-statuses": {
     "hash": "8795ee47e53387c7",
@@ -464,12 +468,12 @@
     "lastmod": "2026-12-02"
   },
   "/download": {
-    "hash": "ddafe2e45656d1b3",
-    "lastmod": "2026-12-02"
+    "hash": "346c42478d20e88e",
+    "lastmod": "2026-12-03"
   },
   "/download/mac": {
-    "hash": "a7a6ed2c85d98039",
-    "lastmod": "2026-12-02"
+    "hash": "7c49a6a2bf242657",
+    "lastmod": "2026-12-03"
   },
   "/download/windows": {
     "hash": "e50e036154e09b65",
