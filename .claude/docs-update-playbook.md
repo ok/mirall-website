@@ -580,6 +580,30 @@ rig's `04-managed` scene for the screens on a managed computer. Close-ups of dia
 keep their 2x capture size: `DocImage` shows every image at no more than half its width, and
 `studios-images.ts` gives a close-up its own two widths and `sizes`.
 
+### 9.1 What's new for studios (`/studios/changelog`)
+
+The Studios changelog is the release notes for studio admins: what changed in the Console and in
+how Mirall behaves on the computers it manages. It is separate from `/changelog`, which mirrors the
+app's `CHANGELOG.md` for everyone. Each entry has its own page (`/studios/changelog/<id>`, the id is
+the entry's date) and the feed is `/studios/changelog/feed.xml`; the build makes both from the copy.
+
+- **Copy:** `src/i18n/locales/studios-changelog.en.json`, loaded as `studiosChangelog.*`; newest entry first.
+- **Sources:** the Console's release note for each production tag (the Console keeps no changelog
+  file; the notes are written for studios), and the Studios items of the app's `CHANGELOG.md`.
+  Ops-only Console releases get no entry.
+- **One entry per change a studio can use, dated the day it works end to end.** A Console feature
+  that waits for a Mirall release is not published when the Console ships it: its entry waits on
+  `stage` and goes live with that release's merge to `main` (§3.10), together with its docs.
+- **Items** are `{ where: "console" | "app", text, tags, doc? }`. `tags` are the feature areas, which
+  are also the Studios feature pages: `configuration`, `backup`, `activity-log`, `relay`,
+  `audit-log`, `console`. Link `doc` to the Studios doc the change touches. Write each item with a
+  bold lead that is the change in one sentence, as in the app changelog.
+- **Versions:** `console` and `app` name the releases involved; `needs` is the Mirall version the
+  computers need (`1.14`), shown as a chip and stated in the feed. Keep the reference
+  *Mirall versions and the Console* in step with it.
+- A change to what the Console receives from computers changes "What the Console sees" on
+  `/studios`, `/security` and in the privacy policy: run the security-claims check the same day.
+
 ---
 
 *Keep this file in sync with `src/components/docs/*`, `src/components/docs/images.ts`, `src/components/Features.tsx`, and the `docs` / `changelog` / `features` namespaces in `en.json`. If the content model, the capture mechanics, or the homepage grid change, update the relevant section here.*

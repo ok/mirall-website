@@ -273,24 +273,30 @@
     "close": "Close"
   },
   "footer": {
-    "tagline": "Secure data transfer for teams. No cloud, no accounts, no compromises.",
+    "tagline": "Files go straight from one computer to another, with no cloud in between.",
     "trademark": "Mirall is a registered trademark of Oliver Kohl.",
-    "product": {
-      "title": "Product",
+    "app": {
+      "title": "Mirall",
       "features": "Features",
-      "security": "Security",
       "download": "Download",
-      "changelog": "Changelog"
+      "changelog": "Changelog",
+      "docs": "Documentation"
+    },
+    "studios": {
+      "title": "Mirall for Studios",
+      "overview": "Overview",
+      "whatsNew": "What's new",
+      "docs": "Documentation",
+      "beta": "Request beta access"
     },
     "resources": {
       "title": "Resources",
-      "docs": "Documentation",
       "support": "Support",
       "contact": "Contact",
       "security": "Security"
     },
     "legal": {
-      "title": "Legal",
+      "label": "Legal",
       "impressum": "Impressum",
       "privacy": "Privacy Policy"
     }
@@ -409,13 +415,13 @@
   },
   "studios": {
     "seo": {
-      "title": "Mirall for Studios — File Transfer Without the Cloud",
-      "description": "Move plates, renders and masters straight between your studio's computers — no cloud upload, no transfer service, no third party holding a copy."
+      "title": "Mirall for Studios — file transfer without the cloud",
+      "description": "Move plates, renders and masters between your studio's computers with no cloud in between. The Mirall Console sets the relay, backups and activity log on every install. It never sees your files."
     },
     "nav": {
-      "how": "How it works",
+      "features": "Features",
       "infrastructure": "Infrastructure",
-      "console": "Console",
+      "whatsNew": "What's new",
       "docs": "Docs",
       "cta": "Request beta access",
       "ctaShort": "Request access",
@@ -427,9 +433,9 @@
       "beta": "Closed beta",
       "title": "Your studio's files.",
       "titleLine2": "On your studio's machines.",
-      "lede": "Mirall moves plates, renders and masters straight between the computers that need them. Your work never passes through anyone else's servers: no cloud upload, no transfer service in between, no third party holding a copy. The Mirall Console gives you control over every install.",
+      "lede": "Mirall sends plates, renders and masters straight from the computer that has them to the computers that need them, with no cloud upload and no transfer service in between. The Mirall Console sets the relay, the backup folder and the activity log on every install.",
       "cta": "Request beta access",
-      "secondary": "See how it works",
+      "secondary": "See the features",
       "free": {
         "title": "Working on your own?",
         "link": "Get the free desktop app"
@@ -442,86 +448,37 @@
       "label": "What Mirall replaces",
       "items": ["Dropbox", "Google Drive", "WeTransfer", "Shared FTP"]
     },
-    "how": {
-      "eyebrow": "How it works",
-      "title": "One space per project.",
-      "titleLine2": "The people on it decide who gets in.",
-      "steps": [
-        { "title": "Create a space for the project", "text": "A space holds a project's files, folders and people. Name it, pick an icon, and it exists on your machine. There's no account to sign up for and no server to set up.", "ui": "In the app: “Create a New Space” → “Initialize Space”", "alt": "The Create a New Space dialog with the name Northlight · Ep 104" },
-        { "title": "Invite people, then approve them", "text": "Send an invite link that expires after 2 hours, 2 days or 2 weeks. With approval required, everyone who opens it asks to join, and a member lets them in. An invite carries the address of the space, never the key to it.", "ui": "In the app: “Auto-approve” off, then “Requests to Join”", "alt": "The Invite to Space dialog with auto-approve off and the link set to expire after 2 days", "altB": "Requests to Join, with Chris Wheeley and Helen Bishop waiting to be approved" },
-        { "title": "Drop in files or whole folders", "text": "Drop a cut, a turnover or a folder of plates onto the space. Files are shared in place, straight from your disk, so nothing is copied or uploaded first.", "ui": "In the app: “Release to share 3 files”", "alt": "Three files dragged onto a space, with the drop zone reading Release to share 3 files" },
-        { "title": "Download files. Mirror folders.", "text": "Members download the files they need, when they need them. Folders can be mirrored: a read-only copy on their disk that keeps in step with the owner's folder as it changes.", "ui": "In the app: “Download to…”, “Mirror to Disk…”", "alt": "The Mirror to Disk dialog for the NL104_SH040_plates folder, a read-only copy of Sarah Conner's folder" }
-      ],
-      "download": {
-        "label": "Download",
-        "title": "Take the files you need",
-        "items": [
-          "Resumes where it stopped after a dropped connection, a sleep or a restart.",
-          "Every piece is checked on arrival, and the finished file is verified against its hash.",
-          "Each project downloads to its own folder.",
-          "See who already has a file, and who is still waiting for it.",
-          "Set upload and download limits so transfers don't take over the line."
-        ]
-      },
-      "mirror": {
-        "label": "Mirror",
-        "title": "Keep a folder in step",
-        "items": [
-          "A read-only copy kept in sync at the location you pick.",
-          "New and changed files arrive without anyone asking for them.",
-          "Edit a mirrored file and the shared version comes back, with your edit kept as a conflicted copy.",
-          "A mirror only removes files it delivered itself. Stop mirroring and the files stay on disk."
-        ]
-      },
-      "access": {
-        "eyebrow": "Access",
-        "title": "Permissions live on the project.",
-        "items": [
-          { "title": "Only members see a space", "text": "Files are served only to approved members. To anyone else, a request looks like the file isn't there." },
-          { "title": "Whoever shares, owns", "text": "Only the person who shared a file or folder can rename it or stop sharing it. Mirrors are read-only for everyone else." },
-          { "title": "Invites that expire", "text": "Every invite link stops working after 2 hours, 2 days or 2 weeks. Choose whether each new person needs approval." }
-        ]
-      }
+    "features": {
+      "eyebrow": "Features",
+      "title": "Run Mirall across the studio",
+      "titleLine2": "from one place.",
+      "lede": "The Mirall Console gives each person a license key and sets how their computers run Mirall. Files, file names and space keys never reach it.",
+      "more": "Learn more",
+      "configuration": { "label": "Configuration", "title": "Set it once, lock it on every install", "text": "Profiles hold the settings for each group of people, and templates give several profiles a shared baseline. Choose the relay, require the activity log and encrypted backups, and lock them. When you publish a new version, computers pick it up, signed and sealed to their license." },
+      "backup": { "label": "Backup", "title": "Encrypted backups on every computer", "text": "Require a backup on every install and choose the folder it goes to, per platform. Each person sets their own passphrase, and nobody else has it." },
+      "activityLog": { "label": "Activity log", "title": "A record kept on every computer", "text": "Require Mirall's activity log and choose how long it keeps entries. The Console can switch it on but never off, and the person at the computer can always see that it's on." },
+      "relay": { "label": "Relay", "title": "Your own relay, on every install", "text": "When a network blocks direct connections, a relay on your own server carries them. It can't read what it forwards. The Console points every install at it." },
+      "auditLog": { "label": "Audit log", "title": "Every change, with who and when", "text": "Keys issued, profiles published, computers connected, members changed: each entry names who did it. Filter by person or period, then export to CSV." },
+      "console": { "label": "The Console", "title": "Keys, people and computers in one view", "text": "Each person gets a license key and an activation link. Invite your team with the role each one needs. For every computer you see its Mirall version, whether its configuration is current and whether its backup works." }
     },
     "infra": {
       "eyebrow": "Infrastructure",
       "title": "We don't store your files.",
       "titleLine2": "We have nowhere to put them.",
-      "lede": "There's no Mirall cloud. Files travel from one member's disk to another's over an encrypted connection. When a direct connection can't be made, they pass through a relay, and that relay can be one you run.",
+      "lede": "There's no Mirall cloud. Files go from one member's disk to another's over an encrypted connection. If the two computers can't connect directly, the data passes through a relay, and that relay can be one you run.",
       "diagramLabel": "Two studio computers connect directly over an encrypted connection. A blind relay you run forwards encrypted traffic only when a direct connection fails. The Mirall Console sends signed settings and never sees files.",
-      "relay": {
-        "eyebrow": "Relay",
-        "title": "Run your own relay",
-        "text": "Studios behind strict firewalls still need a way through. Mirall's relay is blind: it forwards encrypted data and can't read what it carries. It runs on your own server, and the Console sets it for every install.",
-        "cta": "More about the relay",
-        "items": [
-          "Used only when a direct connection can't be made.",
-          "Keep it private with an invite list, or open to anyone holding its key.",
-          "Open source: Relay Lite under Apache-2.0, the full relay under AGPL-3.0 like the app."
-        ]
-      }
-    },
-    "console": {
-      "eyebrow": "Mirall Console",
-      "title": "Run Mirall across the studio",
-      "titleLine2": "from one place.",
-      "lede": "The Console issues licenses and sets the configuration of every install. It manages Mirall without ever touching your work. No file, file name or space key ever reaches it.",
-      "licenses": { "label": "License keys", "title": "A key for each person", "text": "Each key belongs to one person and carries the configuration their computers receive. One person can use it on several machines. Suspend or revoke a key at any time." },
-      "profiles": { "label": "Configuration profiles", "title": "Set it once, lock it everywhere", "text": "Choose the relay, require the activity log and encrypted backups, and lock them on every install. Publish a new version and computers pick it up, signed and sealed to their license." },
-      "instances": { "label": "Instances", "title": "Every computer, at a glance", "text": "See which version of Mirall each computer runs, whether its configuration is up to date, and whether its backup is working." },
-      "audit": { "label": "Audit log", "title": "Every change, with who and when", "text": "Issued keys, published profiles, new computers and member changes, each recorded with who did it. Filter by person or period and export to CSV." },
-      "previewLabel": "Example from the Mirall Console",
       "seesTitle": "What the Console sees",
       "sees": ["Each computer's name", "Its Mirall version and operating system", "Which of its settings apply", "Whether its backups work"],
       "neverTitle": "What it never sees",
       "never": ["Your files", "Your spaces", "Who you share with"],
-      "assure": ["Mirall keeps working if the Console is unreachable.", "A license never stops a transfer.", "Backups are encrypted with each person's own passphrase."]
+      "assure": ["Mirall keeps working when the Console is unreachable.", "A license never stops a transfer.", "Each person's backup is encrypted with their own passphrase."],
+      "app": "Spaces, invites, downloads and mirrors work the same as in the free app. Its docs show how to <space>create a space</space>, <invite>invite people</invite> and <mirror>mirror a folder</mirror>."
     },
     "beta": {
       "eyebrow": "Closed beta",
       "title": "Bring your studio into the beta.",
-      "lede": "We're adding a small number of studios at a time. Tell us how you move files today, and we'll get in touch to set you up.",
-      "benefits": ["A Console for your organization, with license keys for your team", "Your own relay, set up with you", "A direct line to the people building Mirall"],
+      "lede": "We add a few studios at a time. Tell us how you move files today and we'll get in touch to set you up.",
+      "benefits": ["A Console for your organization, with license keys for your team", "Your own relay, which we set up with you", "Direct contact with the people who build Mirall"],
       "name": "Name",
       "namePlaceholder": "Anna Hartmann",
       "email": "Work email",
@@ -548,40 +505,303 @@
       "doneTitle": "Thanks, {{name}}.",
       "doneText": "We'll be in touch at {{email}}."
     },
-    "relayPage": {
-      "seo": {
-        "title": "Self-Hosted Relay — Mirall for Studios",
-        "description": "When a network blocks direct connections, a Mirall relay on your studio's own infrastructure carries them without being able to read them."
+    "featurePages": {
+      "common": {
+        "crumb": "Mirall for Studios",
+        "cta": "Request beta access",
+        "docsCta": "Read the guide",
+        "consoleSide": "In the Console",
+        "computerSide": "On the computer",
+        "what": "What it does",
+        "how": "How it works",
+        "faq": "Questions",
+        "faqTitle": "What studios ask first.",
+        "docs": "In the docs",
+        "next": "Next",
+        "kinds": {
+          "tutorial": "Tutorial",
+          "guide": "How-to guide",
+          "reference": "Reference",
+          "explanation": "Explanation"
+        }
       },
-      "crumb": "Mirall for Studios",
-      "crumbHere": "Relay",
-      "title": "When the network says no,",
-      "titleLine2": "your relay gets through.",
-      "lede": "Some networks won't let two computers connect directly: locked-down facility firewalls, hotel Wi-Fi, mobile hotspots. A relay carries those connections, without being able to read them, on infrastructure that belongs to your studio.",
-      "cta": "Talk to us",
-      "what": {
-        "eyebrow": "What it does",
-        "title": "Most connections never touch it.",
-        "titleLine2": "Some can't happen without it.",
-        "items": [
-          { "title": "Steps in when direct fails", "text": "Mirall connects computers directly wherever it can. The relay only carries the connections a network won't allow, so a vendor on hotel Wi-Fi still gets the plates." },
-          { "title": "Blind to your files", "text": "The two computers encrypt everything between themselves. The relay forwards data it has no key for: no file names, no contents, no idea which project it belongs to." },
-          { "title": "Runs on your side", "text": "On your own server or in your cloud account. Every Mirall install in your studio picks it up from the Console, with nothing for anyone to configure." }
+      "configuration": {
+        "seo": {
+          "title": "Managed configuration — Mirall for Studios",
+          "description": "Set the relay, the activity log and backups for every Mirall install from one profile. Each computer applies them and shows the person which settings your studio manages."
+        },
+        "crumbHere": "Configuration",
+        "tile": "Set it once, lock it on every install",
+        "title": "Set it once.",
+        "titleLine2": "Locked on every install.",
+        "lede": "A profile holds the settings for a group of people: the relay, the activity log, backups. Publish it, and within minutes every computer on that profile has the new version. Mirall shows the person at the computer which settings come from your studio.",
+        "shots": [
+          { "caption": "A profile, its settings and their locks.", "alt": "A profile in the Mirall Console with its relay and activity log settings, each with a Set here box" },
+          { "caption": "About Mirall → Organization lists what your studio manages.", "alt": "The Organization page in Mirall, reading Managed by Northlight Pictures, with the Activity Log settings it locks and its support links" }
+        ],
+        "what": {
+          "title": "Each setting comes from your studio",
+          "titleLine2": "or from the person at the computer.",
+          "items": [
+            { "title": "A profile per group", "text": "Edit suites, VFX, freelancers. Each license key carries one profile. Move a key to another profile and its computers follow." },
+            { "title": "Templates for the shared baseline", "text": "A profile based on a template inherits its settings and adds its own. What the template locks, the profile can't undo." },
+            { "title": "Safeguards only tighten", "text": "The Console can switch on activity recording and required backups, never off. A mistaken profile can't remove a safeguard." }
+          ]
+        },
+        "how": {
+          "title": "From a draft to every computer.",
+          "items": [
+            { "title": "Save, check, publish", "text": "Each profile has one draft. Saving keeps your changes, and nothing reaches a computer until you publish, so someone can check a change first." },
+            { "title": "Every version kept", "text": "Publishing creates the profile's next version, which is never edited afterwards. To go back, restore an earlier version and publish it again." },
+            { "title": "Applied and shown", "text": "Computers receive the version signed and sealed to their license and apply the settings your studio locks. Each one shows as set by your studio." }
+          ]
+        },
+        "faq": [
+          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, which connects to an organization through an activation link from your administrator." },
+          { "q": "Can the person at the computer change a locked setting?", "a": "No. While the computer is connected, a setting your studio sets can't be changed there. Profile → About Mirall → Organization lists every managed setting. If the person leaves the organization, the settings go back to them." },
+          { "q": "What can't the Console manage?", "a": "Anything a person sets for their own comfort: bandwidth, startup, notifications, theme." },
+          { "q": "What if the Console is unreachable?", "a": "Each computer keeps working with the configuration it already has. Mirall keeps it current over the peer-to-peer network and only asks our servers when no peer has it." }
+        ],
+        "docs": [
+          { "kind": "tutorial", "title": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
+          { "kind": "guide", "title": "Change a setting for everyone", "to": "/studios/documentation/guides/change-and-publish-a-profile" },
+          { "kind": "reference", "title": "Settings the Console manages", "to": "/studios/documentation/reference/managed-settings" },
+          { "kind": "explanation", "title": "Profiles, templates and locks", "to": "/studios/documentation/explanation/profiles-templates-and-locks" }
         ]
       },
-      "delivery": {
-        "eyebrow": "Available for studios",
-        "title": "Set up with you,",
-        "titleLine2": "as part of your rollout.",
-        "lede": "We plan and set up the relay together with your IT team when Mirall comes into your studio, and make sure it works from every place your people and vendors connect from.",
-        "items": [
-          "Where it should run: your server, your cloud, your region",
-          "Connected to the Console, so every install uses it",
-          "Tested from your facility and your vendors' networks",
-          "Handed over with the technical guide for your IT team"
+      "backup": {
+        "seo": {
+          "title": "Required backups — Mirall for Studios",
+          "description": "Require an encrypted backup on every Mirall install and choose where it goes: one folder per computer on your studio's share. Only the owner's passphrase opens it."
+        },
+        "crumbHere": "Backup",
+        "tile": "Encrypted backups on every computer",
+        "title": "Every computer backed up.",
+        "titleLine2": "Only its owner can open it.",
+        "lede": "Mirall keeps each person's spaces and identity on their own computer. From the Console you require a backup, choose the share it goes to and see which computers are covered. Each backup is encrypted with its owner's passphrase, so your studio stores it but can't open it.",
+        "shots": [
+          { "caption": "Instances lists every computer; its details show its backup.", "alt": "Instances in the Mirall Console, listing four computers with their Mirall version, configuration and status" },
+          { "caption": "Settings → Backup.", "alt": "Mirall's Backup settings reading You're protected, with Back up automatically switched on, the backup folder, and the passphrase section below" }
         ],
-        "forIt": "For IT teams: the full setup is in the docs,",
-        "forItLink": "Run your own relay →"
+        "what": {
+          "title": "Stored on your share,",
+          "titleLine2": "encrypted with their passphrase.",
+          "items": [
+            { "title": "Required on every install", "text": "Switch on Require a backup in a profile, and every computer on it must keep a backup. The Console can switch this on but not off." },
+            { "title": "One folder per computer", "text": "Enter the folder once per platform, written the way that platform reaches the share. Put {install} in the path and each computer gets its own folder below the share." },
+            { "title": "A status for every computer", "text": "The app reports its backup as Protected, At risk, Stopped or Not set up. The status is there for you to follow up. It never blocks a computer." }
+          ]
+        },
+        "how": {
+          "title": "What a backup holds, and who can open it.",
+          "items": [
+            { "title": "Spaces and identity", "text": "A backup holds a person's spaces, their file lists, profile and settings. The files stay in their folders, covered by whatever backup you run today." },
+            { "title": "Encrypted before it leaves", "text": "Mirall encrypts the backup with the person's passphrase before it reaches the share. Nobody can reset that passphrase, so Mirall asks for it twice a year." },
+            { "title": "Restored on a new computer", "text": "Install Mirall, choose Restore from a backup on the welcome screen, pick the backup folder and type the passphrase." }
+          ]
+        },
+        "faq": [
+          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
+          { "q": "Can our IT team open a backup?", "a": "No. Each backup is encrypted with its owner's passphrase, which only they hold. Your share stores the backups but can't read them." },
+          { "q": "Where can the folder be?", "a": "On a share every computer can reach, written as each platform reaches it, for example \\\\server\\share\\{user}\\{host}-{install} on Windows or /Volumes/share/{user}/{host}-{install} on macOS. The share must exist; Mirall creates each computer's folders below it." },
+          { "q": "What happens when someone leaves the organization?", "a": "The settings it managed go back to theirs. Backups already on your share stay there, encrypted with their passphrase." }
+        ],
+        "docs": [
+          { "kind": "tutorial", "title": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
+          { "kind": "guide", "title": "Require backups and choose where they go", "to": "/studios/documentation/guides/set-a-backup-folder" },
+          { "kind": "reference", "title": "Backup folder paths", "to": "/studios/documentation/reference/backup-folder-paths" },
+          { "kind": "explanation", "title": "How backups work", "to": "/docs/explanation/backups" }
+        ]
+      },
+      "activity-log": {
+        "seo": {
+          "title": "Activity log on every computer — Mirall for Studios",
+          "description": "Require Mirall's activity log on every studio computer and set how long it keeps events. The person at the computer can always see that it's on."
+        },
+        "crumbHere": "Activity log",
+        "tile": "A record on every computer",
+        "title": "A record on every computer.",
+        "titleLine2": "Kept where it happened.",
+        "lede": "Mirall's activity log records what each computer saw: spaces created and left, files shared and downloaded, and the stretches when it couldn't reach anyone. From the Console you require it and set how long it keeps events. The person at the computer can always see that it's on.",
+        "aside": { "text": "Looking for what your admins changed in the Console?", "link": "That's the audit log", "to": "/studios/audit-log" },
+        "shots": [
+          { "caption": "Record local activity and Keep activity for, in a profile.", "alt": "A profile in the Mirall Console with Record local activity and Keep activity for 365 days, locked on every install" },
+          { "caption": "The Activity Log settings, set by the organization.", "alt": "Mirall's Activity Log settings with recording and Keep events for 365 days set by Northlight Pictures, and Delete the log unavailable" }
+        ],
+        "what": {
+          "title": "Your studio requires it,",
+          "titleLine2": "and the person can see that.",
+          "items": [
+            { "title": "Required recording", "text": "The Console can require Record local activity and can't turn it off. While it's required, the person can't delete the log, though they can still export it." },
+            { "title": "Kept for 30, 90 or 365 days", "text": "Choose how long each computer keeps events. While your studio has recording on, nobody can shorten that at the computer." },
+            { "title": "Gaps are recorded too", "text": "The log notes when a computer was offline or couldn't reach anyone, for how long and why. That helps explain a file that never arrived." }
+          ]
+        },
+        "how": {
+          "title": "What the log covers.",
+          "items": [
+            { "title": "What this computer saw", "text": "Everything the person did, plus what the members they were connected to did in the spaces they share." },
+            { "title": "Only what reached this computer", "text": "A transfer between two other members never reaches this computer, so it isn't recorded here. Neither is what someone does with a file after they have it." },
+            { "title": "Stays on the computer", "text": "Encrypted like Mirall's other records and never sent to peers. An event only leaves the computer if someone exports the log." }
+          ]
+        },
+        "faq": [
+          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
+          { "q": "Can the Console read a computer's log?", "a": "No. The Console sees whether a computer applied your settings, not what is in its log." },
+          { "q": "Activity log or audit log?", "a": "The activity log is on each computer and records what happened in its spaces. The audit log is in the Console and records what your admins changed there." }
+        ],
+        "docs": [
+          { "kind": "tutorial", "title": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
+          { "kind": "guide", "title": "Change a setting for everyone", "to": "/studios/documentation/guides/change-and-publish-a-profile" },
+          { "kind": "reference", "title": "What the activity log records", "to": "/docs/reference/activity-events" },
+          { "kind": "explanation", "title": "What the activity log can tell you", "to": "/docs/explanation/activity-log-model" }
+        ]
+      },
+      "relay": {
+        "seo": {
+          "title": "Self-hosted relay — Mirall for Studios",
+          "description": "When a network blocks direct connections, a Mirall relay on your studio's own infrastructure carries them without being able to read them."
+        },
+        "crumbHere": "Relay",
+        "tile": "Your own relay, on every install",
+        "title": "A relay for blocked networks,",
+        "titleLine2": "on your own server.",
+        "lede": "Some networks won't let two computers connect directly: locked-down facility firewalls, hotel Wi-Fi, mobile hotspots. A relay on your studio's own infrastructure carries those connections. It can't read what it forwards.",
+        "shots": [
+          { "caption": "Relay and Relay key, set in a profile.", "alt": "A profile in the Mirall Console with the Relay and Relay key settings under Network" },
+          { "caption": "Network Status shows who is reached through a relay.", "alt": "Mirall's Network status screen showing the healthy headline, a connection summary with reachability, connection-test and relay rows, and the Troubleshooting group below it" }
+        ],
+        "what": {
+          "title": "Most connections go direct.",
+          "titleLine2": "The relay carries the rest.",
+          "items": [
+            { "title": "Used when direct fails", "text": "Wherever it can, Mirall connects computers directly. The relay carries the connections a network won't allow, so a vendor on hotel Wi-Fi still gets the plates." },
+            { "title": "Can't read your files", "text": "The two computers encrypt everything between themselves, and the relay has no key. File names and contents pass through it unreadable." },
+            { "title": "Runs on your side", "text": "On your own server or in your cloud account. Every Mirall install in your studio gets it from the Console, and nobody has to configure it." }
+          ]
+        },
+        "how": {
+          "title": "Set once, in the Console.",
+          "items": [
+            { "title": "Add the relay's key", "text": "Paste the relay's public key into a profile. It isn't secret: anyone with it can use the relay, and the relay still can't read what it carries." },
+            { "title": "Choose when it's used", "text": "Automatic uses it only when a direct connection fails. Always sends every connection through it, which also hides each computer's address from its peers." },
+            { "title": "Shown on every computer", "text": "Each computer shows Relay and Relay key as set by your studio." }
+          ]
+        },
+        "faq": [
+          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, to receive the relay from the Console." },
+          { "q": "Can the relay read our files?", "a": "No. The two computers encrypt everything between themselves; the relay forwards data it has no key for." },
+          { "q": "Who runs it?", "a": "Your studio, on your own server or in your cloud account. We set it up with you as part of the rollout." },
+          { "q": "Is it open source?", "a": "Yes: Relay Lite under Apache-2.0, the full relay under AGPL-3.0 like the app." }
+        ],
+        "docs": [
+          { "kind": "tutorial", "title": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
+          { "kind": "guide", "title": "Point every install at your relay", "to": "/studios/documentation/guides/use-your-studios-relay" },
+          { "kind": "reference", "title": "Settings the Console manages", "to": "/studios/documentation/reference/managed-settings" },
+          { "kind": "explanation", "title": "Your studio's relay", "to": "/studios/documentation/explanation/studio-relay" }
+        ],
+        "delivery": {
+          "eyebrow": "Available for studios",
+          "title": "Set up with you,",
+          "titleLine2": "as part of your rollout.",
+          "lede": "When Mirall comes into your studio, we plan and set up the relay with your IT team and check that it works from every place your people and vendors connect from.",
+          "cta": "Talk to us",
+          "items": [
+            "Where it should run: your server, your cloud, your region",
+            "Connected to the Console, so every install uses it",
+            "Tested from your facility and your vendors' networks",
+            "Handed over with the technical guide for your IT team"
+          ],
+          "forIt": "For IT teams: the full setup is in the docs,",
+          "forItLink": "Run your own relay →"
+        }
+      },
+      "audit-log": {
+        "seo": {
+          "title": "Audit log — Mirall for Studios",
+          "description": "Every change in the Mirall Console, every revealed license key and every computer that connected or left, with who did it. Filter it and export it to CSV."
+        },
+        "crumbHere": "Audit log",
+        "tile": "Every change, with who and when",
+        "title": "Every change in the Console,",
+        "titleLine2": "with who and when.",
+        "lede": "The audit log records the changes your admins make in the Console, the license keys people reveal, and the computers that connect or leave. Filter it by action, person and period, then export what you need.",
+        "aside": { "text": "Looking for what happened on a computer?", "link": "That's its activity log", "to": "/studios/activity-log" },
+        "shots": [
+          { "caption": "The audit log, filtered by action, person and period.", "alt": "The audit log in the Mirall Console, listing changes with when, who, the action and its target" },
+          { "caption": "Only in the Console.", "none": "The audit log records what happens in the Console, so there is no computer side to it. What happens on a computer is in that computer's activity log." }
+        ],
+        "what": {
+          "title": "Who changed what.",
+          "titleLine2": "And who looked at a key.",
+          "items": [
+            { "title": "Changes", "text": "Keys issued, suspended, revoked and moved; profiles and templates saved and published; members invited, changed and removed; organization details changed." },
+            { "title": "Revealed keys", "text": "A full license key is shown once, when it's issued. Every later reveal is recorded with the name of the person who revealed it." },
+            { "title": "Computers joining and leaving", "text": "Computers connecting to your organization or leaving it are logged too, next to your admins' changes." }
+          ]
+        },
+        "how": {
+          "title": "Filter it, then export it.",
+          "items": [
+            { "title": "Filter", "text": "Narrow the log by action, person and period. Who names the member, Mirall app for a computer, or System." },
+            { "title": "Go back", "text": "Older entries load a page at a time as you go further back." },
+            { "title": "Export", "text": "Export CSV downloads the entries that match your filters, for your own records or an auditor." }
+          ]
+        },
+        "faq": [
+          { "q": "Who can see the audit log?", "a": "Every member of your organization's Console, whatever their role." },
+          { "q": "Does it record what people do in Mirall?", "a": "No. It records the Console. Files, spaces and who shares with whom never reach the Console, so they can't be in its log." }
+        ],
+        "docs": [
+          { "kind": "tutorial", "title": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
+          { "kind": "guide", "title": "Find out who changed what", "to": "/studios/documentation/guides/review-the-audit-log" },
+          { "kind": "reference", "title": "Audit log actions", "to": "/studios/documentation/reference/audit-actions" },
+          { "kind": "explanation", "title": "What the Console does, and what it never sees", "to": "/studios/documentation/explanation/what-the-console-does" }
+        ]
+      },
+      "console": {
+        "seo": {
+          "title": "The Mirall Console — Mirall for Studios",
+          "description": "License keys, members and every computer in one view. The Mirall Console runs Mirall across your studio and never touches your files."
+        },
+        "crumbHere": "The Console",
+        "tile": "Keys, people and computers in one view",
+        "title": "Keys, people and computers.",
+        "titleLine2": "In one place.",
+        "lede": "The Console issues a license key for each person, connects their computers to your studio and shows what each computer reports about itself. The Overview lists the setup steps still to do and anything that needs attention. Your files, your spaces and who shares with whom never reach it.",
+        "shots": [
+          { "caption": "A license key for each person, with its profile, status and computers.", "alt": "License keys in the Mirall Console: four keys with the person, profile, status, number of computers and issue date" },
+          { "caption": "Connecting says exactly what your studio will see.", "alt": "The Connect Mirall to Northlight Pictures dialog, listing what the organization will see and that it never sees files, spaces or who you share with" }
+        ],
+        "what": {
+          "title": "One key per person.",
+          "titleLine2": "As many computers as they use.",
+          "items": [
+            { "title": "License keys", "text": "A key belongs to one person, not a computer, and carries their profile. Suspend it, resume it, or revoke it for good." },
+            { "title": "Members and roles", "text": "Owners and admins run the Console with you. Members can see every page but change nothing. Owners are asked to turn on two-factor authentication." },
+            { "title": "Instances", "text": "Each computer's Mirall version, whether its configuration is current and whether its backup works. Nothing on this page blocks anyone." }
+          ]
+        },
+        "how": {
+          "title": "Connecting a computer.",
+          "items": [
+            { "title": "Issue a key", "text": "Issue a key for the person and choose their profile. The full key is shown once." },
+            { "title": "Send the activation link", "text": "The person opens it on their computer, and Mirall asks before connecting, saying what your studio will see." },
+            { "title": "It reports, you follow up", "text": "The computer reports when it starts, when its configuration changes, once a day, and when it leaves." }
+          ]
+        },
+        "faq": [
+          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
+          { "q": "What does the Console see?", "a": "Each computer's name, its Mirall version and operating system, which of your settings apply, and whether its backups work. Never your files, your spaces or who you share with." },
+          { "q": "What if we go over our seats?", "a": "Each person with an active key takes one seat, however many computers they use. Going over your plan shows on License keys; no transfer ever stops because of a license." },
+          { "q": "What happens when we revoke a key?", "a": "It stops receiving configuration, frees its seat and retires its computers. Settings already applied stay applied, and anything already shared stays shared." }
+        ],
+        "docs": [
+          { "kind": "tutorial", "title": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
+          { "kind": "guide", "title": "Issue a license key", "to": "/studios/documentation/guides/issue-a-license-key" },
+          { "kind": "reference", "title": "Console pages", "to": "/studios/documentation/reference/console-pages" },
+          { "kind": "explanation", "title": "Keys, seats and computers", "to": "/studios/documentation/explanation/keys-and-seats" }
+        ]
       }
     }
   },
@@ -2346,6 +2566,7 @@
     "heading": "What's new",
     "intro": "Notable changes you'll notice as a user. Internal refactors and build-pipeline tweaks are intentionally left out.",
     "feed": "Follow new releases with the Atom feed",
+    "studios": "Running Mirall with the Mirall Console? [What's new for studios](/studios/changelog) collects the Console's changes with the Mirall version each needs.",
     "released": "Released {{date}}",
     "newer": "Newer release",
     "older": "Older release",

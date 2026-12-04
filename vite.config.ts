@@ -38,6 +38,7 @@ function copyParts(): Plugin {
   const files = {
     en: fileURLToPath(new URL('./src/i18n/locales/en.json', import.meta.url)),
     studiosDocs: fileURLToPath(new URL('./src/i18n/locales/studios-docs.en.json', import.meta.url)),
+    studiosChangelog: fileURLToPath(new URL('./src/i18n/locales/studios-changelog.en.json', import.meta.url)),
   }
   return {
     name: 'copy-parts',
@@ -52,6 +53,7 @@ function copyParts(): Plugin {
       const all = {
         ...JSON.parse(readFileSync(files.en, 'utf8')),
         studiosDocs: JSON.parse(readFileSync(files.studiosDocs, 'utf8')),
+        studiosChangelog: JSON.parse(readFileSync(files.studiosChangelog, 'utf8')),
       }
       const { core, parts } = splitCopy(all)
       const copy = name === 'core' ? core : parts[name as keyof typeof COPY_PARTS]

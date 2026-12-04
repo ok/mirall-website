@@ -1,6 +1,5 @@
-// Illustrations of the Mirall Console, built in HTML until captures exist. The
-// column headings, setting labels and states are the Console's own (/app/licenses,
-// /app/instances, the configuration catalog); the people and machines are the same
+// Illustrations of the Mirall Console, built in HTML. The column headings, setting
+// labels and states are the Console's own; the people and machines are the same
 // fictional studio as the app screenshots. Hidden from assistive tech: the card's
 // copy says what each one shows, and a table of made-up rows read aloud is noise.
 
@@ -41,8 +40,42 @@ export function ProfilePanel() {
       <div className="st-cui-head">Edit suites <span>v7 · Live</span></div>
       <Setting name="Relay" value="Automatic" notes={['When a direct connection fails', 'Locked on every install']} />
       <Setting name="Record local activity" value="On" notes={['Security · can only be tightened']} />
-      <Setting name="Keep activity for" value="365 days" notes={['Locked by template']} />
       <Setting name="Require a backup" value="On" notes={['Security · can only be tightened']} />
+    </div>
+  )
+}
+
+export function ActivityPanel() {
+  return (
+    <div className="st-cui" aria-hidden="true">
+      <Setting name="Record local activity" value="On" notes={['Security · can only be tightened']} />
+      <Setting name="Keep activity for" value="365 days" notes={['30, 90 or 365 days', 'Locked on every install']} />
+    </div>
+  )
+}
+
+export function RelayPanel() {
+  return (
+    <div className="st-cui" aria-hidden="true">
+      <Setting name="Relay" value="Automatic" notes={['When a direct connection fails']} />
+      <Setting name="Relay key" value="Your relay" notes={['Locked on every install']} />
+    </div>
+  )
+}
+
+export function BackupPanel() {
+  return (
+    <div className="st-cui" aria-hidden="true">
+      <div className="st-cui-scroll">
+        <table className="st-fit">
+          <thead><tr><th>Computer</th><th>Backup</th></tr></thead>
+          <tbody>
+            <tr><td>EDIT-02</td><td><Pill>Protected</Pill></td></tr>
+            <tr><td>render-ln-04</td><td><Pill tone="warn">At risk</Pill></td></tr>
+            <tr><td>MK-MBP</td><td><Pill tone="mute">Not set up</Pill></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }
@@ -69,13 +102,12 @@ export function AuditPanel() {
   return (
     <div className="st-cui" aria-hidden="true">
       <div className="st-cui-scroll">
-        <table>
-          <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th></tr></thead>
+        <table className="st-fit">
+          <thead><tr><th>When</th><th>Who</th><th>Action</th></tr></thead>
           <tbody>
-            <tr><td>10:42</td><td>A. Hartmann</td><td>Profile published</td><td>Edit suites · v7</td></tr>
-            <tr><td>10:15</td><td>A. Hartmann</td><td>Key revealed</td><td>MRL-7QK2E</td></tr>
-            <tr><td>09:58</td><td>—</td><td>Computer connected</td><td>VFX-WS-11</td></tr>
-            <tr><td>Mon</td><td>S. Brandt</td><td>Key suspended</td><td>MRL-5VZGP</td></tr>
+            <tr><td>10:42</td><td>A. Hartmann</td><td>Profile published</td></tr>
+            <tr><td>10:15</td><td>A. Hartmann</td><td>Key revealed</td></tr>
+            <tr><td>09:58</td><td>—</td><td>Computer connected</td></tr>
           </tbody>
         </table>
       </div>

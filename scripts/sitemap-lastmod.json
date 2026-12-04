@@ -324,8 +324,8 @@
     "lastmod": "2026-12-02"
   },
   "/changelog": {
-    "hash": "7e01d177cc9c75de",
-    "lastmod": "2026-12-03"
+    "hash": "6f2a647dca785584",
+    "lastmod": "2026-12-04"
   },
   "/changelog/1-14-1": {
     "hash": "0add61b57f2e7520",
@@ -500,159 +500,203 @@
     "lastmod": "2026-12-02"
   },
   "/studios": {
-    "hash": "4fb44fe0a2735199",
-    "lastmod": "2026-12-02"
+    "hash": "8d534a6898501a3d",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/configuration": {
+    "hash": "7a8c034ec29b9336",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/backup": {
+    "hash": "9a919191009c6a5e",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/activity-log": {
+    "hash": "0cb01256861dd599",
+    "lastmod": "2026-12-04"
   },
   "/studios/relay": {
-    "hash": "90561e7c44e8c804",
-    "lastmod": "2026-12-02"
+    "hash": "ce79e464f32d37eb",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/audit-log": {
+    "hash": "797d673c14169ed9",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/console": {
+    "hash": "5f01a9d2507889c5",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/changelog": {
+    "hash": "7fa4ba83d0327c0e",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/changelog/2026-11-24": {
+    "hash": "3aa0210cd118d017",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/changelog/2026-11-20": {
+    "hash": "8a81a06c2a26ea9e",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/changelog/2026-10-29": {
+    "hash": "8438a13703863815",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/changelog/2026-10-24": {
+    "hash": "deaf05b58534d021",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation": {
-    "hash": "9b695a9b436d274c",
-    "lastmod": "2026-12-02"
+    "hash": "3b061176f5d0def6",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/tutorials": {
-    "hash": "0d5f36410e38fad3",
-    "lastmod": "2026-12-02"
+    "hash": "c14b2bb641476baf",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides": {
-    "hash": "3fd6e8aeaca29283",
-    "lastmod": "2026-12-02"
+    "hash": "26e256191db89a2b",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference": {
-    "hash": "21c9b679e47fa9f9",
-    "lastmod": "2026-12-02"
+    "hash": "3c3a86527e266409",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation": {
-    "hash": "31bea6243dd4e59e",
-    "lastmod": "2026-12-02"
+    "hash": "0fd7d3b76e8ba8af",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/tutorials/set-up-your-studio": {
-    "hash": "979cc355b5c7b89e",
-    "lastmod": "2026-12-02"
+    "hash": "5967109035d71e2e",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/sign-in": {
-    "hash": "e3005ee0eeb64630",
-    "lastmod": "2026-12-02"
+    "hash": "fe5a4b4e8ad17cb2",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/set-support-contacts": {
-    "hash": "07e864b457be2944",
-    "lastmod": "2026-12-02"
+    "hash": "15de295b07eb1d7d",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/turn-on-two-factor": {
-    "hash": "9107da7fbdd720a5",
-    "lastmod": "2026-12-02"
+    "hash": "0d769ae5dda03e39",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/invite-a-member": {
-    "hash": "1f46acb6bd625822",
-    "lastmod": "2026-12-02"
+    "hash": "17b54d6f29619ebb",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/change-or-remove-a-member": {
-    "hash": "333f7ae89f1d73f9",
-    "lastmod": "2026-12-02"
+    "hash": "5c4e82313b54cb36",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/issue-a-license-key": {
-    "hash": "278949b548ff19f7",
-    "lastmod": "2026-12-02"
+    "hash": "e5108e627e880789",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/send-an-activation-link": {
-    "hash": "a75e5f1dd7ba7fd6",
-    "lastmod": "2026-12-02"
+    "hash": "1b762e378bfd7e3e",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/move-a-key-to-another-profile": {
-    "hash": "5e23cffbc8556414",
-    "lastmod": "2026-12-02"
+    "hash": "ecb19688bd652968",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/suspend-or-revoke-a-key": {
-    "hash": "335e4ee48be962b1",
-    "lastmod": "2026-12-02"
+    "hash": "aa9a5b8b3ec3a9b5",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/change-and-publish-a-profile": {
-    "hash": "ca92449fe5ea0722",
-    "lastmod": "2026-12-02"
+    "hash": "40ecf6e3518c3054",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/create-a-profile": {
-    "hash": "d514b4a3e9d91d13",
-    "lastmod": "2026-12-02"
+    "hash": "8140ab5b5dcd6032",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/build-on-a-template": {
-    "hash": "e72e5b372746e322",
-    "lastmod": "2026-12-02"
+    "hash": "c8da6315c09c07ff",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/restore-an-earlier-version": {
-    "hash": "bf34ef2ea2d7bfd3",
-    "lastmod": "2026-12-02"
+    "hash": "325b3ba37b0d5a31",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/set-a-backup-folder": {
-    "hash": "aa406019139cee37",
-    "lastmod": "2026-12-02"
+    "hash": "da19f12bcc740cb7",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/use-your-studios-relay": {
-    "hash": "37679561f92b04b0",
-    "lastmod": "2026-12-02"
+    "hash": "57710d32e587f451",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/connect-to-an-organization": {
-    "hash": "5d0a07786facf366",
-    "lastmod": "2026-12-02"
+    "hash": "7f1acf597d21307e",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/check-a-computer": {
-    "hash": "22ce0d855b456a1c",
-    "lastmod": "2026-12-02"
+    "hash": "f56bd5361d3aead6",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/review-the-audit-log": {
-    "hash": "5bb4a2425966a587",
-    "lastmod": "2026-12-02"
+    "hash": "9cb50e61921eecf0",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/console-pages": {
-    "hash": "984934da06a530c1",
-    "lastmod": "2026-12-02"
+    "hash": "5c76b319a94638a3",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/roles": {
-    "hash": "9471a30950bc918a",
-    "lastmod": "2026-12-02"
+    "hash": "f89ab6718df0c829",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/managed-settings": {
-    "hash": "3a5f1652cdfc35f6",
-    "lastmod": "2026-12-02"
+    "hash": "d6cc1abebaf3bcc5",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/backup-folder-paths": {
-    "hash": "f02420ce851e4294",
-    "lastmod": "2026-12-02"
+    "hash": "cdb80661e4650aba",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/statuses": {
-    "hash": "2109316e8bc78130",
-    "lastmod": "2026-12-02"
+    "hash": "cd45bcf2172288bf",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/audit-actions": {
-    "hash": "ff25ce68f4e8610e",
-    "lastmod": "2026-12-02"
+    "hash": "fad051ac5f331575",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/on-a-managed-computer": {
-    "hash": "a63e8a6797616d86",
-    "lastmod": "2026-12-02"
+    "hash": "9a3f2ab82bd4f030",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/documentation/reference/mirall-versions": {
+    "hash": "ea234c37b1b2c706",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/what-the-console-does": {
-    "hash": "f51692296c7816e1",
-    "lastmod": "2026-12-02"
+    "hash": "14918d6ab9d910d4",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/keys-and-seats": {
-    "hash": "bb3acaebc0d6a2ea",
-    "lastmod": "2026-12-02"
+    "hash": "932acf738e6773bc",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/profiles-templates-and-locks": {
-    "hash": "751a80a8b1eb8dcb",
-    "lastmod": "2026-12-02"
+    "hash": "fca97ac689bc9dbc",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/publishing-and-delivery": {
-    "hash": "23e743672b8f1492",
-    "lastmod": "2026-12-02"
+    "hash": "09b3450625bc314d",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/what-computers-report": {
-    "hash": "938ab949c8b7f321",
-    "lastmod": "2026-12-02"
+    "hash": "81041ac705e02850",
+    "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/studio-relay": {
-    "hash": "07f4daaaf65ed4ec",
-    "lastmod": "2026-12-02"
+    "hash": "5ccd6219489c8dde",
+    "lastmod": "2026-12-04"
   }
 }

@@ -4,6 +4,7 @@ import { RssSimple } from '@phosphor-icons/react'
 import Seo from '../components/Seo'
 import DocsLayout, { DocsHeader } from '../components/docs/DocsLayout'
 import ReleaseNotes from '../components/ReleaseNotes'
+import { RichText } from '../components/docs/blocks'
 import { breadcrumbSchema } from '../lib/schema'
 import { FEED_PATH, formatDate, releasePath, type Release } from '../lib/changelog'
 
@@ -47,6 +48,9 @@ export default function Changelog() {
         <RssSimple size={16} weight="bold" aria-hidden="true" />
         {t('changelog.feed')}
       </a>
+      <p className="-mt-6 mb-12 text-sm text-on-surface-variant">
+        <RichText text={t('changelog.studios')} />
+      </p>
 
       <div className="space-y-14">
         {releases.map((release) => (

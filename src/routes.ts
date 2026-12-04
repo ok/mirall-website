@@ -24,6 +24,8 @@ export interface RouteDef {
   articles?: [DocSetKey, DocSectionKey]
   /** A route with a parameter, one page per release in the changelog (releasePaths in src/lib/changelog.ts). */
   releases?: true
+  /** A route with a parameter, one page per entry in the Studios changelog (entryPaths in src/lib/studiosChangelog.ts). */
+  studiosEntries?: true
 }
 
 /**
@@ -57,8 +59,15 @@ export const routes: RouteDef[] = [
   { path: '/security', load: () => import('./pages/Security'), copy: ['security'] },
   { path: '/newsletter/confirmed', load: () => import('./pages/NewsletterConfirmed') },
   { path: '/newsletter/unsubscribed', load: () => import('./pages/NewsletterUnsubscribed') },
-  { path: '/studios', load: () => import('./pages/Studios'), copy: ['studios'] },
-  { path: '/studios/relay', load: () => import('./pages/StudiosRelay'), copy: ['studios'] },
+  { path: '/studios', load: () => import('./pages/Studios'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/configuration', load: () => import('./pages/StudiosFeature'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/backup', load: () => import('./pages/StudiosFeature'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/activity-log', load: () => import('./pages/StudiosFeature'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/relay', load: () => import('./pages/StudiosRelay'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/audit-log', load: () => import('./pages/StudiosFeature'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/console', load: () => import('./pages/StudiosFeature'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/changelog', load: () => import('./pages/StudiosChangelog'), copy: ['studios', 'studiosChangelog'] },
+  { path: '/studios/changelog/:id', load: () => import('./pages/StudiosChangelogEntry'), copy: ['studios', 'studiosChangelog'], studiosEntries: true },
   { path: '/studios/documentation', load: () => import('./pages/studios-docs/Hub'), copy: ['studiosDocs'] },
   { path: '/studios/documentation/tutorials', load: () => import('./pages/studios-docs/Tutorials'), copy: ['studiosDocs'] },
   { path: '/studios/documentation/guides', load: () => import('./pages/studios-docs/Guides'), copy: ['studiosDocs'] },

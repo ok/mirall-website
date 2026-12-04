@@ -1,0 +1,90 @@
+{
+  "label": "What's new",
+  "heading": "What's new for studios.",
+  "headingLine2": "Console and app, together.",
+  "intro": "Changes to the Mirall Console, and to how Mirall behaves on the computers it manages. Each entry names the Mirall version your computers need.",
+  "feed": "Follow with the Atom feed",
+  "crumb": "Mirall for Studios",
+  "all": "All",
+  "filterLabel": "Show changes for",
+  "inConsole": "In the Console",
+  "inApp": "In Mirall {{version}}",
+  "needs": "Needs Mirall {{version}}",
+  "docs": "Docs",
+  "latest": "Latest changes",
+  "allChanges": "All changes",
+  "released": "{{date}}",
+  "newer": "Newer",
+  "older": "Older",
+  "appChangelog": "Every Mirall release, for everyone, is in the [Mirall changelog](/changelog).",
+  "seo": {
+    "title": "What's new for studios — Mirall Console changelog",
+    "description": "Changes to the Mirall Console and to how Mirall behaves on the computers it manages, with the Mirall version each one needs."
+  },
+  "tags": {
+    "configuration": "Configuration",
+    "backup": "Backup",
+    "activity-log": "Activity log",
+    "relay": "Relay",
+    "audit-log": "Audit log",
+    "console": "The Console"
+  },
+  "entries": [
+    {
+      "id": "2026-11-24",
+      "date": "2026-11-24",
+      "title": "Connecting to your organization says what it will see",
+      "app": "1.14.0",
+      "needs": "1.14",
+      "items": [
+        { "where": "app", "text": "**Connecting to an organization says what it will see.** Before someone connects, Mirall lists what the organization sees, such as the computer's name and Mirall version, and what it never sees: their files, their spaces and who they share with.", "tags": ["console"], "doc": "/studios/documentation/guides/connect-to-an-organization" },
+        { "where": "app", "text": "**An activity log your organization keeps can no longer be shortened.** A shorter retention deleted older entries, so those choices are unavailable while the organization keeps the record.", "tags": ["activity-log"], "doc": "/studios/documentation/reference/on-a-managed-computer" },
+        { "where": "app", "text": "**Leaving an organization during its first backup no longer keeps backing up to the organization's folder.**", "tags": ["backup"] },
+        { "where": "app", "text": "**Connecting to another organization no longer switches back to the previous one after a restart.**", "tags": ["console"] },
+        { "where": "app", "text": "**A computer whose Leave can't finish keeps reporting to its organization.** It stays managed until Leave succeeds.", "tags": ["console"] }
+      ]
+    },
+    {
+      "id": "2026-11-20",
+      "date": "2026-11-20",
+      "title": "An Overview that shows how your organization is doing",
+      "console": "0.4.0",
+      "items": [
+        { "where": "console", "text": "**The Overview is your organization's status page.** It shows the next setup steps and what needs attention, counts that link to each page, and the latest audit log entries. Each person sees only what their role allows.", "tags": ["console"], "doc": "/studios/documentation/reference/console-pages" },
+        { "where": "console", "text": "**Every row opens on a click, and an empty screen offers its first action and a link to its guide.**", "tags": ["console"] },
+        { "where": "console", "text": "**Members who manage members see who has two-factor authentication on**, as a column in the Members table.", "tags": ["console"], "doc": "/studios/documentation/guides/turn-on-two-factor" },
+        { "where": "console", "text": "**Saving the organization's details with an empty support field works again.** It used to crash the Organization page.", "tags": ["console"] }
+      ]
+    },
+    {
+      "id": "2026-10-29",
+      "date": "2026-10-29",
+      "title": "Instances names each computer's system, and spots a copied install",
+      "console": "0.3.0",
+      "items": [
+        { "where": "console", "text": "**Instances names the operating system as people know it:** macOS 26 and Windows 11, not build numbers.", "tags": ["console"], "doc": "/studios/documentation/guides/check-a-computer" },
+        { "where": "console", "text": "**A computer that reports under a key another computer already uses is marked Possible copy** for 14 days, for example after a disk image copied Mirall to a new machine. The audit log records it once.", "tags": ["console", "audit-log"] },
+        { "where": "console", "text": "**The controls beside the backup folder in the profile editor no longer slide down while you type.**", "tags": ["backup", "configuration"] }
+      ]
+    },
+    {
+      "id": "2026-10-24",
+      "date": "2026-10-24",
+      "title": "The Mirall Console: run Mirall across your studio",
+      "console": "0.2.0",
+      "app": "1.13.0",
+      "needs": "1.13",
+      "items": [
+        { "where": "console", "text": "**Issue a license key for each person** and send them their activation link, which connects their Mirall to your organization. Suspend or revoke a key at any time; revoking it retires the computers on it, and the audit log says so.", "tags": ["console"], "doc": "/studios/documentation/guides/issue-a-license-key" },
+        { "where": "console", "text": "**Configuration profiles and templates set the relay, the activity log and backups for a group of people, and lock them.** A published profile reaches the computers signed, and encrypted so that only the computers on its keys can read it.", "tags": ["configuration"], "doc": "/studios/documentation/guides/change-and-publish-a-profile" },
+        { "where": "console", "text": "**Require a backup, and choose where it goes** on Windows, macOS and Linux, one folder per computer.", "tags": ["backup", "configuration"], "doc": "/studios/documentation/guides/set-a-backup-folder" },
+        { "where": "console", "text": "**Require the activity log, and choose how long it keeps entries:** 30, 90 or 365 days.", "tags": ["activity-log", "configuration"], "doc": "/studios/documentation/reference/managed-settings" },
+        { "where": "console", "text": "**Point every install at your studio's relay.**", "tags": ["relay", "configuration"], "doc": "/studios/documentation/guides/use-your-studios-relay" },
+        { "where": "console", "text": "**Instances shows each computer's Mirall version,** whether its configuration is up to date and whether its backup works.", "tags": ["console"], "doc": "/studios/documentation/guides/check-a-computer" },
+        { "where": "console", "text": "**The audit log records every key, profile, computer and member change,** with who made it and when. Filter by person or period and export to CSV.", "tags": ["audit-log"], "doc": "/studios/documentation/guides/review-the-audit-log" },
+        { "where": "console", "text": "**Invite colleagues to run the Console** as owner, admin or member, with an invitation that works for seven days. Two-factor sign-in with an authenticator app.", "tags": ["console"], "doc": "/studios/documentation/guides/invite-a-member" },
+        { "where": "app", "text": "**Connect Mirall to your organization.** With an activation link from its administrator, an organization can set the relay, Activity Log recording and a required backup folder. About Mirall → Organization lists what it manages, and the person can leave there.", "tags": ["console", "configuration"], "doc": "/studios/documentation/guides/connect-to-an-organization" }
+      ]
+    }
+  ]
+}

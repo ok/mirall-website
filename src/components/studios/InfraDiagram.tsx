@@ -30,25 +30,25 @@ export default function InfraDiagram({ label }: { label: string }) {
         <g className="st-pkt">
           <circle r="5" fill="#fd9c42"><animateMotion dur="2.2s" repeatCount="indefinite" path="M262 168 L738 168" /></circle>
           <circle r="5" fill="#fd9c42"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M738 168 L262 168" /></circle>
-          <circle r="4" fill="#5cc4b8"><animateMotion dur="3.6s" repeatCount="indefinite" path="M250 222 C 330 300, 360 300, 398 300 L 602 300 C 640 300, 670 300, 750 222" /></circle>
-          <circle r="3" fill="#8f939c"><animateMotion dur="4s" repeatCount="indefinite" path="M390 70 C 300 70, 200 80, 160 116" /></circle>
-          <circle r="3" fill="#8f939c"><animateMotion dur="4s" begin="2s" repeatCount="indefinite" path="M610 70 C 700 70, 800 80, 840 116" /></circle>
+          <circle r="4" fill="#5cc4b8"><animateMotion dur="3.6s" repeatCount="indefinite" path="M250 222 C 320 300, 345 300, 378 300 L 622 300 C 655 300, 680 300, 750 222" /></circle>
+          <circle r="3" fill="#8f939c"><animateMotion dur="4s" repeatCount="indefinite" path="M370 70 C 290 70, 200 80, 160 116" /></circle>
+          <circle r="3" fill="#8f939c"><animateMotion dur="4s" begin="2s" repeatCount="indefinite" path="M630 70 C 710 70, 800 80, 840 116" /></circle>
         </g>
         <rect x="390" y="148" width="220" height="40" rx="8" fill="#10131a" />
         <text x="500" y="173" fill="#fce8d2" fontSize="13" textAnchor="middle">direct · encrypted</text>
 
-        <rect x="400" y="262" width="200" height="74" rx="14" fill="#10131a" stroke="#5cc4b8" strokeDasharray="5 5" />
+        <rect x="380" y="262" width="240" height="74" rx="14" fill="#10131a" stroke="#5cc4b8" strokeDasharray="5 5" />
         <text x="500" y="292" fill="#5cc4b8" fontSize="14" textAnchor="middle" fontWeight="500">Your relay</text>
         <text x="500" y="316" fill="#8f939c" fontSize="12" textAnchor="middle">blind · forwards ciphertext</text>
-        <path d="M250 222 C 330 300, 360 300, 398 300" fill="none" stroke="#5cc4b8" strokeWidth="2" strokeDasharray="6 6" markerEnd="url(#st-arr2)" />
-        <path d="M602 300 C 640 300, 670 300, 750 222" fill="none" stroke="#5cc4b8" strokeWidth="2" strokeDasharray="6 6" markerEnd="url(#st-arr2)" />
-        <text x="300" y="320" fill="#8f939c" fontSize="11" textAnchor="middle">only if direct fails</text>
+        <path d="M250 222 C 320 300, 345 300, 378 300" fill="none" stroke="#5cc4b8" strokeWidth="2" strokeDasharray="6 6" markerEnd="url(#st-arr2)" />
+        <path d="M622 300 C 655 300, 680 300, 750 222" fill="none" stroke="#5cc4b8" strokeWidth="2" strokeDasharray="6 6" markerEnd="url(#st-arr2)" />
+        <text x="290" y="324" fill="#8f939c" fontSize="11" textAnchor="middle">only if direct fails</text>
 
-        <rect x="390" y="20" width="220" height="74" rx="14" fill="#10131a" stroke="rgba(252,232,210,.16)" />
+        <rect x="370" y="20" width="260" height="74" rx="14" fill="#10131a" stroke="rgba(252,232,210,.16)" />
         <text x="500" y="50" fill="#fce8d2" fontSize="14" textAnchor="middle" fontWeight="500">Mirall Console</text>
         <text x="500" y="74" fill="#8f939c" fontSize="12" textAnchor="middle">signed settings · no file bytes</text>
-        <path d="M390 70 C 300 70, 200 80, 160 116" fill="none" stroke="#8f939c" strokeWidth="1.5" strokeDasharray="2 5" markerEnd="url(#st-arr3)" />
-        <path d="M610 70 C 700 70, 800 80, 840 116" fill="none" stroke="#8f939c" strokeWidth="1.5" strokeDasharray="2 5" markerEnd="url(#st-arr3)" />
+        <path d="M370 70 C 290 70, 200 80, 160 116" fill="none" stroke="#8f939c" strokeWidth="1.5" strokeDasharray="2 5" markerEnd="url(#st-arr3)" />
+        <path d="M630 70 C 710 70, 800 80, 840 116" fill="none" stroke="#8f939c" strokeWidth="1.5" strokeDasharray="2 5" markerEnd="url(#st-arr3)" />
       </svg>
     </div>
   )

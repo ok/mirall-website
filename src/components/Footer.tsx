@@ -5,18 +5,20 @@ import BetaChip from './BetaChip'
 import Newsletter from './Newsletter'
 import SocialLinks from './SocialLinks'
 
+/** A link to a section of a page: scrolls if that page is open, otherwise opens it there. */
 function HashLink({ to, className, children }: { to: string; className: string; children: React.ReactNode }) {
   const navigate = useNavigate()
   const location = useLocation()
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault()
-    const hash = to.replace('/', '')
-    if (location.pathname === '/') {
-      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
+    const [path, id] = to.split('#')
+    const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    if (location.pathname === path) {
+      scroll()
     } else {
-      navigate('/')
-      setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 100)
+      navigate(to)
+      setTimeout(scroll, 100)
     }
   }
 
@@ -29,7 +31,9 @@ const TONES = {
 }
 
 /**
- * Dark is the studios pages; only colours change between tones. The newsletter band
+ * One footer on every page, with a column per product: the header says which product a
+ * page is about, the footer reaches both from anywhere. Dark is the studios pages; only
+ * colours change between tones. The newsletter band
  * rides along above the footer so every page has it; the pages a subscriber lands on
  * from an email turn it off.
  */
@@ -49,28 +53,29 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
           <p className={`${c.text} font-body text-sm leading-relaxed`}>{t('footer.tagline')}</p>
         </div>
         <div>
-          <p className={`font-bold mb-6 ${c.head}`}>{t('footer.product.title')}</p>
+          <p className={`font-bold mb-6 ${c.head}`}>{t('footer.app.title')}</p>
           <ul className="space-y-3 font-body text-sm">
-            <li><HashLink className={`${c.link} transition-all`} to="/#features">{t('footer.product.features')}</HashLink></li>
-            <li><Link className={`${c.link} transition-all`} to="/download">{t('footer.product.download')}</Link></li>
-            <li><Link className={`${c.link} transition-all`} to="/changelog">{t('footer.product.changelog')}</Link></li>
-            <li><Link className={`${c.link} transition-all`} to="/studios">{t('nav.studios')}<BetaChip /></Link></li>
+            <li><HashLink className={`${c.link} transition-all`} to="/#features">{t('footer.app.features')}</HashLink></li>
+            <li><Link className={`${c.link} transition-all`} to="/download">{t('footer.app.download')}</Link></li>
+            <li><Link className={`${c.link} transition-all`} to="/changelog">{t('footer.app.changelog')}</Link></li>
+            <li><Link className={`${c.link} transition-all`} to="/docs">{t('footer.app.docs')}</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className={`font-bold mb-6 ${c.head}`}>{t('footer.studios.title')}<BetaChip /></p>
+          <ul className="space-y-3 font-body text-sm">
+            <li><Link className={`${c.link} transition-all`} to="/studios">{t('footer.studios.overview')}</Link></li>
+            <li><Link className={`${c.link} transition-all`} to="/studios/changelog">{t('footer.studios.whatsNew')}</Link></li>
+            <li><Link className={`${c.link} transition-all`} to="/studios/documentation">{t('footer.studios.docs')}</Link></li>
+            <li><HashLink className={`${c.link} transition-all`} to="/studios#beta">{t('footer.studios.beta')}</HashLink></li>
           </ul>
         </div>
         <div>
           <p className={`font-bold mb-6 ${c.head}`}>{t('footer.resources.title')}</p>
           <ul className="space-y-3 font-body text-sm">
-            <li><Link className={`${c.link} transition-all`} to="/docs">{t('footer.resources.docs')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/support">{t('footer.resources.support')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/contact">{t('footer.resources.contact')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/security">{t('footer.resources.security')}</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className={`font-bold mb-6 ${c.head}`}>{t('footer.legal.title')}</p>
-          <ul className="space-y-3 font-body text-sm">
-            <li><Link className={`${c.link} transition-all`} to="/impressum">{t('footer.legal.impressum')}</Link></li>
-            <li><Link className={`${c.link} transition-all`} to="/privacy">{t('footer.legal.privacy')}</Link></li>
           </ul>
         </div>
       </div>
@@ -78,7 +83,13 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
         {/* The negative margins pull the 40px hit areas out so the glyphs, not their
             padding, line up with the column edges. */}
         <SocialLinks className="flex items-center gap-1 -ml-2 md:order-last md:ml-0 md:-mr-2" tone={tone} />
-        <p className={`${c.text} font-body text-sm`}>{t('footer.trademark')}</p>
+        <div className={`${c.text} font-body text-sm flex flex-wrap items-center gap-x-4 gap-y-2`}>
+          <p>{t('footer.trademark')}</p>
+          <nav aria-label={t('footer.legal.label')} className="flex gap-4">
+            <Link className={`${c.link} transition-all`} to="/impressum">{t('footer.legal.impressum')}</Link>
+            <Link className={`${c.link} transition-all`} to="/privacy">{t('footer.legal.privacy')}</Link>
+          </nav>
+        </div>
       </div>
     </footer>
     </>
