@@ -9,7 +9,7 @@ export const SITE_NAME = 'Mirall'
 // leaves everyone who has ever shared a link seeing the old card. Bump this
 // whenever scripts/generate-og-image.mjs is re-run and a card looks different.
 // It must match the two tags in index.html, which is what a crawler reads.
-export const OG_VERSION = '2026-12'
+export const OG_VERSION = '2026-12-04'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp?v=${OG_VERSION}`
 
 // The share card per section; scripts/generate-og-image.mjs draws them. Matched on the
