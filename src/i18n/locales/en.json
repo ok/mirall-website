@@ -847,42 +847,6 @@
           { "kind": "explanation", "title": "Keys, seats and computers", "to": "/studios/documentation/explanation/keys-and-seats" }
         ]
       }
-    },
-    "relayPage": {
-      "seo": {
-        "title": "Self-Hosted Relay — Mirall for Studios",
-        "description": "When a network blocks direct connections, a Mirall relay on your studio's own infrastructure carries them without being able to read them."
-      },
-      "crumb": "Mirall for Studios",
-      "crumbHere": "Relay",
-      "title": "When the network says no,",
-      "titleLine2": "your relay gets through.",
-      "lede": "Some networks won't let two computers connect directly: locked-down facility firewalls, hotel Wi-Fi, mobile hotspots. A relay carries those connections, without being able to read them, on infrastructure that belongs to your studio.",
-      "cta": "Talk to us",
-      "what": {
-        "eyebrow": "What it does",
-        "title": "Most connections never touch it.",
-        "titleLine2": "Some can't happen without it.",
-        "items": [
-          { "title": "Steps in when direct fails", "text": "Mirall connects computers directly wherever it can. The relay only carries the connections a network won't allow, so a vendor on hotel Wi-Fi still gets the plates." },
-          { "title": "Blind to your files", "text": "The two computers encrypt everything between themselves. The relay forwards data it has no key for: no file names, no contents, no idea which project it belongs to." },
-          { "title": "Runs on your side", "text": "On your own server or in your cloud account. Every Mirall install in your studio picks it up from the Console, with nothing for anyone to configure." }
-        ]
-      },
-      "delivery": {
-        "eyebrow": "Available for studios",
-        "title": "Set up with you,",
-        "titleLine2": "as part of your rollout.",
-        "lede": "We plan and set up the relay together with your IT team when Mirall comes into your studio, and make sure it works from every place your people and vendors connect from.",
-        "items": [
-          "Where it should run: your server, your cloud, your region",
-          "Connected to the Console, so every install uses it",
-          "Tested from your facility and your vendors' networks",
-          "Handed over with the technical guide for your IT team"
-        ],
-        "forIt": "For IT teams: the full setup is in the docs,",
-        "forItLink": "Run your own relay →"
-      }
     }
   },
   "support": {
