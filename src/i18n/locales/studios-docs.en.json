@@ -402,7 +402,8 @@
             "related": [
               { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" },
               { "label": "Choose what Mirall records", "to": "/docs/guides/configure-activity-recording" },
-              { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" }
+              { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" },
+              { "label": "Mirall versions and the Console", "to": "/studios/documentation/reference/mirall-versions" }
             ]
           },
           {
@@ -511,7 +512,10 @@
             ["Backup folder — Linux (`backup.folder.linux`)", "The same, as the share is mounted on Linux, e.g. `/mnt/…`", "None", "Policy"],
             ["Require a backup (`backup.required`)", "**Required**. Each computer must keep a backup; the person still chooses their own passphrase.", "Off", "Security"]
           ]
-        }
+        },
+        "related": [
+          { "label": "Mirall versions and the Console", "to": "/studios/documentation/reference/mirall-versions" }
+        ]
       },
       {
         "id": "backup-folder-paths",
@@ -603,7 +607,35 @@
             ["Settings", "Each setting the organization manages reads **Set by <organization>** and can't be changed. A folder it sets is shown read-only, with a Copy button."],
             ["Activity Log", "While the organization keeps recording on, **Delete the log** is unavailable; **Export as JSON** still works."]
           ]
-        }
+        },
+        "related": [
+          { "label": "Mirall versions and the Console", "to": "/studios/documentation/reference/mirall-versions" }
+        ]
+      },
+      {
+        "id": "mirall-versions",
+        "title": "Mirall versions and the Console",
+        "description": "Which Mirall version a computer needs for what the Mirall Console sets and sees there, and what an older Mirall does instead.",
+        "intro": "What the Console changes on a computer needs Mirall 1.13.0 or later there. License keys, profiles, templates, members and the audit log are the Console's own, and work whatever version your people run.",
+        "table": {
+          "columns": ["Feature", "Needs", "What it does, and on an older Mirall"],
+          "rows": [
+            ["Activation link", "1.13.0", "Connects Mirall to your organization. An older Mirall ignores the link, and the computer stays unmanaged."],
+            ["Managed settings", "1.13.0", "Every [setting a profile can set](/studios/documentation/reference/managed-settings): relay, recording, how long activity is kept, backup folders and a required backup. An older Mirall can't connect, so none of them applies."],
+            ["Reports", "1.13.0", "The computer's name, Mirall version, operating system, applied configuration and backup, shown in **Instances**. An older Mirall never appears there."],
+            ["Kept activity", "1.14.0", "While your organization keeps recording, **Keep activity for** can't be shortened, even when the profile doesn't set it. On 1.13, with **Record local activity** required and **Keep activity for** not set, the person can choose a shorter time, which deletes older entries: set **Keep activity for** in the profile to lock it."],
+            ["Connect dialog", "1.14.0", "Lists what the organization sees and never sees before the person connects. On 1.13 the dialog asks to connect without that list."]
+          ]
+        },
+        "list": [
+          "**Instances** shows the Mirall version of every computer that reports. The Console never blocks a computer because of its version.",
+          "A setting that waits for a Mirall release is shown in the profile editor with the release it waits for, and can't be set until then."
+        ],
+        "related": [
+          { "label": "Settings the Console manages", "to": "/studios/documentation/reference/managed-settings" },
+          { "label": "Check a computer's configuration and backup", "to": "/studios/documentation/guides/check-a-computer" },
+          { "label": "Download Mirall", "to": "/download" }
+        ]
       }
     ]
   },
