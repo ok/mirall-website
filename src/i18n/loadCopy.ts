@@ -19,6 +19,7 @@ const loaders = {
   security: () => import('virtual:copy/security'),
   studios: () => import('virtual:copy/studios'),
   studiosDocs: () => import('virtual:copy/studiosDocs'),
+  studiosChangelog: () => import('virtual:copy/studiosChangelog'),
 } satisfies Record<CopyPart, () => Promise<{ default: Record<string, unknown> }>>
 
 /** Fetches a part of the copy and merges it into the strings the page already has. */

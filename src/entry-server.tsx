@@ -8,6 +8,7 @@ import { notFoundRoute, routes } from './routes'
 import { AppRoutes } from './App'
 import { articlePaths } from './components/docs/docSets'
 import { changelogFeed, releasePaths } from './lib/changelog'
+import { entryPaths, studiosFeed as studiosFeedOf } from './lib/studiosChangelog'
 
 /**
  * Deliberately does not import `./i18n` — that module installs
@@ -49,7 +50,7 @@ const copy = resources.en.translation as Record<string, unknown>
  * article route is one page per article in the copy, and the release route one per release.
  */
 export const pages: Array<{ path: string; route: string }> = routes.flatMap((r) =>
-  (r.articles ? articlePaths(copy, ...r.articles) : r.releases ? releasePaths(copy) : [r.path]).map((path) => ({
+  (r.articles ? articlePaths(copy, ...r.articles) : r.releases ? releasePaths(copy) : r.studiosEntries ? entryPaths(copy) : [r.path]).map((path) => ({
     path,
     route: r.path,
   })),
@@ -57,6 +58,9 @@ export const pages: Array<{ path: string; route: string }> = routes.flatMap((r) 
 
 /** The changelog as an Atom feed; the prerender writes it to dist/changelog/feed.xml. */
 export const feed = changelogFeed(copy)
+
+/** The Studios changelog as an Atom feed; the prerender writes it to dist/studios/changelog/feed.xml. */
+export const studiosFeed = studiosFeedOf(copy)
 
 export const paths = pages.map((p) => p.path)
 
