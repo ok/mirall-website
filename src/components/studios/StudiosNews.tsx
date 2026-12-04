@@ -31,7 +31,7 @@ export default function StudiosNews({ tag, limit = 3 }: { tag?: StudiosTag; limi
           const tags = [...new Set(e.items.flatMap((i) => i.tags))].filter((tg) => tg !== tag).slice(0, 3)
           return (
             <li key={e.id} data-reveal>
-              <Link className="st-spot" to={entryPath(e.id)}>
+              <Link to={entryPath(e.id)}>
                 <time dateTime={e.date}>{formatDate(e.date)}</time>
                 <b>{e.title}</b>
                 {e.needs && <span className="st-pill st-warn">{t('studiosChangelog.needs', { version: e.needs })}</span>}

@@ -133,7 +133,7 @@ export default function FeaturePage({ slug, children }: { slug: FeatureSlug; chi
           </div>
           <div className="st-tiles">
             {f.what.items.map((tile) => (
-              <div className="st-spot" key={tile.title} data-reveal>
+              <div key={tile.title} data-reveal>
                 <h3>{tile.title}</h3>
                 <p>{tile.text}</p>
               </div>
@@ -150,7 +150,7 @@ export default function FeaturePage({ slug, children }: { slug: FeatureSlug; chi
           </div>
           <div className="st-blocks">
             {f.how.items.map((item) => (
-              <div className="st-spot" key={item.title} data-reveal>
+              <div key={item.title} data-reveal>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </div>
@@ -182,7 +182,7 @@ export default function FeaturePage({ slug, children }: { slug: FeatureSlug; chi
           <ul className="st-docs">
             {f.docs.map((d) => (
               <li key={d.to} data-reveal>
-                <Link className="st-spot" to={d.to}>
+                <Link to={d.to}>
                   <span>{c(`kinds.${d.kind}`)}</span>
                   <b>{d.title}</b>
                 </Link>

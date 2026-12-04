@@ -158,7 +158,7 @@
 .st-alt .st-tiles > div { background: var(--st-ink-0); }
 .st-tiles h3 { font-size: 20px; }
 .st-tiles p { font-size: 15.5px; }
-/* tiles take the block's corners, so the hover outline follows the curve */
+/* tiles take the block's corners */
 .st-tiles > :first-child { border-radius: 22px 0 0 22px; }
 .st-tiles > :last-child { border-radius: 0 22px 22px 0; }
 @media (max-width: 860px) {
@@ -330,10 +330,6 @@
 .st-next > a:first-child:hover b { color: var(--st-dot); }
 
 /* ───────── motion ───────── */
-/* cursor spotlight on cards and tiles */
-.st-spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(253, 156, 66, .11), transparent 45%); box-shadow: inset 0 0 0 1px rgba(253, 156, 66, .22); }
-.st-spot:hover::after { opacity: 1; }
 
 /* headline words rise out of a mask */
 .st-w { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .04em .12em; margin: -.06em -.04em -.12em; }

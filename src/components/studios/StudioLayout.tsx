@@ -13,8 +13,9 @@ import { useHashScroll, useStudioMotion } from './useStudioMotion'
 export default function StudioLayout({ children, subpage = false }: { children: ReactNode; subpage?: boolean }) {
   const { t } = useTranslation()
   const root = useRef<HTMLDivElement>(null)
-  useStudioMotion(root)
+  // Scroll to the hash first, so the section arrived at counts as above the fold and shows at once.
   useHashScroll()
+  useStudioMotion(root)
   const base = subpage ? '/studios' : ''
 
   return (
