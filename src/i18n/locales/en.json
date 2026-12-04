@@ -413,9 +413,8 @@
       "description": "Studio file transfer with no cloud in between. The Mirall Console sets the relay, backups and activity log on every install, and never sees your files."
     },
     "nav": {
-      "how": "How it works",
+      "features": "Features",
       "infrastructure": "Infrastructure",
-      "console": "Console",
       "whatsNew": "What's new",
       "docs": "Docs",
       "cta": "Request beta access",

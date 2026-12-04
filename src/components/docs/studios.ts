@@ -20,9 +20,8 @@ export const STUDIOS_DOCS_NAV: NavEntry[] = [
 export function studiosDocsHeader(t: TFunction): { items: NavItem[]; cta: { label: string; shortLabel: string; to: string } } {
   return {
     items: [
-      { label: t('studios.nav.how'), to: '/studios#how' },
+      { label: t('studios.nav.features'), to: '/studios#features' },
       { label: t('studios.nav.infrastructure'), to: '/studios#infrastructure' },
-      { label: t('studios.nav.console'), to: '/studios#console' },
       { label: t('studios.nav.whatsNew'), to: '/studios/changelog' },
       { label: t('studios.nav.docs'), to: STUDIOS_DOCS },
     ],
