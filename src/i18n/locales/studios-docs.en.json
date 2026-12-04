@@ -647,10 +647,10 @@
       {
         "id": "what-the-console-does",
         "title": "What the Console does, and what it never sees",
-        "description": "What the Mirall Console holds (keys, profiles, members, the audit log and computer reports) and what it never sees: your files, your spaces, who shares with whom.",
+        "description": "What the Mirall Console holds (keys, profiles, members, the audit log and computer reports) and what it never sees: your files, the names of your spaces, who shares with whom.",
         "blocks": [
           { "type": "p", "text": "Mirall moves files directly between the computers that need them. The Console sits beside that, not in the middle of it: it issues license keys, holds the configuration each computer should have, and shows what each computer reports about itself." },
-          { "type": "p", "text": "So the Console holds your organization's keys, profiles, members and audit log, and the reports computers send. It never holds your files, your spaces, or who shares with whom; none of that passes through it." },
+          { "type": "p", "text": "So the Console holds your organization's keys, profiles, members and audit log, and the reports computers send. It never holds your files, the names of your spaces, or who shares with whom; none of that passes through it." },
           { "type": "p", "text": "Mirall keeps the configuration it has received and keeps it current over the peer-to-peer network, asking our servers only while no peer has it. If the Console is unreachable, every computer goes on working with the configuration it already has. The same holds if your organization is ever suspended: the Console closes, and Mirall keeps working on every machine." }
         ]
       },
