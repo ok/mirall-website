@@ -503,9 +503,29 @@
     "hash": "4fb44fe0a2735199",
     "lastmod": "2026-12-02"
   },
+  "/studios/configuration": {
+    "hash": "3b24da7a466e65ea",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/backup": {
+    "hash": "281cead06ad4de9d",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/activity-log": {
+    "hash": "509d85c297c2db20",
+    "lastmod": "2026-12-04"
+  },
   "/studios/relay": {
-    "hash": "90561e7c44e8c804",
-    "lastmod": "2026-12-02"
+    "hash": "020791a4cf03903f",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/audit-log": {
+    "hash": "403106a911bbfa11",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/console": {
+    "hash": "17532ebfb5376817",
+    "lastmod": "2026-12-04"
   },
   "/studios/changelog": {
     "hash": "4d80046131e423a7",
