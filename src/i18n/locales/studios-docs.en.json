@@ -65,8 +65,7 @@
           { "type": "note", "text": "During the closed beta, an organization can only be created from an email domain we have enabled for your studio. If creating one fails, write to us at `support@mirall.app`." },
           { "type": "subheading", "text": "2. Create your organization" },
           { "type": "p", "text": "The first time you sign in, the Console asks you to **Set up your organization**. Enter your studio's name, choose **A company or team**, and click **Create organization**. You are its owner." },
-          { "type": "p", "text": "The **Overview** shows how the organization is set up: its address, your role, and whether its plan has team features." },
-          { "type": "image", "src": "/studios-docs-overview.webp", "alt": "The Console Overview for Northlight Pictures: the Organization card lists the address northlight-pictures, the role Owner, and Team features enabled.", "width": 1344, "height": 1165 },
+          { "type": "p", "text": "The **Overview** is your organization's status page. Under its name are its address, your role and whether its plan has team features. **Finish setting up** lists the steps to a working setup that your role can take, each with a button and a link to its guide, until they are done. **Needs attention** lists what needs a decision, **At a glance** counts seats, keys, profiles, computers and members with a link to each page, and **Recent activity** shows the latest audit log entries." },
           { "type": "subheading", "text": "3. Protect your account" },
           { "type": "p", "text": "As the owner you can reveal license keys and decide who has access, so the Overview asks you to turn on two-factor authentication until you do. Click **Turn it on** and follow [Turn on two-factor authentication](/studios/documentation/guides/turn-on-two-factor)." },
           { "type": "subheading", "text": "4. Say who people can ask" },
@@ -180,6 +179,7 @@
                 { "text": "To change a role, choose it in the member's row and click **Save**." },
                 { "text": "To remove someone, click **Remove**, then **Remove member**." }
               ] },
+              { "type": "p", "text": "The **Two-factor** column shows **On** or **Off** for each member, so you can ask those without it to turn it on." },
               { "type": "image", "src": "/studios-docs-members.webp", "alt": "The Members page: Michael as owner, Sarah Conner as admin and Chris Wheley as member, each with a role menu, Save and Remove, and Helen Bishop's open invitation with New link and Revoke.", "width": 1344, "height": 1165 },
               { "type": "p", "text": "A removed member loses access to the Console at once. Their license keys stay as they are: revoke those separately if they should stop working too." },
               { "type": "note", "text": "An organization needs at least one owner. To change the last owner's role, make someone else an owner first." }
@@ -218,7 +218,7 @@
             "intro": "The activation link is what connects a person's Mirall to your organization. It carries their key, so it is shown only beside the full key.",
             "blocks": [
               { "type": "steps", "items": [
-                { "text": "Open **License keys** and click **Details** on the person's key." },
+                { "text": "Open **License keys** and click the person's key." },
                 { "text": "Click **Reveal**. The full key appears, with the activation link buttons below it." },
                 { "text": "Click **Copy activation link** and send it to the person." }
               ] },
@@ -236,7 +236,7 @@
             "intro": "Changes which configuration a person's computers receive, without a new key.",
             "blocks": [
               { "type": "steps", "items": [
-                { "text": "Open **License keys** and click **Details** on the key." },
+                { "text": "Open **License keys** and click the key." },
                 { "text": "Choose the new **Configuration profile** and click **Change**." }
               ] },
               { "type": "p", "text": "Their computers receive the other profile's live version. Until they have applied it, **Instances** shows them as **Other profile**." }
@@ -248,7 +248,7 @@
             "intro": "Suspending is reversible. Revoking is permanent: when a person leaves, revoke their key.",
             "blocks": [
               { "type": "steps", "items": [
-                { "text": "Open **License keys** and click **Details** on the key." },
+                { "text": "Open **License keys** and click the key." },
                 { "text": "Click **Suspend key**. **Resume key** makes it active again." },
                 { "text": "Or click **Revoke key**, read what it does, and click **Revoke key** again." }
               ] },
@@ -402,7 +402,8 @@
             "related": [
               { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" },
               { "label": "Choose what Mirall records", "to": "/docs/guides/configure-activity-recording" },
-              { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" }
+              { "label": "Connect through a relay", "to": "/docs/guides/use-a-relay" },
+              { "label": "Mirall versions and the Console", "to": "/studios/documentation/reference/mirall-versions" }
             ]
           },
           {
@@ -413,7 +414,7 @@
               { "type": "steps", "items": [
                 { "text": "Open **Instances**." },
                 { "text": "Read the computer's row: its Mirall version, whether its **Configuration** is up to date, and its **Status**." },
-                { "text": "Click **Details** for its last report: when it connected and was last seen, when it applied its configuration, any settings it did not apply, and its backup." }
+                { "text": "Click its row for its last report: when it connected and was last seen, when it applied its configuration, any settings it did not apply, and its backup." }
               ] },
               { "type": "p", "text": "A computer is **Dormant** after 14 days without a report, and active again with its next one. Computers that left or whose key was revoked are **Retired**; **Show retired** lists them." },
               { "type": "p", "text": "From a key's details, **Show in Instances** lists only that key's computers. **New on this key** marks a computer that joined a key in the last 14 days while another computer still used it." },
@@ -459,16 +460,16 @@
       {
         "id": "console-pages",
         "title": "Console pages",
-        "intro": "The sidebar lists them. **Members** and **Templates** appear when your organization's plan has team features; the **Overview** shows whether it does.",
+        "intro": "The sidebar lists them. **Members** and **Templates** appear when your organization's plan has team features; the **Overview** shows whether it does. A row with details opens them when you click it. A page with nothing on it yet says what belongs there, with its action and a link to its guide.",
         "table": {
           "columns": ["Page", "What it's for"],
           "rows": [
-            ["Overview", "The organization's address, your role and its plan. Owners are asked to turn on two-factor authentication here until they do."],
+            ["Overview", "The organization's status: its address, your role and plan, the steps left to set it up, what needs attention, counts that link to each page, and the latest audit log entries. Owners are asked to turn on two-factor authentication here until they do."],
             ["License keys", "One key per person: who it is for, its profile, status and computers. Issue, reveal, suspend, revoke, and move a key to another profile."],
             ["Profiles", "The configurations computers receive, which version of each is live, and whether it has reached your fleet."],
             ["Templates", "Baselines several profiles share."],
             ["Instances", "Every computer that reports with your keys, and your organization's own nodes."],
-            ["Members", "Who runs the Console with you, their roles, and open invitations."],
+            ["Members", "Who runs the Console with you, their roles, and open invitations. Owners and admins also see whether each member has two-factor authentication on."],
             ["Audit log", "Every change, reveal, connection and departure, with filters and a CSV export."],
             ["Organization", "The name and support contacts managed computers show."],
             ["Security", "Two-factor authentication for your own account."]
@@ -511,7 +512,10 @@
             ["Backup folder — Linux (`backup.folder.linux`)", "The same, as the share is mounted on Linux, e.g. `/mnt/…`", "None", "Policy"],
             ["Require a backup (`backup.required`)", "**Required**. Each computer must keep a backup; the person still chooses their own passphrase.", "Off", "Security"]
           ]
-        }
+        },
+        "related": [
+          { "label": "Mirall versions and the Console", "to": "/studios/documentation/reference/mirall-versions" }
+        ]
       },
       {
         "id": "backup-folder-paths",
@@ -603,7 +607,35 @@
             ["Settings", "Each setting the organization manages reads **Set by <organization>** and can't be changed. A folder it sets is shown read-only, with a Copy button."],
             ["Activity Log", "While the organization keeps recording on, **Delete the log** is unavailable; **Export as JSON** still works."]
           ]
-        }
+        },
+        "related": [
+          { "label": "Mirall versions and the Console", "to": "/studios/documentation/reference/mirall-versions" }
+        ]
+      },
+      {
+        "id": "mirall-versions",
+        "title": "Mirall versions and the Console",
+        "description": "Which Mirall version a computer needs for what the Mirall Console sets and sees there, and what an older Mirall does instead.",
+        "intro": "What the Console changes on a computer needs Mirall 1.13.0 or later there. License keys, profiles, templates, members and the audit log are the Console's own, and work whatever version your people run.",
+        "table": {
+          "columns": ["Feature", "Needs", "What it does, and on an older Mirall"],
+          "rows": [
+            ["Activation link", "1.13.0", "Connects Mirall to your organization. An older Mirall ignores the link, and the computer stays unmanaged."],
+            ["Managed settings", "1.13.0", "Every [setting a profile can set](/studios/documentation/reference/managed-settings): relay, recording, how long activity is kept, backup folders and a required backup. An older Mirall can't connect, so none of them applies."],
+            ["Reports", "1.13.0", "The computer's name, Mirall version, operating system, applied configuration and backup, shown in **Instances**. An older Mirall never appears there."],
+            ["Kept activity", "1.14.0", "While your organization keeps recording, **Keep activity for** can't be shortened, even when the profile doesn't set it. On 1.13, with **Record local activity** required and **Keep activity for** not set, the person can choose a shorter time, which deletes older entries: set **Keep activity for** in the profile to lock it."],
+            ["Connect dialog", "1.14.0", "Lists what the organization sees and never sees before the person connects. On 1.13 the dialog asks to connect without that list."]
+          ]
+        },
+        "list": [
+          "**Instances** shows the Mirall version of every computer that reports. The Console never blocks a computer because of its version.",
+          "A setting that waits for a Mirall release is shown in the profile editor with the release it waits for, and can't be set until then."
+        ],
+        "related": [
+          { "label": "Settings the Console manages", "to": "/studios/documentation/reference/managed-settings" },
+          { "label": "Check a computer's configuration and backup", "to": "/studios/documentation/guides/check-a-computer" },
+          { "label": "Download Mirall", "to": "/download" }
+        ]
       }
     ]
   },

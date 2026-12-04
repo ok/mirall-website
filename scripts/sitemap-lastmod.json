@@ -560,7 +560,7 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference": {
-    "hash": "650e9f15e306bd83",
+    "hash": "3c3a86527e266409",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation": {
@@ -568,7 +568,7 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/tutorials/set-up-your-studio": {
-    "hash": "e3c02b0d1bafe99a",
+    "hash": "5967109035d71e2e",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/sign-in": {
@@ -588,7 +588,7 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/change-or-remove-a-member": {
-    "hash": "5905c5cdfe537e34",
+    "hash": "5c4e82313b54cb36",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/issue-a-license-key": {
@@ -596,15 +596,15 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/send-an-activation-link": {
-    "hash": "0dfe0c583c1d409c",
+    "hash": "1b762e378bfd7e3e",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/move-a-key-to-another-profile": {
-    "hash": "d6161738d3694a9e",
+    "hash": "ecb19688bd652968",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/suspend-or-revoke-a-key": {
-    "hash": "f3b3686e0b63550a",
+    "hash": "aa9a5b8b3ec3a9b5",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/change-and-publish-a-profile": {
@@ -632,11 +632,11 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/connect-to-an-organization": {
-    "hash": "a4da62736637aef5",
+    "hash": "7f1acf597d21307e",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/check-a-computer": {
-    "hash": "c3b27525add68f88",
+    "hash": "f56bd5361d3aead6",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/review-the-audit-log": {
@@ -644,31 +644,35 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/console-pages": {
-    "hash": "79f434c6c393e290",
+    "hash": "5c76b319a94638a3",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/roles": {
-    "hash": "b1e3148f68a56df1",
+    "hash": "f89ab6718df0c829",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/managed-settings": {
-    "hash": "e73c17c24b3f6f37",
+    "hash": "d6cc1abebaf3bcc5",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/backup-folder-paths": {
-    "hash": "c106b4607e3214d5",
+    "hash": "cdb80661e4650aba",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/statuses": {
-    "hash": "477689c42431a518",
+    "hash": "cd45bcf2172288bf",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/audit-actions": {
-    "hash": "7a280306ccf9ec0b",
+    "hash": "fad051ac5f331575",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/on-a-managed-computer": {
-    "hash": "204acc9ea3af8502",
+    "hash": "9a3f2ab82bd4f030",
+    "lastmod": "2026-12-04"
+  },
+  "/studios/documentation/reference/mirall-versions": {
+    "hash": "ea234c37b1b2c706",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/what-the-console-does": {
