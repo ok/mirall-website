@@ -7,6 +7,7 @@ import Words from '../components/studios/Words'
 import InfraDiagram from '../components/studios/InfraDiagram'
 import BetaForm from '../components/studios/BetaForm'
 import FreeApp from '../components/studios/FreeApp'
+import StudiosNews from '../components/studios/StudiosNews'
 import {
   ActivityPanel, AuditPanel, BackupPanel, InstancesPanel, ProfilePanel, RelayPanel,
 } from '../components/studios/ConsolePanels'
@@ -165,7 +166,11 @@ export default function Studios() {
         </div>
       </section>
 
-      {/* WHAT'S NEW: the latest Studios changelog entries go here, between Infrastructure and the beta form. */}
+      <section className="st-band" id="whats-new" aria-label={t('studios.nav.whatsNew')}>
+        <div className="st-wrap">
+          <StudiosNews />
+        </div>
+      </section>
 
       <section className="st-band st-alt" id="beta" aria-labelledby="beta-h">
         <div className="st-wrap st-beta">

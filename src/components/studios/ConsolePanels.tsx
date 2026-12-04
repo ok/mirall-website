@@ -1,6 +1,5 @@
-// Illustrations of the Mirall Console, built in HTML until captures exist. The
-// column headings, setting labels and states are the Console's own (/app/licenses,
-// /app/instances, the configuration catalog); the people and machines are the same
+// Illustrations of the Mirall Console, built in HTML. The column headings, setting
+// labels and states are the Console's own; the people and machines are the same
 // fictional studio as the app screenshots. Hidden from assistive tech: the card's
 // copy says what each one shows, and a table of made-up rows read aloud is noise.
 
