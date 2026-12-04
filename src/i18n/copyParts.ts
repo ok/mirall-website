@@ -34,6 +34,7 @@ export const COPY_PARTS = {
   security: { path: 'security' },
   studios: { path: 'studios', keep: ['hero', 'nav'] },
   studiosDocs: { path: 'studiosDocs' },
+  studiosChangelog: { path: 'studiosChangelog' },
 } as const satisfies Record<string, { path: string; keep?: readonly string[] }>
 
 export type CopyPart = keyof typeof COPY_PARTS
