@@ -410,7 +410,7 @@
   "studios": {
     "seo": {
       "title": "Mirall for Studios — File Transfer Without the Cloud",
-      "description": "Move plates, renders and masters straight between your studio's computers — no cloud upload, no transfer service, no third party holding a copy."
+      "description": "Studio file transfer with no cloud in between. The Mirall Console sets the relay, backups and activity log on every install, and never sees your files."
     },
     "nav": {
       "how": "How it works",
@@ -428,9 +428,9 @@
       "beta": "Closed beta",
       "title": "Your studio's files.",
       "titleLine2": "On your studio's machines.",
-      "lede": "Mirall moves plates, renders and masters straight between the computers that need them. Your work never passes through anyone else's servers: no cloud upload, no transfer service in between, no third party holding a copy. The Mirall Console gives you control over every install.",
+      "lede": "Mirall moves plates, renders and masters straight between the computers that need them. Your work never passes through anyone else's servers: no cloud upload, no transfer service in between, no third party holding a copy. The Mirall Console sets how every install behaves: its relay, its backups, its activity log.",
       "cta": "Request beta access",
-      "secondary": "See how it works",
+      "secondary": "See the features",
       "free": {
         "title": "Working on your own?",
         "link": "Get the free desktop app"
@@ -443,46 +443,18 @@
       "label": "What Mirall replaces",
       "items": ["Dropbox", "Google Drive", "WeTransfer", "Shared FTP"]
     },
-    "how": {
-      "eyebrow": "How it works",
-      "title": "One space per project.",
-      "titleLine2": "The people on it decide who gets in.",
-      "steps": [
-        { "title": "Create a space for the project", "text": "A space holds a project's files, folders and people. Name it, pick an icon, and it exists on your machine. There's no account to sign up for and no server to set up.", "ui": "In the app: “Create a New Space” → “Initialize Space”", "alt": "The Create a New Space dialog with the name Northlight · Ep 104" },
-        { "title": "Invite people, then approve them", "text": "Send an invite link that expires after 2 hours, 2 days or 2 weeks. With approval required, everyone who opens it asks to join, and a member lets them in. An invite carries the address of the space, never the key to it.", "ui": "In the app: “Auto-approve” off, then “Requests to Join”", "alt": "The Invite to Space dialog with auto-approve off and the link set to expire after 2 days", "altB": "Requests to Join, with Chris Wheeley and Helen Bishop waiting to be approved" },
-        { "title": "Drop in files or whole folders", "text": "Drop a cut, a turnover or a folder of plates onto the space. Files are shared in place, straight from your disk, so nothing is copied or uploaded first.", "ui": "In the app: “Release to share 3 files”", "alt": "Three files dragged onto a space, with the drop zone reading Release to share 3 files" },
-        { "title": "Download files. Mirror folders.", "text": "Members download the files they need, when they need them. Folders can be mirrored: a read-only copy on their disk that keeps in step with the owner's folder as it changes.", "ui": "In the app: “Download to…”, “Mirror to Disk…”", "alt": "The Mirror to Disk dialog for the NL104_SH040_plates folder, a read-only copy of Sarah Conner's folder" }
-      ],
-      "download": {
-        "label": "Download",
-        "title": "Take the files you need",
-        "items": [
-          "Resumes where it stopped after a dropped connection, a sleep or a restart.",
-          "Every piece is checked on arrival, and the finished file is verified against its hash.",
-          "Each project downloads to its own folder.",
-          "See who already has a file, and who is still waiting for it.",
-          "Set upload and download limits so transfers don't take over the line."
-        ]
-      },
-      "mirror": {
-        "label": "Mirror",
-        "title": "Keep a folder in step",
-        "items": [
-          "A read-only copy kept in sync at the location you pick.",
-          "New and changed files arrive without anyone asking for them.",
-          "Edit a mirrored file and the shared version comes back, with your edit kept as a conflicted copy.",
-          "A mirror only removes files it delivered itself. Stop mirroring and the files stay on disk."
-        ]
-      },
-      "access": {
-        "eyebrow": "Access",
-        "title": "Permissions live on the project.",
-        "items": [
-          { "title": "Only members see a space", "text": "Files are served only to approved members. To anyone else, a request looks like the file isn't there." },
-          { "title": "Whoever shares, owns", "text": "Only the person who shared a file or folder can rename it or stop sharing it. Mirrors are read-only for everyone else." },
-          { "title": "Invites that expire", "text": "Every invite link stops working after 2 hours, 2 days or 2 weeks. Choose whether each new person needs approval." }
-        ]
-      }
+    "features": {
+      "eyebrow": "Features",
+      "title": "Run Mirall across the studio",
+      "titleLine2": "from one place.",
+      "lede": "The Mirall Console issues licenses and sets the configuration of every install. It manages Mirall without ever touching your work. No file, file name or space key ever reaches it.",
+      "more": "Learn more",
+      "configuration": { "label": "Configuration", "title": "Set it once, lock it on every install", "text": "Profiles hold the settings each group of people gets, and templates share a baseline between them. Choose the relay, require the activity log and encrypted backups, and lock them. Publish a new version and computers pick it up, signed and sealed to their license." },
+      "backup": { "label": "Backup", "title": "Every computer backed up, encrypted", "text": "Require a backup on every install and choose where it goes, a folder per platform. Each person sets their own passphrase; nobody else ever holds it." },
+      "activityLog": { "label": "Activity log", "title": "A record kept on every computer", "text": "Require the app's own activity log and set how long it keeps entries. It can be required, never turned off, and the person always sees that it is on." },
+      "relay": { "label": "Relay", "title": "Your own relay, on every install", "text": "A blind relay on your own server carries the connections a network won't allow, without being able to read them. The Console sets it for every install." },
+      "auditLog": { "label": "Audit log", "title": "Every change, with who and when", "text": "Issued keys, published profiles, new computers and member changes, each recorded with who did it. Filter by person or period and export to CSV." },
+      "console": { "label": "The Console", "title": "Keys, people and every computer at a glance", "text": "A license key for each person, sent with an activation link. Invite your team with the role each needs, and see which version of Mirall each computer runs, whether its configuration is up to date and whether its backup works." }
     },
     "infra": {
       "eyebrow": "Infrastructure",
@@ -490,33 +462,12 @@
       "titleLine2": "We have nowhere to put them.",
       "lede": "There's no Mirall cloud. Files travel from one member's disk to another's over an encrypted connection. When a direct connection can't be made, they pass through a relay, and that relay can be one you run.",
       "diagramLabel": "Two studio computers connect directly over an encrypted connection. A blind relay you run forwards encrypted traffic only when a direct connection fails. The Mirall Console sends signed settings and never sees files.",
-      "relay": {
-        "eyebrow": "Relay",
-        "title": "Run your own relay",
-        "text": "Studios behind strict firewalls still need a way through. Mirall's relay is blind: it forwards encrypted data and can't read what it carries. It runs on your own server, and the Console sets it for every install.",
-        "cta": "More about the relay",
-        "items": [
-          "Used only when a direct connection can't be made.",
-          "Keep it private with an invite list, or open to anyone holding its key.",
-          "Open source: Relay Lite under Apache-2.0, the full relay under AGPL-3.0 like the app."
-        ]
-      }
-    },
-    "console": {
-      "eyebrow": "Mirall Console",
-      "title": "Run Mirall across the studio",
-      "titleLine2": "from one place.",
-      "lede": "The Console issues licenses and sets the configuration of every install. It manages Mirall without ever touching your work. No file, file name or space key ever reaches it.",
-      "licenses": { "label": "License keys", "title": "A key for each person", "text": "Each key belongs to one person and carries the configuration their computers receive. One person can use it on several machines. Suspend or revoke a key at any time." },
-      "profiles": { "label": "Configuration profiles", "title": "Set it once, lock it everywhere", "text": "Choose the relay, require the activity log and encrypted backups, and lock them on every install. Publish a new version and computers pick it up, signed and sealed to their license." },
-      "instances": { "label": "Instances", "title": "Every computer, at a glance", "text": "See which version of Mirall each computer runs, whether its configuration is up to date, and whether its backup is working." },
-      "audit": { "label": "Audit log", "title": "Every change, with who and when", "text": "Issued keys, published profiles, new computers and member changes, each recorded with who did it. Filter by person or period and export to CSV." },
-      "previewLabel": "Example from the Mirall Console",
       "seesTitle": "What the Console sees",
       "sees": ["Each computer's name", "Its Mirall version and operating system", "Which of its settings apply", "Whether its backups work"],
       "neverTitle": "What it never sees",
       "never": ["Your files", "Your spaces", "Who you share with"],
-      "assure": ["Mirall keeps working if the Console is unreachable.", "A license never stops a transfer.", "Backups are encrypted with each person's own passphrase."]
+      "assure": ["Mirall keeps working if the Console is unreachable.", "A license never stops a transfer.", "Backups are encrypted with each person's own passphrase."],
+      "app": "Spaces, invites, downloads and mirrors work as they do in the free app: <space>create a space</space>, <invite>invite people</invite> and <mirror>mirror a folder</mirror>."
     },
     "beta": {
       "eyebrow": "Closed beta",
