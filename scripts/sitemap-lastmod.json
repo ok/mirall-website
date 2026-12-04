@@ -500,7 +500,7 @@
     "lastmod": "2026-12-02"
   },
   "/studios": {
-    "hash": "8d534a6898501a3d",
+    "hash": "74b759056d232eee",
     "lastmod": "2026-12-04"
   },
   "/studios/configuration": {
@@ -520,11 +520,11 @@
     "lastmod": "2026-12-04"
   },
   "/studios/audit-log": {
-    "hash": "2428ed115b0e4c0a",
+    "hash": "faf9bfe1e6e26cc7",
     "lastmod": "2026-12-04"
   },
   "/studios/console": {
-    "hash": "506cb00743d1bfef",
+    "hash": "d922df6943327e6a",
     "lastmod": "2026-12-04"
   },
   "/studios/changelog": {
@@ -564,7 +564,7 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation": {
-    "hash": "0fd7d3b76e8ba8af",
+    "hash": "e12d0f94e9713f0a",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/tutorials/set-up-your-studio": {
@@ -676,7 +676,7 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/what-the-console-does": {
-    "hash": "14918d6ab9d910d4",
+    "hash": "7b267365c872ff5c",
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/explanation/keys-and-seats": {
