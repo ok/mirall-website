@@ -470,7 +470,7 @@
       "seesTitle": "What the Console sees",
       "sees": ["Each computer's name", "Its Mirall version and operating system", "Which of its settings apply", "Whether its backups work"],
       "neverTitle": "What it never sees",
-      "never": ["Your files", "Your spaces", "Who you share with"],
+      "never": ["Your files or their names", "The names of your spaces", "Who you share with"],
       "assure": ["Mirall keeps working when the Console is unreachable.", "A license never stops a transfer.", "Each person's backup is encrypted with their own passphrase."],
       "app": "Spaces, invites, downloads and mirrors work the same as in the free app. Its docs show how to <space>create a space</space>, <invite>invite people</invite> and <mirror>mirror a folder</mirror>."
     },
@@ -749,7 +749,7 @@
         },
         "faq": [
           { "q": "Who can see the audit log?", "a": "Every member of your organization's Console, whatever their role." },
-          { "q": "Does it record what people do in Mirall?", "a": "No. It records the Console. Files, spaces and who shares with whom never reach the Console, so they can't be in its log." }
+          { "q": "Does it record what people do in Mirall?", "a": "No. It records the Console. Files, the names of spaces and who shares with whom never reach the Console, so they can't be in its log." }
         ],
         "docs": [
           { "kind": "tutorial", "title": "Set up your studio in the Console", "to": "/studios/documentation/tutorials/set-up-your-studio" },
@@ -791,7 +791,7 @@
         },
         "faq": [
           { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
-          { "q": "What does the Console see?", "a": "Each computer's name, its Mirall version and operating system, which of your settings apply, and whether its backups work. Never your files, your spaces or who you share with." },
+          { "q": "What does the Console see?", "a": "Each computer's name, its Mirall version and operating system, which of your settings apply, and whether its backups work. Never your files, the names of your spaces or who you share with." },
           { "q": "What if we go over our seats?", "a": "Each person with an active key takes one seat, however many computers they use. Going over your plan shows on License keys; no transfer ever stops because of a license." },
           { "q": "What happens when we revoke a key?", "a": "It stops receiving configuration, frees its seat and retires its computers. Settings already applied stay applied, and anything already shared stays shared." }
         ],
