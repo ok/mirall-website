@@ -121,7 +121,7 @@ export default function Studios() {
               const f = feature(key)
               const span = size === 'wide' ? ' st-wide' : size === 'whole' ? ' st-whole' : ''
               return (
-                <Link className={`st-card st-spot${span}`} to={to} key={key} data-reveal>
+                <Link className={`st-card${span}`} to={to} key={key} data-reveal>
                   <div className="st-fcopy">
                     <span className="st-k">{f.label}</span>
                     <h3>{f.title}</h3>
@@ -141,11 +141,11 @@ export default function Studios() {
           <Head id="infra-h" statement eyebrow={t('studios.infra.eyebrow')} title={t('studios.infra.title')} line2={t('studios.infra.titleLine2')} lede={t('studios.infra.lede')} />
           <InfraDiagram label={t('studios.infra.diagramLabel')} />
           <div className="st-sees st-infra-statement">
-            <div className="st-spot" data-reveal>
+            <div data-reveal>
               <span className="st-k">{t('studios.infra.seesTitle')}</span>
               <ul>{list(t('studios.infra.sees', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}</ul>
             </div>
-            <div className="st-spot" data-reveal>
+            <div data-reveal>
               <span className="st-k">{t('studios.infra.neverTitle')}</span>
               <ul className="st-never">{list(t('studios.infra.never', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}</ul>
             </div>

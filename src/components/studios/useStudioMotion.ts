@@ -41,19 +41,8 @@ export function useStudioMotion(root: RefObject<HTMLElement | null>) {
     })
     once(items, '0px 0px -8% 0px', (n) => n.classList.add('is-in'))
 
-    // Cursor spotlight, delegated so cards need no handlers of their own.
-    const onMove = (e: PointerEvent) => {
-      const card = (e.target as Element).closest<HTMLElement>('.st-spot')
-      if (!card) return
-      const r = card.getBoundingClientRect()
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`)
-      card.style.setProperty('--my', `${e.clientY - r.top}px`)
-    }
-    el.addEventListener('pointermove', onMove)
-
     return () => {
       observers.forEach((io) => io.disconnect())
-      el.removeEventListener('pointermove', onMove)
       el.removeAttribute('data-motion')
     }
   }, [root])
