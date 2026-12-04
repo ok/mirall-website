@@ -3637,20 +3637,15 @@
         "id": "anbieter",
         "title": "Diensteanbieter · Service provider",
         "blocks": [
-          { "type": "p", "text": "**Zsapping Software**" },
-          { "type": "p", "text": "Inhaber · Owner: **Oliver Kohl**" },
-          { "type": "p", "text": "Eisenacher Straße 108" },
-          { "type": "p", "text": "10777 Berlin" },
-          { "type": "p", "text": "Deutschland · Germany" }
+          { "type": "p", "text": "**Zsapping Software**\nInhaber · Owner: **Oliver Kohl**" },
+          { "type": "p", "text": "Eisenacher Straße 108\n10777 Berlin\nDeutschland · Germany" }
         ]
       },
       {
         "id": "kontakt",
         "title": "Kontakt · Contact",
         "blocks": [
-          { "type": "p", "text": "E-Mail: **hello@mirall.app**" },
-          { "type": "p", "text": "Datenschutz · Privacy: **privacy@mirall.app**" },
-          { "type": "p", "text": "Sicherheit · Security: **security@mirall.app**" }
+          { "type": "p", "text": "E-Mail: **hello@mirall.app**\nDatenschutz · Privacy: **privacy@mirall.app**\nSicherheit · Security: **security@mirall.app**" }
         ]
       },
       {
