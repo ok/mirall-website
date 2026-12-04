@@ -11,6 +11,8 @@
   "inApp": "In Mirall {{version}}",
   "needs": "Needs Mirall {{version}}",
   "docs": "Docs",
+  "latest": "Latest changes",
+  "allChanges": "All changes",
   "released": "{{date}}",
   "newer": "Newer",
   "older": "Older",

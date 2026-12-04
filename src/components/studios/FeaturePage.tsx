@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import Seo from '../Seo'
 import StudioLayout from './StudioLayout'
 import Words from './Words'
+import StudiosNews from './StudiosNews'
 import { breadcrumbSchema } from '../../lib/schema'
 import { FEATURES, FEATURE_SHOTS, type FeatureSlug } from './featureShots'
 
@@ -188,11 +189,9 @@ export default function FeaturePage({ slug, children }: { slug: FeatureSlug; chi
               </li>
             ))}
           </ul>
+          <StudiosNews tag={slug} />
         </div>
       </section>
-
-      {/* Latest changes: this feature's entries from the Studios changelog (/studios/changelog)
-          go here, between the docs and the next feature. */}
 
       <section className={`st-band st-next-band${children ? ' st-alt' : ''}`} aria-label={c('next')}>
         <div className="st-wrap st-next">
