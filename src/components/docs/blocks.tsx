@@ -259,7 +259,8 @@ export function DocBlocks({ blocks }: { blocks: Block[] }) {
         switch (block.type) {
           case 'p':
             return (
-              <p key={i} className="text-on-surface-variant leading-relaxed mb-6 text-lg">
+              // pre-line: a "\n" in the text is a line break, for an address set as one block.
+              <p key={i} className="text-on-surface-variant leading-relaxed mb-6 text-lg whitespace-pre-line">
                 {renderInline(block.text)}
               </p>
             )
