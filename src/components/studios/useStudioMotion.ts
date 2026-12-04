@@ -59,36 +59,6 @@ export function useStudioMotion(root: RefObject<HTMLElement | null>) {
   }, [root])
 }
 
-/**
- * The pinned story: index of the step whose number has scrolled up past the middle
- * of the screen. A step takes over only then, so the picture never runs ahead of the
- * copy it belongs to.
- */
-export function useActiveStep(container: RefObject<HTMLElement | null>, onChange: (i: number) => void) {
-  useEffect(() => {
-    const el = container.current
-    if (!el) return
-    const nums = [...el.querySelectorAll('[data-step-num]')]
-    let cur = -1
-    let raf = 0
-    const pick = () => {
-      raf = 0
-      let i = 0
-      nums.forEach((n, j) => { if (n.getBoundingClientRect().top < innerHeight * 0.5) i = j })
-      if (i !== cur) { cur = i; onChange(i) }
-    }
-    const req = () => { if (!raf) raf = requestAnimationFrame(pick) }
-    addEventListener('scroll', req, { passive: true })
-    addEventListener('resize', req)
-    pick()
-    return () => {
-      removeEventListener('scroll', req)
-      removeEventListener('resize', req)
-      cancelAnimationFrame(raf)
-    }
-  }, [container, onChange])
-}
-
 /** On arrival with a hash (/studios#beta from another page), scroll to it once rendered. */
 export function useHashScroll() {
   useEffect(() => {

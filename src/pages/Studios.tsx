@@ -1,18 +1,19 @@
-import { useTranslation } from 'react-i18next'
+import type { ReactNode } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import StudioLayout from '../components/studios/StudioLayout'
 import Words from '../components/studios/Words'
-import Steps from '../components/studios/Steps'
 import InfraDiagram from '../components/studios/InfraDiagram'
 import BetaForm from '../components/studios/BetaForm'
 import FreeApp from '../components/studios/FreeApp'
-import { AuditPanel, InstancesPanel, LicensesPanel, ProfilePanel } from '../components/studios/ConsolePanels'
+import StudiosNews from '../components/studios/StudiosNews'
+import {
+  ActivityPanel, AuditPanel, BackupPanel, InstancesPanel, ProfilePanel, RelayPanel,
+} from '../components/studios/ConsolePanels'
 import { HERO } from '../components/studios/shots'
 import { breadcrumbSchema } from '../lib/schema'
 
-interface Ticks { label: string; title: string; items: string[] }
-interface Tile { title: string; text: string }
 interface Feature { label: string; title: string; text: string }
 
 const list = (value: unknown) => value as string[]
@@ -34,12 +35,22 @@ function Head({ eyebrow, title, line2, lede, id, statement = false }: {
   )
 }
 
+/**
+ * The six features, in the order the page shows them. Each tile leads to the feature's
+ * own page; `size` is how much of the three-column grid it takes.
+ */
+const FEATURES: Array<{ key: string; to: string; panel: ReactNode; size?: 'wide' | 'whole' }> = [
+  { key: 'configuration', to: '/studios/configuration', panel: <ProfilePanel />, size: 'wide' },
+  { key: 'backup', to: '/studios/backup', panel: <BackupPanel /> },
+  { key: 'activityLog', to: '/studios/activity-log', panel: <ActivityPanel /> },
+  { key: 'relay', to: '/studios/relay', panel: <RelayPanel /> },
+  { key: 'auditLog', to: '/studios/audit-log', panel: <AuditPanel /> },
+  { key: 'console', to: '/studios/console', panel: <InstancesPanel />, size: 'whole' },
+]
+
 export default function Studios() {
   const { t } = useTranslation()
-  const download = t('studios.how.download', { returnObjects: true }) as Ticks
-  const mirror = t('studios.how.mirror', { returnObjects: true }) as Ticks
-  const access = t('studios.how.access.items', { returnObjects: true }) as Tile[]
-  const feature = (key: string) => t(`studios.console.${key}`, { returnObjects: true }) as Feature
+  const feature = (key: string) => t(`studios.features.${key}`, { returnObjects: true }) as Feature
   const heroTitle = t('studios.hero.title')
 
   return (
@@ -67,7 +78,7 @@ export default function Studios() {
           <p className="st-lede st-in" style={{ '--i': 2 } as React.CSSProperties}>{t('studios.hero.lede')}</p>
           <div className="st-ctas st-in" style={{ '--i': 3 } as React.CSSProperties}>
             <a className="st-btn st-btn-primary" href="#beta">{t('studios.hero.cta')}</a>
-            <a className="st-btn st-btn-ghost" href="#how">{t('studios.hero.secondary')}</a>
+            <a className="st-btn st-btn-ghost" href="#features">{t('studios.hero.secondary')}</a>
           </div>
           <div className="st-free-slot st-in" style={{ '--i': 4 } as React.CSSProperties}>
             <FreeApp />
@@ -102,36 +113,25 @@ export default function Studios() {
         </div>
       </section>
 
-      <section className="st-band" id="how" aria-labelledby="how-h">
+      <section className="st-band" id="features" aria-labelledby="features-h">
         <div className="st-wrap">
-          <Head id="how-h" eyebrow={t('studios.how.eyebrow')} title={t('studios.how.title')} line2={t('studios.how.titleLine2')} />
-          <Steps />
-
-          <div className="st-duo">
-            {[download, mirror].map((d, i) => (
-              <article className="st-card st-spot" key={d.label} data-reveal>
-                <span className={`st-k${i ? ' st-teal' : ''}`}>{d.label}</span>
-                <h3>{d.title}</h3>
-                <ul className={`st-ticks${i ? ' st-teal' : ''}`}>
-                  {d.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          <div className="st-access">
-            <div className="st-head" style={{ marginBottom: 0 }}>
-              <span className="st-eyebrow" data-reveal>{t('studios.how.access.eyebrow')}</span>
-              <h2 data-split><Words text={t('studios.how.access.title')} /></h2>
-            </div>
-            <div className="st-tiles">
-              {access.map((a) => (
-                <div className="st-spot" key={a.title} data-reveal>
-                  <h3>{a.title}</h3>
-                  <p>{a.text}</p>
-                </div>
-              ))}
-            </div>
+          <Head id="features-h" eyebrow={t('studios.features.eyebrow')} title={t('studios.features.title')} line2={t('studios.features.titleLine2')} lede={t('studios.features.lede')} />
+          <div className="st-fgrid">
+            {FEATURES.map(({ key, to, panel, size }) => {
+              const f = feature(key)
+              const span = size === 'wide' ? ' st-wide' : size === 'whole' ? ' st-whole' : ''
+              return (
+                <Link className={`st-card st-spot${span}`} to={to} key={key} data-reveal>
+                  <div className="st-fcopy">
+                    <span className="st-k">{f.label}</span>
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                  </div>
+                  {panel}
+                  <span className="st-more">{t('studios.features.more')}<span className="sr-only">: {f.label}</span></span>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -140,54 +140,35 @@ export default function Studios() {
         <div className="st-wrap">
           <Head id="infra-h" statement eyebrow={t('studios.infra.eyebrow')} title={t('studios.infra.title')} line2={t('studios.infra.titleLine2')} lede={t('studios.infra.lede')} />
           <InfraDiagram label={t('studios.infra.diagramLabel')} />
-          <div className="st-relay">
-            <div className="st-relay-copy" data-reveal>
-              <span className="st-eyebrow">{t('studios.infra.relay.eyebrow')}</span>
-              <h3>{t('studios.infra.relay.title')}</h3>
-              <p>{t('studios.infra.relay.text')}</p>
-              <Link className="st-btn st-btn-ghost" to="/studios/relay">{t('studios.infra.relay.cta')} →</Link>
-            </div>
-            <ul className="st-ticks" data-reveal>
-              {list(t('studios.infra.relay.items', { returnObjects: true })).map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="st-band" id="console" aria-labelledby="console-h">
-        <div className="st-wrap">
-          <Head id="console-h" eyebrow={t('studios.console.eyebrow')} title={t('studios.console.title')} line2={t('studios.console.titleLine2')} lede={t('studios.console.lede')} />
-          <div className="st-cgrid">
-            {([
-              ['licenses', <LicensesPanel />, false],
-              ['profiles', <ProfilePanel />, false],
-              ['instances', <InstancesPanel />, true],
-              ['audit', <AuditPanel />, true],
-            ] as const).map(([key, panel, wide]) => {
-              const f = feature(key)
-              return (
-                <article className={`st-card st-spot${wide ? ' st-wide' : ''}`} key={key} data-reveal>
-                  <span className="st-k">{f.label}</span>
-                  <h3>{f.title}</h3>
-                  <p>{f.text}</p>
-                  {panel}
-                </article>
-              )
-            })}
-          </div>
-          <div className="st-sees">
+          <div className="st-sees st-infra-statement">
             <div className="st-spot" data-reveal>
-              <span className="st-k">{t('studios.console.seesTitle')}</span>
-              <ul>{list(t('studios.console.sees', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}</ul>
+              <span className="st-k">{t('studios.infra.seesTitle')}</span>
+              <ul>{list(t('studios.infra.sees', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}</ul>
             </div>
             <div className="st-spot" data-reveal>
-              <span className="st-k">{t('studios.console.neverTitle')}</span>
-              <ul className="st-never">{list(t('studios.console.never', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}</ul>
+              <span className="st-k">{t('studios.infra.neverTitle')}</span>
+              <ul className="st-never">{list(t('studios.infra.never', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}</ul>
             </div>
           </div>
           <ul className="st-assure" data-reveal>
-            {list(t('studios.console.assure', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}
+            {list(t('studios.infra.assure', { returnObjects: true })).map((s) => <li key={s}>{s}</li>)}
           </ul>
+          <p className="st-app-line" data-reveal>
+            <Trans
+              i18nKey="studios.infra.app"
+              components={{
+                space: <Link to="/docs/guides/create-a-space" />,
+                invite: <Link to="/docs/guides/invite-people" />,
+                mirror: <Link to="/docs/guides/mirror-a-folder-to-disk" />,
+              }}
+            />
+          </p>
+        </div>
+      </section>
+
+      <section className="st-band" id="whats-new" aria-label={t('studios.nav.whatsNew')}>
+        <div className="st-wrap">
+          <StudiosNews />
         </div>
       </section>
 
