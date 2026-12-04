@@ -576,7 +576,10 @@ It is kept apart so either set can be updated and published on its own:
 The source of truth is the console repo at its newest `v*` tag (`/Users/oliver/Code/mirall/mirall-console`),
 not `main`. Screenshots come from the rig's console target (`node scripts/console-capture.mjs`, then
 `node scripts/process-console-shots.mjs`; its `docs/console-rig.md` has the procedure), plus the app
-rig's `04-managed` scene for the screens on a managed computer. Close-ups of dialogs and drawers
+rig's `04-managed` scene for the screens on a managed computer and its `05-studios` scene for the
+`/studios` hero (`src/assets/studios/hero-space-*.webp`, also the homepage's Studios band). Those
+app shots are re-shot with every app release, like the docs set; `check-docs.mjs` fails on one older
+than the app docs' own. Close-ups of dialogs and drawers
 keep their 2x capture size: `DocImage` shows every image at no more than half its width, and
 `studios-images.ts` gives a close-up its own two widths and `sizes`.
 
