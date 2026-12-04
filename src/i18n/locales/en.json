@@ -273,24 +273,30 @@
     "close": "Close"
   },
   "footer": {
-    "tagline": "Secure data transfer for teams. No cloud, no accounts, no compromises.",
+    "tagline": "Files go straight from one computer to another, with no cloud in between.",
     "trademark": "Mirall is a registered trademark of Oliver Kohl.",
-    "product": {
-      "title": "Product",
+    "app": {
+      "title": "Mirall",
       "features": "Features",
-      "security": "Security",
       "download": "Download",
-      "changelog": "Changelog"
+      "changelog": "Changelog",
+      "docs": "Documentation"
+    },
+    "studios": {
+      "title": "Mirall for Studios",
+      "overview": "Overview",
+      "whatsNew": "What's new",
+      "docs": "Documentation",
+      "beta": "Request beta access"
     },
     "resources": {
       "title": "Resources",
-      "docs": "Documentation",
       "support": "Support",
       "contact": "Contact",
       "security": "Security"
     },
     "legal": {
-      "title": "Legal",
+      "label": "Legal",
       "impressum": "Impressum",
       "privacy": "Privacy Policy"
     }
