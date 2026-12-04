@@ -91,7 +91,8 @@
 .st-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 400 12.5px/1.4 var(--st-mono); color: var(--st-muted); letter-spacing: .02em; margin: 8px 0 0; padding: 0; list-style: none; }
 .st-facts li::before { content: "■ "; color: var(--st-dot); font-size: 9px; vertical-align: 2px; }
 .st-hero-shot { position: relative; z-index: 1; margin-top: clamp(48px, 7vw, 88px); }
-.st-hero-shot img { display: block; width: 100%; height: auto; border-radius: 12px;
+/* the capture carries the window's own corners in its alpha: no radius, or it clips them */
+.st-hero-shot img { display: block; width: 100%; height: auto;
   filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .55)) drop-shadow(0 0 60px rgba(253, 156, 66, .10)); }
 /* the free app: the hero's second path. The one cream surface on the dark page, so
    someone who isn't choosing for a studio spots it without reading for it. */
@@ -288,9 +289,11 @@
 .st-pair figure { margin: 0; display: grid; gap: 12px; align-content: start; }
 .st-pair figcaption { font: 400 12.5px/1.5 var(--st-mono); color: var(--st-muted); }
 .st-pair figcaption b { font-weight: 500; color: var(--st-dot); letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
-.st-shot { border-radius: 18px; overflow: hidden; background: #f7f5f2; box-shadow: inset 0 0 0 1px var(--st-hair); }
-.st-shot img { display: block; width: 100%; height: auto; }
-.st-shot.st-none { aspect-ratio: 1344 / 1165; background: var(--st-ink-2); display: grid; place-items: center; padding: clamp(24px, 5vw, 56px); }
+/* Captures carry the window's own corners in their alpha (see the docs playbook on screenshots), so no
+   radius or fill here; the shadow follows the alpha, as the docs' does. */
+.st-shot img { display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3)) drop-shadow(0 8px 16px rgba(0, 0, 0, .35)); }
+.st-shot.st-none { border-radius: 6px; box-shadow: inset 0 0 0 1px var(--st-hair); aspect-ratio: 1344 / 1165; background: var(--st-ink-2); display: grid; place-items: center; padding: clamp(24px, 5vw, 56px); }
 .st-shot.st-none p { margin: 0; max-width: 34ch; font-size: 16px; color: var(--st-muted); text-align: center; }
 @media (max-width: 760px) {
   .st-pair { grid-template-columns: minmax(0, 1fr); }

@@ -165,7 +165,6 @@ export default function FeaturePage({ slug, children }: { slug: FeatureSlug; chi
       <section className={`st-band${children ? '' : ' st-alt'}`} aria-labelledby={`${slug}-faq-h`}>
         <div className="st-wrap st-qa">
           <div>
-            <span className="st-eyebrow" data-reveal>{c('faq')}</span>
             <h2 id={`${slug}-faq-h`} className="st-qa-h" data-split><Words text={c('faqTitle')} /></h2>
           </div>
           <div className="st-faq" data-reveal>
