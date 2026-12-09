@@ -115,7 +115,7 @@ export default function Navbar({ tone = 'light', items, cta, menuExtras }: Navba
   const links = (linkClass: string) =>
     items ? items.map((item) => <NavLink key={item.to} item={item} className={linkClass} />) : siteLinks(linkClass)
 
-  const ctaClass = `${c.cta} px-6 py-2.5 rounded-lg font-bold text-sm hover:scale-105 transition-transform`
+  const ctaClass = `${c.cta} px-6 py-2.5 rounded-[12px] font-bold text-sm hover:scale-105 transition-transform`
   const ctaLabel = cta && (
     cta.shortLabel ? (
       <>
