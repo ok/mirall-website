@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next'
 import type { NavItem } from '../Navbar'
 import type { NavEntry } from './DocsLayout'
+import { CONSOLE_SIGN_IN_URL } from '../../lib/links'
 
 // The Mirall for Studios docs' sidebar and header. Its copy lives in studios-docs.en.json, under
 // `studiosDocs`, beside the app docs rather than in them.
@@ -17,7 +18,7 @@ export const STUDIOS_DOCS_NAV: NavEntry[] = [
 ]
 
 /** The header the studios pages show, so the docs read as part of them. */
-export function studiosDocsHeader(t: TFunction): { items: NavItem[]; cta: { label: string; shortLabel: string; to: string } } {
+export function studiosDocsHeader(t: TFunction): { items: NavItem[]; cta: { label: string; to: string } } {
   return {
     items: [
       { label: t('studios.nav.features'), to: '/studios#features' },
@@ -25,7 +26,7 @@ export function studiosDocsHeader(t: TFunction): { items: NavItem[]; cta: { labe
       { label: t('studios.nav.whatsNew'), to: '/studios/changelog' },
       { label: t('studios.nav.docs'), to: STUDIOS_DOCS },
     ],
-    cta: { label: t('studios.nav.cta'), shortLabel: t('studios.nav.ctaShort'), to: '/studios#beta' },
+    cta: { label: t('studios.nav.cta'), to: CONSOLE_SIGN_IN_URL },
   }
 }
 

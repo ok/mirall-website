@@ -13,6 +13,7 @@ import {
 } from '../components/studios/ConsolePanels'
 import { HERO } from '../components/studios/shots'
 import { breadcrumbSchema } from '../lib/schema'
+import { CONSOLE_SIGN_IN_URL } from '../lib/links'
 
 interface Feature { label: string; title: string; text: string }
 
@@ -80,13 +81,16 @@ export default function Studios() {
             <a className="st-btn st-btn-primary" href="#beta">{t('studios.hero.cta')}</a>
             <a className="st-btn st-btn-ghost" href="#features">{t('studios.hero.secondary')}</a>
           </div>
-          <div className="st-free-slot st-in" style={{ '--i': 4 } as React.CSSProperties}>
+          <p className="st-signin st-in" style={{ '--i': 4 } as React.CSSProperties}>
+            {t('studios.hero.signIn.text')} <a href={CONSOLE_SIGN_IN_URL}>{t('studios.hero.signIn.link')}</a>
+          </p>
+          <div className="st-free-slot st-in" style={{ '--i': 5 } as React.CSSProperties}>
             <FreeApp />
           </div>
-          <ul className="st-facts st-in" style={{ '--i': 5 } as React.CSSProperties}>
+          <ul className="st-facts st-in" style={{ '--i': 6 } as React.CSSProperties}>
             {list(t('studios.hero.facts', { returnObjects: true })).map((f) => <li key={f}>{f}</li>)}
           </ul>
-          <div className="st-hero-shot st-in" style={{ '--i': 6 } as React.CSSProperties}>
+          <div className="st-hero-shot st-in" style={{ '--i': 7 } as React.CSSProperties}>
             <picture>
               <source media="(max-width: 1024px)" srcSet={HERO.small} sizes="calc(100vw - 32px)" width={1080} height={675} />
               <img
