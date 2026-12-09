@@ -4,6 +4,7 @@ import BrandLogo from './BrandLogo'
 import BetaChip from './BetaChip'
 import Newsletter from './Newsletter'
 import SocialLinks from './SocialLinks'
+import { CONSOLE_SIGN_IN_URL } from '../lib/links'
 
 /** A link to a section of a page: scrolls if that page is open, otherwise opens it there. */
 function HashLink({ to, className, children }: { to: string; className: string; children: React.ReactNode }) {
@@ -68,6 +69,7 @@ export default function Footer({ tone = 'light', newsletter = true }: { tone?: '
             <li><Link className={`${c.link} transition-all`} to="/studios/changelog">{t('footer.studios.whatsNew')}</Link></li>
             <li><Link className={`${c.link} transition-all`} to="/studios/documentation">{t('footer.studios.docs')}</Link></li>
             <li><HashLink className={`${c.link} transition-all`} to="/studios#beta">{t('footer.studios.beta')}</HashLink></li>
+            <li><a className={`${c.link} transition-all`} href={CONSOLE_SIGN_IN_URL}>{t('footer.studios.signIn')}</a></li>
           </ul>
         </div>
         <div>

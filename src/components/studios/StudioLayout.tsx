@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import Navbar from '../Navbar'
 import Footer from '../Footer'
 import { useHashScroll, useStudioMotion } from './useStudioMotion'
+import { CONSOLE_SIGN_IN_URL } from '../../lib/links'
 
 /**
  * The shell both studios pages share: the site's own header and footer in their
@@ -28,7 +29,7 @@ export default function StudioLayout({ children, subpage = false }: { children: 
           { label: t('studios.nav.whatsNew'), to: '/studios/changelog' },
           { label: t('studios.nav.docs'), to: '/studios/documentation' },
         ]}
-        cta={{ label: t('studios.nav.cta'), shortLabel: t('studios.nav.ctaShort'), to: `${base}#beta` }}
+        cta={{ label: t('studios.nav.cta'), to: CONSOLE_SIGN_IN_URL }}
         menuExtras={[
           { label: t('studios.nav.freeApp'), to: '/download' },
           { label: t('studios.nav.home'), to: '/' },

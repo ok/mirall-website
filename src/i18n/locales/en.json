@@ -7,6 +7,7 @@
     "download": "Download",
     "studios": "Studios",
     "beta": "Beta",
+    "consoleSignIn": "Sign in to Mirall Console",
     "githubAria": "Mirall on GitHub",
     "youtubeAria": "Mirall on YouTube",
     "instagramAria": "Mirall on Instagram",
@@ -287,7 +288,8 @@
       "overview": "Overview",
       "whatsNew": "What's new",
       "docs": "Documentation",
-      "beta": "Request beta access"
+      "beta": "Request beta access",
+      "signIn": "Sign in to Mirall Console"
     },
     "resources": {
       "title": "Resources",
@@ -423,8 +425,7 @@
       "infrastructure": "Infrastructure",
       "whatsNew": "What's new",
       "docs": "Docs",
-      "cta": "Request beta access",
-      "ctaShort": "Request access",
+      "cta": "Sign in",
       "freeApp": "Free desktop app",
       "home": "Mirall home"
     },
@@ -436,6 +437,10 @@
       "lede": "Mirall sends plates, renders and masters straight from the computer that has them to the computers that need them, with no cloud upload and no transfer service in between. The Mirall Console sets the relay, the backup folder and the activity log on every install.",
       "cta": "Request beta access",
       "secondary": "See the features",
+      "signIn": {
+        "text": "Already have access?",
+        "link": "Sign in to Mirall Console"
+      },
       "free": {
         "title": "Working on your own?",
         "link": "Get the free desktop app"
