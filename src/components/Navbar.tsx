@@ -5,6 +5,7 @@ import { List, X } from '@phosphor-icons/react'
 import BrandLogo from './BrandLogo'
 import BetaChip from './BetaChip'
 import SocialLinks from './SocialLinks'
+import { CONSOLE_SIGN_IN_URL } from '../lib/links'
 
 function HashLink({ to, className, children }: { to: string; className: string; children: React.ReactNode }) {
   const navigate = useNavigate()
@@ -26,7 +27,7 @@ function HashLink({ to, className, children }: { to: string; className: string; 
 
 export interface NavItem {
   label: string
-  /** `#id` for a section of this page, `/path#id` for another page's section, or a route. */
+  /** `#id` for a section of this page, `/path#id` for another page's section, a route, or an address on another site. */
   to: string
 }
 
@@ -36,7 +37,10 @@ interface NavbarProps {
   /** Replaces the site links. The studios pages list their own sections. */
   items?: NavItem[]
   cta?: { label: string; shortLabel?: string; to: string }
-  /** Extra links for the mobile menu only, set apart below `items`: the way back to the rest of the site. */
+  /**
+   * Extra links for the mobile menu only, set apart below `items`: the way back to the rest of the site.
+   * The site's own menu, the one without `items`, has the Console sign-in there.
+   */
   menuExtras?: NavItem[]
 }
 
@@ -61,8 +65,10 @@ const TONES = {
   },
 }
 
+const isExternal = (to: string) => /^https?:/.test(to)
+
 function NavLink({ item, className }: { item: NavItem; className: string }) {
-  if (item.to.startsWith('#')) return <a className={className} href={item.to}>{item.label}</a>
+  if (item.to.startsWith('#') || isExternal(item.to)) return <a className={className} href={item.to}>{item.label}</a>
   return <Link className={className} to={item.to}>{item.label}</Link>
 }
 
@@ -105,6 +111,7 @@ export default function Navbar({ tone = 'light', items, cta, menuExtras }: Navba
       </Link>
     </>
   )
+  const extras = menuExtras ?? (items ? undefined : [{ label: t('nav.consoleSignIn'), to: CONSOLE_SIGN_IN_URL }])
   const links = (linkClass: string) =>
     items ? items.map((item) => <NavLink key={item.to} item={item} className={linkClass} />) : siteLinks(linkClass)
 
@@ -130,11 +137,11 @@ export default function Navbar({ tone = 'light', items, cta, menuExtras }: Navba
           </div>
         </div>
         <div className="flex items-center gap-3">
-          {/* Muted and icon-only: Download is the page's one call to action, and a
+          {/* Muted and icon-only: the button is the page's one call to action, and a
               second high-contrast control beside it would compete with it. */}
           <SocialLinks className="hidden lg:flex items-center gap-1" tone={tone} />
           {cta ? (
-            cta.to.startsWith('#') ? (
+            cta.to.startsWith('#') || isExternal(cta.to) ? (
               <a href={cta.to} className={ctaClass}>{ctaLabel}</a>
             ) : (
               <Link to={cta.to} className={ctaClass}>{ctaLabel}</Link>
@@ -164,9 +171,9 @@ export default function Navbar({ tone = 'light', items, cta, menuExtras }: Navba
         >
           <div className="flex flex-col px-8 py-2 font-body font-semibold text-base">
             {links(`py-3 ${c.mobileLink} transition-colors`)}
-            {menuExtras && (
+            {extras && (
               <div className={`mt-2 pt-2 border-t ${c.divider} flex flex-col`}>
-                {menuExtras.map((item) => <NavLink key={item.to} item={item} className={`py-3 ${c.extra} transition-colors`} />)}
+                {extras.map((item) => <NavLink key={item.to} item={item} className={`py-3 ${c.extra} transition-colors`} />)}
               </div>
             )}
           </div>
