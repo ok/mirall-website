@@ -47,12 +47,14 @@ src/
 └── i18n/                 # i18next config and locale JSON
 public/                   # static assets served at /
 vercel.json               # redirects (download URLs) + SPA rewrite
+middleware.ts             # /studios/changelog/console/<version> → that release's entry
 ```
 
 ## Routing
 
 - Client-side routing via React Router. All unmatched paths are rewritten to `/index.html` by `vercel.json` so deep links work.
 - **Download redirects** are defined in `vercel.json` as 302s pointing at R2-hosted binaries. When you add a new platform, add a matching `redirects` entry.
+- **Console version addresses.** `/studios/changelog/console/<version>` redirects (302) to the Studios changelog entry whose `console` field is that version, and to `/studios/changelog` for any other version. `middleware.ts` reads the map from `src/i18n/locales/studios-changelog.en.json`, so there is no list to keep; the build and the post-deploy gate check each one.
 
 ## Deployment
 

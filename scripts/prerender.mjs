@@ -72,7 +72,8 @@ function stripShellMeta(html) {
 }
 
 const shell = stripShellMeta(await readFile(join(dist, 'index.html'), 'utf8'))
-const { render, renderWithCopy, routeCopy, pages, paths, notFoundPath, feed, studiosFeed } = await import(
+const { render, renderWithCopy, routeCopy, pages, paths, notFoundPath, feed, studiosFeed, studiosConsoleRedirects, studiosConsoleTarget } =
+  await import(
   join(root, 'dist-ssr', 'entry-server.js'),
 )
 const failures = []
@@ -162,6 +163,7 @@ await checkLinks(bodies)
 }
 
 await writeSitemap(contentHashes)
+await checkConsoleRedirects()
 // The manifest is a build input for this script, not something to publish.
 await rm(join(dist, '.vite'), { recursive: true, force: true })
 
@@ -170,6 +172,38 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(`\nprerendered ${paths.length} routes, ${distinct.size} distinct titles`)
+
+/**
+ * /studios/changelog/console/<version> redirects to the entry that carries that Console
+ * release (middleware.ts). The Console's help page links to these addresses, so each must
+ * arrive at a page this build wrote, a version without an entry must fall back to the
+ * changelog, and none of them may be listed as a page: not in the sitemap, not in the feed.
+ */
+async function checkConsoleRedirects() {
+  const prefix = '/studios/changelog/console'
+  const expect = (path, want) => {
+    const got = studiosConsoleTarget(path)
+    if (got !== want) failures.push(`${path}: redirects to ${got}, expected ${want}`)
+  }
+  for (const [version, target] of Object.entries(studiosConsoleRedirects)) {
+    expect(`${prefix}/${version}`, target)
+    if (!bodies.has(target)) failures.push(`${prefix}/${version}: redirects to ${target}, which is not a page`)
+  }
+  expect(`${prefix}/0.4.0`, '/studios/changelog/2026-11-20')
+  for (const none of ['/9.9.9', '/v0.4.0', '/0.4.0/extra', '/constructor', '/%zz', '/', '']) {
+    expect(`${prefix}${none}`, '/studios/changelog')
+  }
+  if (!bodies.has('/studios/changelog')) failures.push('/studios/changelog: the fallback for a Console version is not a page')
+
+  for (const path of paths) if (path.startsWith(prefix)) failures.push(`${path}: a redirect address was prerendered as a page`)
+  for (const [file, text] of [
+    ['sitemap.xml', await readFile(join(dist, 'sitemap.xml'), 'utf8')],
+    ['studios/changelog/feed.xml', studiosFeed],
+  ]) {
+    if (text.includes(prefix)) failures.push(`${file}: lists a ${prefix} redirect address`)
+  }
+  console.log(`  ${Object.keys(studiosConsoleRedirects).length} Console versions redirect to their entries`)
+}
 
 /**
  * What a reader sees: the title, the description and the main content's text. Markup, class
