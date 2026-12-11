@@ -8,7 +8,7 @@ import { notFoundRoute, routes } from './routes'
 import { AppRoutes } from './App'
 import { articlePaths } from './components/docs/docSets'
 import { changelogFeed, releasePaths } from './lib/changelog'
-import { entryPaths, studiosFeed as studiosFeedOf } from './lib/studiosChangelog'
+import { consoleRedirects, consoleRedirectTarget, entriesOf, entryPaths, studiosFeed as studiosFeedOf } from './lib/studiosChangelog'
 
 /**
  * Deliberately does not import `./i18n` — that module installs
@@ -61,6 +61,12 @@ export const feed = changelogFeed(copy)
 
 /** The Studios changelog as an Atom feed; the prerender writes it to dist/studios/changelog/feed.xml. */
 export const studiosFeed = studiosFeedOf(copy)
+
+/** Console version → entry page, as middleware.ts redirects them; the prerender checks each one arrives. */
+export const studiosConsoleRedirects = consoleRedirects(entriesOf(copy))
+
+/** Where middleware.ts sends a path under /studios/changelog/console. */
+export const studiosConsoleTarget = (pathname: string) => consoleRedirectTarget(pathname, entriesOf(copy))
 
 export const paths = pages.map((p) => p.path)
 
