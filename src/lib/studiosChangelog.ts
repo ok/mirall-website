@@ -46,6 +46,39 @@ export function entryPaths(copy: Record<string, unknown>): string[] {
   return entriesOf(copy).map((e) => entryPath(e.id))
 }
 
+/**
+ * One address per Console release: /studios/changelog/console/<version>, with the version as
+ * the entry's `console` field has it ("0.4.0", no "v"). The Console's help page links there
+ * and cannot know which entry carries its release, so the address redirects to it
+ * (middleware.ts). Not pages: they are in neither the sitemap nor the feed.
+ */
+export const STUDIOS_CONSOLE_PREFIX = `${STUDIOS_CHANGELOG_PATH}/console`
+
+type ConsoleEntry = Pick<StudiosEntry, 'id' | 'console'>
+
+/** Console version → its entry's page. Where two entries name one version, the newer has it. */
+export function consoleRedirects(entries: ConsoleEntry[]): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const e of entries) if (e.console && !(e.console in out)) out[e.console] = entryPath(e.id)
+  return out
+}
+
+/**
+ * Where a path under STUDIOS_CONSOLE_PREFIX leads: the entry for that Console version, or the
+ * changelog itself for a version with no entry (yet), so the link is never dead.
+ */
+export function consoleRedirectTarget(pathname: string, entries: ConsoleEntry[]): string {
+  const rest = pathname.slice(STUDIOS_CONSOLE_PREFIX.length).replace(/^\/|\/$/g, '')
+  let version = rest
+  try {
+    version = decodeURIComponent(rest)
+  } catch {
+    // A malformed escape is no version.
+  }
+  const redirects = consoleRedirects(entries)
+  return Object.hasOwn(redirects, version) ? redirects[version] : STUDIOS_CHANGELOG_PATH
+}
+
 /** The entries with an item tagged `tag`, newest first. */
 export const entriesFor = (entries: StudiosEntry[], tag?: string) =>
   tag ? entries.filter((e) => e.items.some((i) => i.tags.includes(tag as StudiosTag))) : entries

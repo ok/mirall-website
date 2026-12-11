@@ -35,7 +35,7 @@ fail=0
 # than it checked — the same defect this gate exists to catch elsewhere. Count
 # skips and name them in the verdict.
 skipped=0
-TOTAL_CHECKS=9   # 1, 2, 3, 3b, 3c, 3d, 4, 5, 5b
+TOTAL_CHECKS=10  # 1, 2, 3, 3b, 3c, 3d, 4, 5, 5b, 6
 
 # Check 5 is the one check that CANNOT pass against a local build: the download
 # redirects live in vercel.json, which a plain static server (npx serve, python
@@ -321,6 +321,46 @@ for p in /download /preview; do
   fi
 done
 
+# ---------------------------------------------------------------------------
+begin "6" "each Console version's address lands on its changelog entry"
+# The Console's help page links to /studios/changelog/console/<version>. The
+# redirect is middleware.ts, generated from the changelog's entries, so the
+# expectations are read from the same file: every entry with a "console" field,
+# plus one version no entry has, which must land on the changelog rather than a
+# 404. Temporary on purpose (a version may get its entry later), so a 301/308
+# fails. Each target is then fetched: a redirect to a page that is not there is
+# still a dead link.
+if [ "$LOCAL" = "1" ]; then
+  skipped=$((skipped + 1)); markskip
+  say "  SKIP  MIRALL_GATE_LOCAL=1 — the redirect is Vercel middleware, which a"
+  say "        static server never runs. Re-run without it against a real deploy."
+else
+  here="$(cd "$(dirname "$0")" && pwd)"
+  pairs=$(python3 - "$here/../src/i18n/locales/studios-changelog.en.json" <<'PY'
+import json,sys
+seen=set()
+for e in json.load(open(sys.argv[1],encoding='utf-8'))['entries']:
+    v=e.get('console')
+    if v and v not in seen:
+        seen.add(v); print(v, '/studios/changelog/'+e['id'])
+print('9.9.9', '/studios/changelog')
+PY
+)
+  [ -n "$pairs" ] || bad "no Console versions read from studios-changelog.en.json"
+  while read -r version want; do
+    [ -n "$version" ] || continue
+    p="/studios/changelog/console/$version"
+    read -r code loc < <(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$BASE$p")
+    case "$code" in
+      302|307) ;;
+      *) bad "$p -> $code (want a temporary redirect, 302 or 307)"; continue ;;
+    esac
+    if [ "$loc" != "$BASE$want" ]; then bad "$p -> $code -> ${loc:-nowhere} (want $want)"; continue; fi
+    tcode=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$loc")
+    if [ "$tcode" = "200" ]; then good "$p -> $code -> $want ($tcode)"; else bad "$p -> $code -> $want, which returned $tcode"; fi
+  done <<< "$pairs"
+fi
+
 flush_check
 say ""
 ran=$((TOTAL_CHECKS - skipped))
@@ -329,7 +369,7 @@ if [ "$fail" -eq 0 ]; then
     say "PASS — $ran/$TOTAL_CHECKS checks green, none skipped"
   else
     say "PASS (INCOMPLETE) — $ran/$TOTAL_CHECKS checks green, $skipped skipped."
-    say "  Not a full pass: check 5 (download links) was not evaluated. Re-run"
+    say "  Not a full pass: checks 5 and 6 (redirects) were not evaluated. Re-run"
     say "  without MIRALL_GATE_LOCAL against a real deploy to complete the gate."
     if [ "$STRICT" = "1" ]; then
       say "  MIRALL_GATE_STRICT=1 — an incomplete run is a failed run. Exiting 1."
