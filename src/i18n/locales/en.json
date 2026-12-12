@@ -111,7 +111,7 @@
       },
       {
         "question": "Are there file size limits?",
-        "answer": "No. Mirall is built for the files that break everything else — hundreds of gigabytes, or a single file into the terabytes, transfer like any other. Content is streamed in chunks rather than uploaded as a whole, there are no size caps, and there's no per-GB bill. Speed depends on your network and the sender's upload bandwidth. File count is a different matter: a space holds up to 100 individual files, and a shared folder up to 5,000."
+        "answer": "No. Mirall is built for the files that break everything else — hundreds of gigabytes, or a single file into the terabytes, transfer like any other. Content is streamed in chunks rather than uploaded as a whole, there are no size caps, and there's no per-GB bill. Speed depends on your network and the sender's upload bandwidth. File count is a different matter: a space holds up to 100 individual files, and a shared folder up to 50,000."
       },
       {
         "question": "What happens if a large transfer is interrupted?",
@@ -1167,9 +1167,9 @@
               "blocks": [
                 { "type": "p", "text": "A banner appears at the top of the space reading **“<name> wants to join”**, with **Approve** and **Deny** beside it. Approving hands them the key to the space's contents; denying turns them away." },
                 { "type": "p", "text": "When several people are waiting, the banner collapses into a stack of avatars and a count — **“3 people want to join”** — with a **Review** button. That opens **Requests to Join**, where you can tick individuals and **Approve selected**, take everyone at once with **Approve all**, or deny someone from their row." },
-                { "type": "p", "text": "Requests reach you in four places: the banner inside the space, a notice in the app with a **Review** button that takes you there, a **“1 waiting”** pill on that space's tile in the Shared Spaces overview, and a desktop notification — **<name> wants to join <space>** — that reaches you even while Mirall runs in the background. The desktop notification closes by itself once any member settles the request. **Join requests** in **Settings → Notifications** turns it off." },
+                { "type": "p", "text": "Requests reach you in four places: the banner inside the space, a notice in the app with a **Review** button that takes you there, a **“1 waiting”** pill on that space's tile in the Shared Spaces overview, and a desktop notification — **<name> wants to join <space>** — that reaches you even while Mirall runs in the background. The desktop notification closes by itself once any member settles the request. **Members and join requests** in **Settings → Notifications** turns it off." },
                 { "type": "p", "text": "The notice for a request stays up until you close it or the request is settled — newer notices don't push it off the screen." },
-                { "type": "note", "text": "A request only needs handling once. As soon as any member approves or denies someone, the banner clears for everyone else in the space. An approval can't be taken back: if you deny someone another member has already let in, Mirall tells you **<name> has already been approved** and they keep their access." }
+                { "type": "note", "text": "A request only needs handling once. As soon as any member approves or denies someone, the banner clears for everyone else in the space. A deny doesn't undo an approval: if you deny someone another member has already let in, Mirall tells you **<name> has already been approved** and they keep their access. To take someone out of a space afterwards, an owner [removes them](/docs/guides/remove-a-member)." }
               ],
               "image": { "src": "/docs-approval-review.webp", "alt": "Mirall's “Requests to Join” dialog listing people waiting to join, with Approve selected and Approve all buttons", "width": 1344, "height": 1165 },
               "related": [
@@ -1198,6 +1198,46 @@
               ]
             },
             {
+              "id": "make-someone-an-owner",
+              "title": "Make someone an owner, or step down",
+              "intro": "Whoever creates a space owns it. An owner can make other members owners, remove a member, and let a removed member back in. A space can have several owners.",
+              "blocks": [
+                { "type": "steps", "items": [
+                  { "text": "Open the space and click **Show all** in the **Members** panel. An owner's row reads **Owner** in front of their status: **Owner · Online**. Only owners have a menu on each row." },
+                  { "text": "Open the menu on the member's row and choose **Make owner**. It takes effect at once, and Mirall confirms it: **Chris Wheley is now an owner of “Project Fairlight”.**" }
+                ] },
+                { "type": "image", "src": "/docs-member-actions.webp", "alt": "The Members panel of a Mirall space, expanded to the full list, with the menu on a member's row open and offering Make owner and Remove from space", "width": 1344, "height": 1165 },
+                { "type": "p", "text": "To take the role back, choose **Make member** from the same menu. To give up your own, open the menu on your own row, choose **Step down as owner** and confirm with **Step Down**. You stay a member of the space, and only another owner can make you an owner again." },
+                { "type": "p", "text": "The person whose role changed, and the space's other owners, get a notice that names who did it: **Michael made you an owner of “Project Fairlight”.** It also arrives as a desktop notification, **Role changed**, and it is shown the next time Mirall starts when the change was made while it was closed. **Members and join requests** in **Settings → Notifications** turns the desktop notification off." },
+                { "type": "note", "text": "An item you can't use stays in the menu and says why. A space always keeps an owner, so while you are the only one, **Step down as owner** reads **A space needs an owner. Make someone else an owner first.** And you can't change the role of the person who created the space, or of someone who was an owner before you." }
+              ],
+              "related": [
+                { "label": "Remove someone from a space", "to": "/docs/guides/remove-a-member" },
+                { "label": "Membership & approval", "to": "/docs/explanation/membership-approval" }
+              ]
+            },
+            {
+              "id": "remove-a-member",
+              "title": "Remove someone from a space",
+              "intro": "An owner can remove a member from a space. The person gets nothing new from it, and only an owner can let them back in.",
+              "blocks": [
+                { "type": "steps", "items": [
+                  { "text": "Open the space and click **Show all** in the **Members** panel." },
+                  { "text": "Open the menu on the person's row and choose **Remove from space…**." },
+                  { "text": "Read **Remove “Chris Wheley”?** and click **Remove**. Mirall confirms it: **Chris Wheley was removed from “Project Fairlight”.**" }
+                ] },
+                { "type": "image", "src": "/docs-remove-member.webp", "alt": "Mirall's dialog for removing a member from a space, saying what the person no longer gets and, under What removing does not do, that they keep the files already on their computer", "width": 1344, "height": 1165 },
+                { "type": "p", "text": "The person is told. A notice and a desktop notification read **You were removed from “Project Fairlight”.** Mirall stops syncing the space on their computer, and the space stays in their list, marked **Removed**, until they have opened it once. Opening it names the owner who removed them." },
+                { "type": "note", "text": "Removing someone doesn't reach onto their computer: they keep the files they already downloaded. And if some members use an older version of Mirall, the dialog says how many. Until those members update, they still see the person as a member, and the person could still download what they share." },
+                { "type": "subheading", "text": "Let someone back in" },
+                { "type": "p", "text": "A removed person can ask to join again with an invite link, but no link lets them in by itself, not even one set to auto-approve. Their request is shown to the space's owners only, with **Removed by Michael. Approving lets them back in.** under it. **Approve** makes them a member again." }
+              ],
+              "related": [
+                { "label": "Make someone an owner, or step down", "to": "/docs/guides/make-someone-an-owner" },
+                { "label": "Membership & approval", "to": "/docs/explanation/membership-approval" }
+              ]
+            },
+            {
               "id": "favorite-a-space",
               "title": "Favorite a space",
               "description": "Pin a space as a favorite to filter the Shared Spaces list, and open your first nine favorites from anywhere with Cmd/Ctrl + 1 to 9.",
@@ -1213,7 +1253,8 @@
               "description": "Leave a Mirall space, or withdraw a request to join one. Files you've downloaded and folders you mirror stay on your device.",
               "blocks": [
                 { "type": "p", "text": "Open the space, open the **More** menu, and choose **Leave Space**. Mirall cancels any in-flight transfers and drops the space's records from your device. Files you've already downloaded, and any folder you were mirroring, stay where they are — they're yours." },
-                { "type": "p", "text": "If you're waiting to be approved rather than already a member, the same button reads **Cancel request** and simply withdraws your request." }
+                { "type": "p", "text": "If you're waiting to be approved rather than already a member, the same button reads **Cancel request** and simply withdraws your request." },
+                { "type": "note", "text": "A space keeps an owner for as long as it has other members. While you are its only owner, **Leave Space** is unavailable and reads **You are the only owner. Make someone else an owner first.** [Make someone an owner](/docs/guides/make-someone-an-owner), then leave." }
               ]
             },
             {
@@ -1295,15 +1336,15 @@
             {
               "id": "see-all-transfers",
               "title": "See every transfer in one place",
-              "intro": "The Transfers page lists the downloads you started and the files other members are fetching from you, across all your spaces.",
+              "intro": "The Transfers page lists the downloads you started, the folders you mirror that still have files to fetch, and the files other members are fetching from you, across all your spaces.",
               "blocks": [
                 { "type": "p", "text": "Click **Transfers** in the header, the arrows to the left of **Send Feedback**, or press `Cmd/Ctrl + Shift + T`. While files move, the control shows the current speed: your download speed, or your upload speed when you're only sending. A dot on it means nothing is moving but a download is paused or has failed. **Back** returns you to the screen you came from." },
                 { "type": "image", "src": "/docs-transfers.webp", "alt": "Mirall's Transfers page with one download running in the space Project Fairlight, the Speed tile showing 4.2 MB/s and a chart of the last five minutes, and the Transfer Limits tile with Download set to 5 MB/s", "width": 1344, "height": 1165 },
-                { "type": "p", "text": "Transfers are grouped by space, and a space with a download that needs you comes first. Each group says how many transfers it has and how many are paused or failed, and **Open Space** takes you there. The rows are the ones the space itself shows: a download carries **Pause Download**, **Cancel**, **Resume** or **Retry**, and a file you're sending shows who is downloading it." },
-                { "type": "p", "text": "The buttons above the list narrow it: **All**, **Downloading**, **Sending** and **Needs attention**, each with its count. **Needs attention** holds the downloads that are paused, waiting for an owner who is offline, or failed." },
-                { "type": "p", "text": "**Pause Downloads** pauses every download that is running or waiting. Once none is running and one of them is paused, the button reads **Resume Downloads**. A download that waits for its owner to come back online resumes on its own." },
+                { "type": "p", "text": "Transfers are grouped by space, and a space with a download that needs you comes first. Each group says how many transfers it has and how many are paused or failed, and **Open Space** takes you there. The rows are the ones the space itself shows: a download carries **Pause Download**, **Cancel**, **Resume** or **Retry**, and a file you're sending shows who is downloading it. A folder you mirror is a row too while it has files to fetch, with its progress and what is left — **Syncing 4 files from Michael · 460 MB to fetch** — and a button to pause it, resume it, or try again after a problem. It leaves the page once every file is on your device." },
+                { "type": "p", "text": "The buttons above the list narrow it: **All**, **Downloading**, **Sending** and **Needs attention**, each with its count. **Needs attention** holds the downloads that are paused, waiting for an owner who is offline, or failed, and the mirrored folders that are paused, waiting for their owner, or stopped by a problem." },
+                { "type": "p", "text": "**Pause Downloads** pauses every download that is running or waiting, and every mirrored folder that is syncing. Once nothing is running and something is paused, the button reads **Resume Downloads**. A download or a folder that waits for its owner to come back online resumes on its own." },
                 { "type": "subheading", "text": "Speed and limits" },
-                { "type": "p", "text": "**Speed** shows your current download and upload speed, and a chart of both over **5 min**, **1 hour** or **Today**, with download above the line and upload below it. Point at the chart to read the speeds at that moment. What a mirrored folder fetches counts toward the download speed without being listed, and the tile then reads **Mirrored folders are syncing.**" },
+                { "type": "p", "text": "**Speed** shows your current download and upload speed, and a chart of both over **5 min**, **1 hour** or **Today**, with download above the line and upload below it. Point at the chart to read the speeds at that moment. What a mirrored folder fetches counts toward the download speed." },
                 { "type": "p", "text": "**Transfer Limits** sets the download and the upload limit from a menu: **Unlimited**, **1 MB/s**, **5 MB/s** or **25 MB/s**. **Custom…** and **Network Settings** open **Settings → Network**, where you can type a figure of your own." },
                 { "type": "note", "text": "A download is listed while it is running, waiting, paused or failed. A file its owner is still indexing isn't listed yet, and a finished download leaves the page." }
               ],
@@ -1319,7 +1360,7 @@
               "intro": "For any file you share, Mirall shows who already has it, who is downloading it right now, and who has yet to.",
               "blocks": [
                 { "type": "p", "text": "Once a member has your file, its row says how many do — **3 of 5 have it**, or **All 5 have it** — with the faces of whoever received it most recently. With one other member in the space it names them: **Sarah has it**. Members who mirror a folder count as having the files in it." },
-                { "type": "p", "text": "Click the indicator to expand it. Each person appears as a pill with their avatar, their name and a dot that shows whether they are online, one line per group: a check for those who have it, with when they received it; an arrow for those downloading it now; a clock for those waiting — on your indexing, or for themselves to come back online; and an empty ring for those who don't have it yet. Someone holding a copy from before you last changed the file is marked as having an earlier version." },
+                { "type": "p", "text": "Click the indicator to expand it. Each person appears as a pill with their avatar, their name and a dot that shows whether they are online, one line per group: a check for those who have it, with when they received it and how long their copy took; an arrow for those downloading it now; a clock for those waiting — on your indexing, or for themselves to come back online; and an empty ring for those who don't have it yet. Someone holding a copy from before you last changed the file is marked as having an earlier version." },
                 { "type": "image", "src": "/docs-file-recipients.webp", "alt": "A file shared in Mirall with its people list expanded, showing one member who has the file and one who does not yet", "width": 1344, "height": 1165 },
                 { "type": "subheading", "text": "While someone downloads" },
                 { "type": "p", "text": "While someone downloads a file you've shared, their avatar appears on that file's row, along with a combined progress bar, the transfer speed, and an estimate of the time remaining. Expand it and each downloader shows as a pill with their name and their own progress. Someone who has paused shows as **Paused**; someone who has dropped offline mid-transfer moves to the **Waiting** group." },
@@ -1366,10 +1407,13 @@
                   { "text": "Open the space you want to share into." },
                   { "text": "Open **Add Folder** from **Share…** in the sidebar, the **File** menu, or `Cmd/Ctrl + Shift + U`." },
                   { "text": "Choose a folder on your computer with **Browse…**, or paste its path into the field, and give it a **share name** — how it appears to other members. The name must be unique within the space." },
-                  { "text": "Click **Next: Preview**. Mirall scans the folder and shows what it's about to share — the file count and total size." },
+                  { "text": "Click **Next: Preview**. Mirall scans the folder and shows what it's about to share — the file count and total size. If the folder holds anything Mirall won't share, the preview counts it — **3 entries will be left out** — and says how many are links, special files, files that cannot be read and files whose name cannot be shared." },
                   { "text": "Click **Add Folder**. Mirall starts offering the folder's files. Changes you make to the folder later sync to the space automatically." }
                 ] },
-                { "type": "note", "text": "Folders you share are marked **Shared by you**. Mirall serves the files straight from the originals, so sharing a folder never doubles its disk usage." }
+                { "type": "note", "text": "Folders you share are marked **Shared by you**. Mirall serves the files straight from the originals, so sharing a folder never doubles its disk usage." },
+                { "type": "image", "src": "/docs-add-folder-preview.webp", "alt": "The preview step of Mirall's Add Folder dialog, with the number of files and their size, and a note that one entry will be left out because it is a link", "width": 1344, "height": 1165 },
+                { "type": "p", "text": "Links inside the folder are never followed, so nothing outside the folder is shared. The folder's entry in the Activity Log carries the same count of what was left out." },
+                { "type": "p", "text": "A shared folder can hold up to 50,000 files. A larger one is refused in the preview — **This folder has 62,400 files, above the 50,000-file limit** — so choose a smaller folder, or split it into several shares. If a folder you already share grows past the limit, the files it shares stay shared and up to date, and the new ones wait: a line above the file list says how many, and they are shared once the folder is back under the limit." }
               ],
               "image": { "src": "/docs-add-folder.webp", "alt": "Mirall's Add Folder dialog with a folder path, a share name field, and a Next: Preview button", "width": 1344, "height": 1165 },
               "related": [
@@ -1409,7 +1453,8 @@
                 { "type": "p", "text": "Subfolders are rows you can open and close. Each one tells you what's inside before you open it: how many files it holds and their total size, how many are already on your device, how many are downloading right now, and how many subfolders it contains. Above the list sit the **Select files** button, the filter, a button naming where downloads go, and **Expand all** — it opens the whole tree at once, and flips to **Collapse all** to fold it back up." },
                 { "type": "p", "text": "If the owner is still working through the folder, a band above the list says so — **Michael is adding 6 files to this folder**, with how much is left to read. Those files appear as the owner gets to them, so a folder can keep growing while you look at it." },
                 { "type": "p", "text": "Click **Download to…** on any individual file to save just that one, tick several to download them together, or use **Mirror to Disk…** to keep the whole folder synced instead." },
-                { "type": "note", "text": "Folders you leave open stay open as you move around the app. Restarting Mirall resets the tree to its default, with the top-level folders open." }
+                { "type": "note", "text": "Folders you leave open stay open as you move around the app. Restarting Mirall resets the tree to its default, with the top-level folders open." },
+                { "type": "note", "text": "**On your device** counts what Mirall downloaded, by its own record. After you delete downloaded files outside Mirall, a folder still counts them until you scroll past them in the list. Downloading the folder again fetches every file that is missing." }
               ],
               "image": { "src": "/docs-folder-browse.webp", "alt": "A shared folder in Mirall browsed as a tree, with a select box, a filter box, a Downloads button and Collapse all above the list and the People and Folder tiles beside it", "width": 1344, "height": 1165 },
               "related": [
@@ -1454,8 +1499,7 @@
                   { "text": "Click **Start Mirroring**. Mirall downloads the contents and keeps them in sync as the owner makes changes." }
                 ] },
                 { "type": "note", "text": "A mirror is **read-only**. If you edit a file inside the mirror, it reads **Edited locally** and the owner's version comes back at its own name within seconds — your edit is kept beside it, renamed to `name (conflicted copy).ext`. A file you delete from a mirror is fetched back the same way. To work on a file without leaving a second copy in the folder, copy it out of the mirror first." },
-                { "type": "p", "text": "A mirror can't be placed directly on a top-level personal folder such as Home, Desktop, Documents, or Downloads, nor in or above a folder that starts programs or holds keys — a startup folder, or a hidden folder in your home folder such as `~/.ssh` — where the owner's files could run when you log in. If the mirror's folder already holds a file of your own with the same name as a shared one, your file is left alone and the mirrored copy lands under a different name." },
-                { "type": "note", "text": "If the owner's folder holds more than 5,000 files, the preview says so before you commit — **This folder has 6,200 files, above the 5,000-file limit**. You can still go ahead: mirroring works and every file syncs, but the file list only ever shows the first 5,000. The same line appears above the file list afterwards." }
+                { "type": "p", "text": "A mirror can't be placed directly on a top-level personal folder such as Home, Desktop, Documents, or Downloads, nor in or above a folder that starts programs or holds keys — a startup folder, or a hidden folder in your home folder such as `~/.ssh` — where the owner's files could run when you log in. If the mirror's folder already holds a file of your own with the same name as a shared one, your file is left alone and the mirrored copy lands under a different name." }
               ],
               "image": { "src": "/docs-folder-mirror.webp", "alt": "Mirall's Mirror to Disk dialog, picking a location for a read-only copy that stays in sync with the owner's folder", "width": 1344, "height": 1165 }
             },
@@ -1865,7 +1909,10 @@
               "blocks": [
                 { "type": "p", "text": "Click your avatar to open **Profile**, then choose **Activity Log** under **This Device**. The row itself tells you how many events are recorded." },
                 { "type": "p", "text": "Search with the box at the top — by person, file or folder, by a path or relay name, or by what happened, such as **space created** or **downloaded**. Accented names match however they were typed. Narrow the list with three menus — **All spaces**, **Anyone**, and **Any time** (last 7, 30, or 90 days). The **All / Members / Files / Folders / Security / Network** buttons filter by kind, and you can press more than one. Every filter you apply becomes a chip you can remove individually, or clear in one go with **Clear all**. Press **⌘F** (**Ctrl-F**) to jump to the search box." },
-                { "type": "p", "text": "Events are grouped by day, newest first, with your own actions attributed to **You**. A refused request or a failed transfer carries a **DENIED** or **FAILED** badge. Twenty events load at a time — **Load more** fetches the next page." },
+                { "type": "p", "text": "Events are grouped by day, newest first, with your own actions attributed to **You**. A refused request or a failed transfer carries a **DENIED** or **FAILED** badge. Your own events show your profile picture, and a member's events show theirs for as long as they are in that space; everyone else appears with their initials. Twenty events load at a time — **Load more** fetches the next page." },
+                { "type": "subheading", "text": "How long a transfer took" },
+                { "type": "p", "text": "A download you finished, and a file someone downloaded from you, say how long the transfer took and its average speed: **took 4m · 12 MB/s**. One that failed says how far it got: **stopped after 4m, 300 MB received**. The button at the end of such an event opens **Transfer Details**, with the time it took and how much of that it was active, the average and the fastest speed, the file's size, and when it started and finished. A transfer of a minute or more also has a chart of its speed, with gaps where it was paused." },
+                { "type": "image", "src": "/docs-transfer-details.webp", "alt": "Mirall's Transfer Details dialog for a finished download, with tiles for how long it took, the average and fastest speed, the size, and when it started and finished", "width": 1344, "height": 1165 },
                 { "type": "subheading", "text": "Connection history" },
                 { "type": "p", "text": "**Network** is the log's account of the stretches when nothing could happen. It records when this device went offline, when Mirall couldn't reach anyone, and when a connection was restored, along with members dropping out and coming back. A restored entry carries how long the gap lasted — **Offline for 20m** — and names the cause it settled on, such as **Your VPN is the only route out** or **Your router changes ports**." },
                 { "type": "p", "text": "**Network** also records each connection that is made through a relay — **Sarah is connected through a relay** — noting whether it went through your relay or through the one that person brought, and when that person is connected directly again. Changes to your own relay settings are recorded here too — **You added the relay <name>**, and the same for replacing, removing, turning it on or off, and changing when it is used." },
@@ -1876,6 +1923,32 @@
               "related": [
                 { "label": "Choose what Mirall records", "to": "/docs/guides/configure-activity-recording" },
                 { "label": "What the activity log can tell you", "to": "/docs/explanation/activity-log-model" }
+              ]
+            },
+            {
+              "id": "check-a-file",
+              "title": "Check that a file matches a transfer",
+              "intro": "Find out whether a file on your computer is identical to one you sent or received with Mirall, also after it was moved, renamed or taken out of the space.",
+              "blocks": [
+                { "type": "steps", "items": [
+                  { "text": "Open **Settings → Activity Log** and click **Check…** under **Check a File**. **Transfer Details** on a finished download has the same button, **Check a File…**." },
+                  { "text": "Choose the file. Mirall reads it, which takes a while for a large one, and compares it with every transfer in your Activity Log." },
+                  { "text": "Read the result. **Identical** means the file is exactly the one you shared or downloaded, and **Matching events** lists the transfers it matches." }
+                ] },
+                { "type": "image", "src": "/docs-check-a-file.webp", "alt": "Mirall's Check a File dialog reporting that a file is identical to one that was downloaded, with the matching events and the file's SHA-256 fingerprint below", "width": 1344, "height": 1165 },
+                { "type": "table", "columns": ["Result", "What it means"], "rows": [
+                  ["Identical", "The file's contents match a transfer in your Activity Log, whatever the file is called now and wherever it is."],
+                  ["This copy is different", "A transfer of a file with this name is in the log, but the contents differ. The file was changed since, or it is another file with the same name."],
+                  ["No transfer of this file found", "Nothing in the log matches. The log keeps events for the time you chose, so a file sent or received before that, or on another device, can't be checked. Nor can one transferred while recording was off."],
+                  ["Can't be confirmed here", "During busy periods the log summarises transfers instead of recording each one, and this file may be one of them. Compare fingerprints instead."]
+                ] },
+                { "type": "subheading", "text": "Compare with the other person's copy" },
+                { "type": "p", "text": "Every result shows the file's **Fingerprint (SHA-256)**, with a button to copy it. Send it to the person who has the other copy: their Mirall shows the same value for an identical file, and so does any SHA-256 tool. When they send you theirs, paste it into **Compare with a fingerprint**, and Mirall says whether it matches." },
+                { "type": "note", "text": "The check runs against this device's Activity Log. **Check Another File** starts over with a different file." }
+              ],
+              "related": [
+                { "label": "Review what happened in your spaces", "to": "/docs/guides/review-your-activity" },
+                { "label": "Choose what Mirall records", "to": "/docs/guides/configure-activity-recording" }
               ]
             },
             {
@@ -1945,7 +2018,7 @@
                 { "type": "p", "text": "Mirall surfaces join requests, new files and finished downloads through your operating system's notification center. Open **Settings → Notifications**. Under **General**, three switches cover the basics: **Show desktop notifications** (the master switch), **Play sound**, and **Mute when Mirall is focused**, which skips alerts while the window is in front." },
                 { "type": "p", "text": "Below them, each kind of alert has a switch of its own, grouped by who it concerns:" },
                 { "type": "table", "columns": ["Section", "Switch", "Alerts you when", "Starts"], "rows": [
-                  ["People", "Join requests", "Someone asks to join a space you're in, or your own request is answered.", "On"],
+                  ["People", "Members and join requests", "Someone asks to join a space you're in, your own request is answered, an owner removes you from a space, or a role changes.", "On"],
                   ["People", "Online status changes", "A member is back online, or has been away for a few minutes.", "Off"],
                   ["Shared with you", "New shared files", "A member shares files or a folder in one of your spaces.", "On"],
                   ["Your shared files", "File delivered", "A member has received a complete copy of a file or folder you share.", "On"],
@@ -2120,8 +2193,8 @@
         {
           "id": "space-sidebar",
           "title": "The space sidebar",
-          "description": "The sidebar in every Mirall space: the Drop to Share zone, the members and who is online or reached via relay, and the space's storage.",
-          "intro": "Each space view has a sidebar with a Drop to Share zone and two panels. **Members** comes first, with a count beside its heading, and folds away when you don't need it; it also switches between a row of avatars and the full list, with **Show all** and **Show less**. Each member reads **Online**, **Online · via relay** when you reach them through a relay, or **Offline**. While you wait to be let into a space, the person who invited you is marked **Unverified** until Mirall confirms they belong to it. **Space Storage** sits under it and always states its size. Each space remembers its own arrangement for as long as Mirall is running, so folding Members away in one space leaves the others as you had them. Quitting Mirall returns every space to the default — Members open, as avatars.",
+          "description": "The sidebar in every Mirall space: the Drop to Share zone, the members with their roles and who is online or reached via relay, and the space's storage.",
+          "intro": "Each space view has a sidebar with a Drop to Share zone and two panels. **Members** comes first, with a count beside its heading, and folds away when you don't need it; it also switches between a row of avatars and the full list, with **Show all** and **Show less**. The full list puts the people who are online first, and owners ahead of members within each half; the faces on a space's tile in the Shared Spaces overview follow the same order. Each member reads **Online**, **Online · via relay** when you reach them through a relay, or **Offline**, and an owner's line starts with **Owner**: **Owner · Online**. In the full list an owner also has a menu on each row, with **Make owner** or **Make member** and **Remove from space…** for another member, and **Step down as owner** on their own row. While you wait to be let into a space, the person who invited you is marked **Unverified** until Mirall confirms they belong to it. **Space Storage** sits under it and always states its size. Each space remembers its own arrangement for as long as Mirall is running, so folding Members away in one space leaves the others as you had them. Quitting Mirall returns every space to the default — Members open, as avatars.",
           "image": { "src": "/docs-sidebar-collapsible.webp", "alt": "A Mirall space sidebar with the Members panel folded to its heading and count, and the Space Storage panel below it stating the space's size", "width": 1344, "height": 1165 }
         },
         {
@@ -2153,20 +2226,21 @@
         {
           "id": "transfers-page",
           "title": "The Transfers page",
-          "intro": "**Transfers** in the header opens it from any screen, as do `Cmd/Ctrl + Shift + T`, **View → Transfers** and **Open Transfers** in the command palette. It lists this device's downloads and the files members are fetching from it, grouped by space. See [See every transfer in one place](/docs/guides/see-all-transfers).",
+          "intro": "**Transfers** in the header opens it from any screen, as do `Cmd/Ctrl + Shift + T`, **View → Transfers** and **Open Transfers** in the command palette. It lists this device's downloads, the folders it mirrors that still have files to fetch, and the files members are fetching from it, grouped by space. See [See every transfer in one place](/docs/guides/see-all-transfers).",
           "table": {
             "columns": ["Part", "Item", "What it shows or does"],
             "rows": [
               ["Header control", "Arrows", "Nothing is moving."],
               ["Header control", "Arrows and a speed", "Files are moving. The figure is your download speed, or your upload speed when you're only sending."],
               ["Header control", "Arrows with a dot", "Nothing is moving, but a download is paused or failed."],
-              ["List", "All, Downloading, Sending, Needs attention", "Narrow the list; each carries its count. **Needs attention** is downloads that are paused, waiting for an offline owner, or failed."],
+              ["List", "All, Downloading, Sending, Needs attention", "Narrow the list; each carries its count. **Needs attention** is downloads that are paused, waiting for an offline owner, or failed, and mirrored folders that are paused, waiting for their owner, or stopped by a problem. A folder that is syncing counts under **Downloading**."],
               ["List", "Space group", "The space's name, its number of transfers and how many are paused or failed, with **Open Space**. Spaces with a download that needs attention come first, then the rest by name."],
               ["List", "Download row", "A download that is running, waiting, paused or failed, with the buttons its row has in the space. A file from a folder is named with the folder in front."],
-              ["List", "Sending row", "A file of yours that at least one member is fetching, with who is downloading it and **Reveal in Folder**."],
+              ["List", "Mirrored folder row", "A folder you mirror that still has files to fetch, with a progress bar, a status — **Syncing**, **Owner offline**, **Paused** or **Problem** — and a line saying what is left, such as **Syncing 4 files from Michael · 460 MB to fetch**. Its buttons pause or resume the folder, try again after a problem, and open the folder. It shows no speed, and leaves the list once the folder is complete."],
+            ["List", "Sending row", "A file of yours that at least one member is fetching, with who is downloading it and **Reveal in Folder**."],
               ["List", "No transfers right now", "Shown when nothing is listed."],
-              ["Top right", "Pause Downloads / Resume Downloads", "Pauses every running or waiting download, or resumes the paused ones once none is running. Hidden when neither applies."],
-              ["Speed", "Download, Upload", "The current speed in each direction. Downloads by mirrored folders are included, and the tile then reads **Mirrored folders are syncing.**"],
+              ["Top right", "Pause Downloads / Resume Downloads", "Pauses every running or waiting download and every syncing mirrored folder, or resumes the paused ones once nothing is running. Hidden when neither applies."],
+              ["Speed", "Download, Upload", "The current speed in each direction. Downloads by mirrored folders are included."],
               ["Speed", "5 min, 1 hour, Today", "The period the chart covers. Download is drawn above the line, upload below it."],
               ["Transfer Limits", "Download, Upload", "Each a menu of **Unlimited**, **1 MB/s**, **5 MB/s** and **25 MB/s**. **Custom…** and **Network Settings** open **Settings → Network**."]
             ]
@@ -2226,13 +2300,13 @@
           "table": {
             "columns": ["Page", "What's there"],
             "rows": [
-              ["General", "Background mode — “Show Mirall in the menu bar” on macOS, “Run in the background” on Windows and Linux — Launch at login, and **Install updates**: **Automatically**, or **Notify me** to download a new version only when you choose Update."],
+              ["General", "Background mode — “Show Mirall in the menu bar” on macOS, “Run in the background” on Windows and Linux — Launch at login, **Show tips** — an occasional hint on the Shared Spaces screen about a feature you haven't used, at most one a week — and **Install updates**: **Automatically**, or **Notify me** to download a new version only when you choose Update."],
               ["Appearance", "Theme Mode (Light / System / Dark), Display Size, Language, and — on Windows and Linux — auto-hide the menu bar."],
-              ["Notifications", "Master switch, system sound, mute-when-focused, and a switch for each kind of alert — join requests, people coming and going, new shared files, someone getting your file, and downloads finishing, failing or pausing."],
+              ["Notifications", "Master switch, system sound, mute-when-focused, and a switch for each kind of alert — members and join requests, people coming and going, new shared files, someone getting your file, and downloads finishing, failing or pausing."],
               ["Network", "Transfer Limits — a download and an upload cap, each Unlimited, a preset, or a figure you type — and **Relay**, where you add the one relay this device uses and choose when it is reached for."],
               ["Storage", "Download Folder for New Spaces — with a warning when Mirall can't reach it — and Mirall's own App Storage, broken down by space, shared-file index, Activity Log, download history, the installed version and app updates, with **Free up** when there is enough to reclaim."],
               ["Backup", "Whether Mirall backs up automatically, the backup folder, and your passphrase — check it, change it, and whether Mirall reminds you to. The banner at the top says whether you're protected."],
-              ["Activity Log", "Whether activity is recorded, how long events are kept, and actions to export or delete the log."]
+              ["Activity Log", "Whether activity is recorded, how long events are kept, **Check a File** to compare a file with your transfers, and actions to export or delete the log."]
             ]
           }
         },
@@ -2340,9 +2414,9 @@
           "table": {
             "columns": ["Kind", "What it covers"],
             "rows": [
-              ["Members", "Spaces you created, joined, renamed, or left; invite links you created; join requests, and the ones you approved or declined; a member giving you access; an approval of yours that no longer applies; members joining and leaving."],
+              ["Members", "Spaces you created, joined, renamed, or left; invite links you created; join requests, and the ones you approved or declined; a member giving you access; an approval of yours that no longer applies; members joining and leaving; a member removed, by you or by another owner, and you being removed from a space; a member made an owner or a member again, and an owner stepping down."],
               ["Files", "Files you shared or stopped sharing; a file Mirall stopped adding because reading it made no progress; downloads you finished or that failed; a file of yours someone else downloaded; files a member shared or stopped sharing."],
-              ["Folders", "Folder shares you created, renamed, deleted, or moved; folders you mirrored, moved, or stopped mirroring; the same actions by other members, including someone mirroring a folder of yours, and a member having a complete copy of a folder of yours."],
+              ["Folders", "Folder shares you created — with how many entries were left out of one — renamed, deleted, or moved; folders you mirrored, moved, or stopped mirroring; the same actions by other members, including someone mirroring a folder of yours, and a member having a complete copy of a folder of yours."],
               ["Security", "File requests Mirall refused, and why; files that failed their integrity check; a space reporting a conflicting owner; a note when repeated events were summarised."],
               ["Network", "Stretches when this device went offline, when Mirall couldn't reach anyone, and when a connection was limited — each closed by a restored entry carrying how long the gap lasted and the cause Mirall settled on. Also members dropping out and coming back, which is recorded only while your own connection is working, and each connection that is made through a relay, naming the relay as yours or as the one that person brought. A relayed member connected directly again, with how long they were relayed, and every change to your own relay settings: a relay added, replaced, removed, turned on or off, or used at a different time."]
             ]
@@ -2373,7 +2447,7 @@
             "**Languages** — English, German, French, Spanish, and Italian, auto-detected from your OS on first launch.",
             "**Updates** — delivered automatically in the background and applied when you next quit and reopen, or downloaded only when you choose, if you set Mirall to notify you.",
             "**File sizes** — no limit. Files are streamed in chunks, so hundreds of gigabytes or a file into the terabytes transfer like any other.",
-            "**File counts** — up to 100 individual files in a space, and up to 5,000 files in a folder you share. A larger folder someone else shares can still be mirrored in full; only its file list stops at 5,000."
+            "**File counts** — up to 100 individual files in a space, and up to 50,000 files in a folder you share."
           ]
         }
       ]
@@ -2429,12 +2503,18 @@
         {
           "id": "membership-approval",
           "title": "Membership & approval",
-          "description": "Why joining a Mirall space is a request: an invite link never carries the space's key, and only an existing member's approval hands it over.",
+          "description": "Why joining a Mirall space is a request, what a space's owners can do, and what removing a member does and does not undo.",
           "blocks": [
             { "type": "p", "text": "Joining a space is a **request**, not an entitlement. Someone who follows your invite link becomes a pending member: they're visible to the space, but they hold none of its contents and can take no member-only action until an existing member approves them. Approving them is what hands over the key." },
             { "type": "p", "text": "The link itself is not the key. An invite carries the address of the space and enough detail to show you what you are joining — never the key to its contents. That key is handed over by a device that is already a member, which is why joining needs one of them to be online and reachable, and why a link that gets forwarded lets someone knock rather than read." },
             { "type": "p", "text": "**Any** member can approve, not just whoever created the space — and a request only needs answering once. As soon as one member approves or denies someone, that decision propagates and the request clears for everyone else." },
-            { "type": "p", "text": "The two answers are not symmetric. Approval is final: the key, once handed over, can't be taken back, and nothing in Mirall replaces it or removes a member. A later deny changes nothing, and the person keeps access to the space — including to anything shared in it afterwards. Approve only people you mean to keep." },
+            { "type": "p", "text": "The two answers are not symmetric. Approval hands over the key, and a later deny by another member changes nothing: the person keeps access to the space, including to anything shared in it afterwards. Approve only people you mean to keep." },
+        { "type": "subheading", "text": "Owners", "id": "owners" },
+        { "type": "p", "text": "Whoever creates a space is its owner, and an owner can make other members owners. Sharing, inviting and approving a request stay open to every member. What only an owner can do is change roles, remove a member, and let a removed member back in. A space is never left without someone who can: its last owner can't step down or leave while others are in it, and in a space that has no owner, every member counts as one." },
+        { "type": "p", "text": "Among owners, the earlier one has the last word. Nobody can remove the person who created the space or change their role until they step down, and an owner can't act on someone who was an owner before them." },
+        { "type": "subheading", "text": "What removing a member does", "id": "removal" },
+        { "type": "p", "text": "A removal is a record the owner publishes to the space. Every member's Mirall that reads it takes the person off the member list, stops handing them files and the space's file lists, and closes the connection if nothing else is using it. A removal counts only when it stands in an owner's own records, so a member can't put someone out by claiming it happened." },
+        { "type": "p", "text": "What a removal can't do is undo what the person already has. The files they downloaded stay on their computer, and the space's key is not replaced: removal works because every member's Mirall refuses the person from then on, not because the space is encrypted afresh. A member on a version of Mirall that doesn't know about removals keeps treating the person as a member until it updates, which is why the dialog counts those members before you confirm. For something a former member must not see under any circumstances, share it in a new space without them." },
             { "type": "p", "text": "If you'd rather not gate-keep, turn on **auto-approve** when you create the invite link. Anyone holding that link is then admitted without a member having to decide, as soon as their device reaches one. Either way the link carries an expiry — 2 hours, 2 days, or 2 weeks — after which Mirall refuses it." },
             { "type": "note", "text": "The trade-off is deliberate. Auto-approve trades a moment of your attention for the risk that a forwarded link admits someone you didn't intend. Approval keeps that decision with the people already in the room." }
           ]
@@ -2575,6 +2655,61 @@
     "newer": "Newer release",
     "older": "Older release",
     "releases": [
+      {
+        "version": "1.15.0",
+        "date": "2026-12-12",
+        "sections": [
+          {
+            "heading": "Added",
+            "items": [
+              "**Owners can remove a member and make others owners.** Whoever creates a space owns it; the member list shows each role, and an owner can step down once there is another. A removed member gets nothing new from the space but keeps the files already downloaded.",
+              "**A shared folder says what it leaves out.** Before you share a folder, the preview counts the links, special files and files it cannot read or name, and the Activity Log entry carries the same numbers. Links are never followed, so nothing outside the folder is shared.",
+              "**You are told when a role in a space changes.** The person made an owner or a member again, and the space's other owners, get a notice naming who did it, also for a change made while Mirall was closed. It is in the Activity Log too.",
+              "**See how long a transfer took and how fast it went.** Activity Log rows show the duration and average speed of each download and upload, and Transfer Details adds the fastest stretch, pauses and a speed chart. The sender sees how long each person's copy took to arrive.",
+              "**Check that a file is identical to one that was sent or received.** Activity Log settings → Check a File compares a file on your computer with your transfers, even after it left the space, and shows a SHA-256 fingerprint the other person can compare with their copy.",
+              "**Mirall points out features you have not used yet.** Now and then a short tip on the Spaces screen names one, such as favorites or mirroring a folder, when the way you use Mirall suggests it would help. At most one a week; switch them off in Settings → General.",
+              "**An organization can have its managed computers send their activity to it.** Mirall shows when this is on and to whom, in Activity Log settings and on the Organization page. Only what happened and when is sent; the names of people, files and spaces stay on the computer."
+            ]
+          },
+          {
+            "heading": "Changed",
+            "items": [
+              "**Administrators can open the Mirall Console from a managed computer.** The Organization page has a link to it, and so do the command palette and a new Organization item in the menu, next to Preferences. It appears once the organization's configuration names its Console.",
+              "**A shared folder can hold up to 50,000 files, ten times as many as before.** Image sequences, plates and code repositories now fit in one folder. A larger one is still refused when you add it, and Mirall says how many files it has and what the limit is.",
+              "**A shared folder that grows past the limit keeps working.** The files it already shares stay shared and up to date; new files wait, and the folder screen says how many. They are shared once the folder is back under the limit.",
+              "**A folder opens at once, however many files it holds.** The folder screen reads and shows only the files in view. Filtering, Expand all and selecting work as before, and ticking a folder takes everything in it.",
+              "**\"On your device\" counts what Mirall downloaded, not what is on the disk.** After you delete downloaded files outside Mirall, a folder still counts them until you scroll past them. Downloading the folder again fetches every file that is missing.",
+              "**Transfers lists the folders you mirror.** A mirrored folder with files still to fetch is a row in its space, with its progress and Pause, Resume or Try again. The page no longer says that nothing is moving while a folder syncs, and Pause Downloads and Resume Downloads reach folders too.",
+              "**Member lists show who is online first, owners ahead of members.** The faces on a space card follow the same order, so they match the list in the space; you no longer always come first.",
+              "**Mirall stays responsive while it goes through a very large shared folder.** Counting, checking and sharing tens of thousands of files no longer holds up everything else Mirall does until the pass is done.",
+              "**Windows lists Zsapping Software as Mirall's publisher.** It shows when you install, in Settings → Apps and in Mirall's file properties.",
+              "**The Activity Log shows people's pictures.** Your own rows show your profile picture, and a member's rows show theirs while they are still in the space; everyone else keeps their initials."
+            ]
+          },
+          {
+            "heading": "Fixed",
+            "items": [
+              "**Downloading many small files at once is no longer slow.** After the first 32 files, a download of a selection or a whole folder took about a second per file, however small the files were.",
+              "**Mirall finds a new version when it checks for updates.** A check made just as Mirall connected could miss the new version and say Mirall was up to date, so the update could arrive much later or only after a restart.",
+              "**Activity an organization has sent to it is no longer lost.** A network filter refusing the upload could discard it, and so could deleting the Activity Log, which is now locked while the organization has it sent.",
+              "**Cancel All stops the whole download.** On a large selection it stopped only the files that had already begun, and the rest went on downloading. A screen reader now hears that the download was cancelled, not finished.",
+              "**A mirrored folder counts the files in its own folder.** Files you had downloaded elsewhere were counted as mirrored, so the folder showed too few files to fetch and stood still while it copied them in.",
+              "**A file that could not be added no longer stays listed as being added.** When reading it stopped, for example on a network drive that went away, the error was shown but the row stayed until Mirall was restarted.",
+              "**A paused mirrored folder shows the files it already holds.** While it was paused, the folder said that none of its files were on this device.",
+              "**Download progress covers the whole selection from the start.** While a large download was still starting, the files counted, the bytes left and the percentage followed only the files begun so far.",
+              "**Progress keeps up while many files arrive.** The progress of a large download or a mirrored folder could stand still for long stretches and end well after the last file.",
+              "**Close closes Add Folder and Mirror Folder from the preview.** The X and Escape went back one step there instead; Cancel still does."
+            ]
+          },
+          {
+            "heading": "Security",
+            "items": [
+              "**A space's file lists are given only to its members.** Someone connected to you through one space no longer receives the file lists of your other spaces, and a removed member stops receiving the space's file lists at once, even while another space keeps the connection open.",
+              "**A member can no longer put someone else out of a space.** Mirall took a space off when any member said its user had been removed. It now does so only when the owners' own records show the removal."
+            ]
+          }
+        ]
+      },
       {
         "version": "1.14.1",
         "date": "2026-12-03",
@@ -3389,7 +3524,7 @@
         "title": "Who gets into a space",
         "blocks": [
           {"type": "p", "text": "A space is reached through an invite link. Anyone holding a live link can ask to join, so pass it on through a channel you trust. Asking is not getting in: a space's contents are encrypted with a key of its own, and that key is handed over, sealed to the newcomer's identity, only once an existing member approves them. A link stops working at the expiry its creator chose."},
-          {"type": "p", "text": "**Auto-approve** skips that review: with it switched on, anyone holding the link is let in. Any member of a space can approve a request. [Membership & approval](/docs/explanation/membership-approval) covers the model in full."}
+          {"type": "p", "text": "**Auto-approve** skips that review: with it switched on, anyone holding the link is let in. Any member of a space can approve a request; only an owner can remove a member or let a removed one back in. [Membership & approval](/docs/explanation/membership-approval) covers the model in full."}
         ]
       },
       {
@@ -3429,7 +3564,7 @@
         "blocks": [
           {"type": "p", "text": "**Both computers have to be online.** No server keeps a copy, so a file is only available while the person who shared it is."},
           {"type": "p", "text": "**On a direct connection, the other computer sees your IP address.** A relay carries a connection only when a direct one can't be made, so using one doesn't guarantee your address stays hidden."},
-          {"type": "p", "text": "**Nobody can be removed from a space.** People leave on their own, and a space's key is never replaced. If someone should no longer see what a space shares, create a new space without them."},
+          {"type": "p", "text": "**Removing someone doesn't replace a space's key.** An owner can remove a member, and every up-to-date Mirall in the space then stops giving that person files and file lists. The person keeps what they already downloaded and the key they were given, and a member on an older version of Mirall still treats them as a member until it updates. If someone must not see what a space shares from now on, create a new space without them."},
           {"type": "p", "text": "**Whoever holds an invite link can ask to join until it expires**, and gets straight in if the space auto-approves."}
         ]
       },

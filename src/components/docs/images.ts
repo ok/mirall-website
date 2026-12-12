@@ -36,6 +36,11 @@ import sidebarCollapsible from '../../assets/docs/sidebar-collapsible.webp?w=672
 import spaceDownloadFolder from '../../assets/docs/space-download-folder.webp?w=672;1008;1344&format=webp&as=srcset'
 import spaceFolder from '../../assets/docs/space-folder.webp?w=672;1008;1344&format=webp&as=srcset'
 import spaceView from '../../assets/docs/space-view.webp?w=672;1008;1344&format=webp&as=srcset'
+import addFolderPreview from '../../assets/docs/add-folder-preview.webp?w=672;1008;1344&format=webp&as=srcset'
+import checkAFile from '../../assets/docs/check-a-file.webp?w=672;1008;1344&format=webp&as=srcset'
+import memberActions from '../../assets/docs/member-actions.webp?w=672;1008;1344&format=webp&as=srcset'
+import removeMember from '../../assets/docs/remove-member.webp?w=672;1008;1344&format=webp&as=srcset'
+import transferDetails from '../../assets/docs/transfer-details.webp?w=672;1008;1344&format=webp&as=srcset'
 import { STUDIOS_DOC_IMAGES } from './studios-images'
 
 // A srcset reads "<url> 672w, <url> 1008w, <url> 1344w". Reuse its widest entry as
@@ -49,6 +54,11 @@ function widest(srcSet: string): string {
 
 const SRCSETS: Record<string, string> = {
   '/docs-activity-log.webp': activityLog,
+  '/docs-add-folder-preview.webp': addFolderPreview,
+  '/docs-check-a-file.webp': checkAFile,
+  '/docs-member-actions.webp': memberActions,
+  '/docs-remove-member.webp': removeMember,
+  '/docs-transfer-details.webp': transferDetails,
   '/docs-add-folder.webp': addFolder,
   '/docs-approval-review.webp': approvalReview,
   '/docs-batch-selection.webp': batchSelection,
