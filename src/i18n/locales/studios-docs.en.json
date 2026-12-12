@@ -389,7 +389,7 @@
             "blocks": [
               { "type": "steps", "items": [
                 { "text": "Open the activation link on the computer where Mirall is installed. It opens in your browser, which hands it to Mirall." },
-                { "text": "Mirall checks with your organization, then asks **Connect Mirall to <organization>?** and says what connecting means: the organization will manage settings on this computer, and it will see the computer's name, its Mirall version and operating system, which of its settings apply, and whether backups work. It never sees your files, your spaces or who you share with." },
+                { "text": "Mirall checks with your organization, then asks **Connect Mirall to <organization>?** and says what connecting means: the organization will manage settings on this computer, and it will see the computer's name, its Mirall version and operating system, which of its settings apply, and whether backups work. It never sees your files, the names of your spaces or who you share with." },
                 { "text": "Click **Connect**. **Connected to <organization>** confirms it." }
               ] },
               { "type": "p", "text": "An organization can set your relay, whether the Activity Log records and how long it keeps events, and your backup: it can require automatic backups and choose the folder they go to, in which Mirall makes this computer's own folder. A setting it manages reads **Set by <organization>** and can't be changed while you're connected. While it keeps recording on, **Delete the log** is unavailable and the log can't be set to keep events for a shorter time; **Export as JSON** still works." },
@@ -397,7 +397,7 @@
               { "type": "p", "text": "To see what it manages, open **Profile → About Mirall → Organization**, or **Open organization** in the command palette. The page lists the managed settings by settings page, with your organization's support links." },
               { "type": "image", "src": "/studios-docs-managed-organization.webp", "alt": "Mirall's Organization page: Managed by Northlight Pictures, the managed Activity Log settings, the support page and email, and Leave organization.", "width": 1344, "height": 1165 },
               { "type": "p", "text": "To leave, click **Leave…** on that page, then **Leave**. The settings it managed go back to yours. Backups already on its share stay there, encrypted with your passphrase." },
-              { "type": "note", "text": "While connected, Mirall tells your organization this computer's name, its Mirall version and operating system, which of the organization's settings are in effect, and whether its backup is working — and that it left, when you leave. Never your files, your spaces, or who you share with. The [privacy policy](/privacy#managed) has the details." }
+              { "type": "note", "text": "While connected, Mirall tells your organization this computer's name, its Mirall version and operating system, which of the organization's settings are in effect, and whether its backup is working — and that it left, when you leave. Never your files, the names of your spaces, or who you share with. The [privacy policy](/privacy#managed) has the details." }
             ],
             "related": [
               { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" },
@@ -604,8 +604,9 @@
           "rows": [
             ["Profile → About Mirall → Organization", "Appears only on a computer an organization manages, reading **Managed by <organization>**. Opens its page: the settings it manages, its support links, and **Leave…**."],
             ["Command palette", "**Open organization** opens the same page."],
+            ["Application menu", "**Organization → Managed by <organization>…** opens the same page. It sits beside **Preferences…**: in the **Mirall** menu on macOS, in **File** on Windows and Linux."],
             ["Settings", "Each setting the organization manages reads **Set by <organization>** and can't be changed. A folder it sets is shown read-only, with a Copy button."],
-            ["Activity Log", "While the organization keeps recording on, **Delete the log** is unavailable; **Export as JSON** still works."]
+            ["Activity Log", "While the organization keeps recording on, **Delete the log** is unavailable and the log can't be set to keep events for a shorter time; **Export as JSON** and **Check a File** still work."]
           ]
         },
         "related": [

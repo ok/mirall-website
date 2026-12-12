@@ -12,16 +12,16 @@
     "lastmod": "2026-12-02"
   },
   "/docs/guides": {
-    "hash": "db778fed3c3f971b",
-    "lastmod": "2026-12-03"
+    "hash": "0a1766652fa0bb18",
+    "lastmod": "2026-12-12"
   },
   "/docs/reference": {
-    "hash": "71c9976820b62426",
-    "lastmod": "2026-12-02"
+    "hash": "ce2c63205a88cee7",
+    "lastmod": "2026-12-12"
   },
   "/docs/explanation": {
-    "hash": "461784ea499c7407",
-    "lastmod": "2026-12-02"
+    "hash": "1e06017345888355",
+    "lastmod": "2026-12-12"
   },
   "/docs/tutorials/send-your-first-files": {
     "hash": "52eebb653b8aa5e9",
@@ -32,36 +32,44 @@
     "lastmod": "2026-12-02"
   },
   "/docs/guides/create-a-space": {
-    "hash": "753b089cb83671f3",
-    "lastmod": "2026-12-02"
+    "hash": "54dceacc29898d75",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/join-a-space": {
-    "hash": "e586112fd16491fa",
-    "lastmod": "2026-12-02"
+    "hash": "56a6df1a3df6c833",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/invite-people": {
-    "hash": "7c5e01597b207732",
-    "lastmod": "2026-12-02"
+    "hash": "c293100d9c380d5d",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/approve-join-requests": {
-    "hash": "29922b8cfface75b",
-    "lastmod": "2026-12-02"
+    "hash": "1d5f795406a088bf",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/fix-a-stuck-join": {
-    "hash": "5a43d0e26ce9d999",
-    "lastmod": "2026-12-02"
+    "hash": "0f743050df4d73a3",
+    "lastmod": "2026-12-12"
+  },
+  "/docs/guides/make-someone-an-owner": {
+    "hash": "b07618ad22f36b57",
+    "lastmod": "2026-12-12"
+  },
+  "/docs/guides/remove-a-member": {
+    "hash": "d06ae0a5204518bf",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/favorite-a-space": {
-    "hash": "e4332bed251addf0",
-    "lastmod": "2026-12-02"
+    "hash": "8a14434b397e2347",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/leave-a-space": {
-    "hash": "343d220bbe07fd52",
-    "lastmod": "2026-12-02"
+    "hash": "7a5b966c5718d7e4",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/replace-an-unsupported-space": {
-    "hash": "ee886f5eb121d1cf",
-    "lastmod": "2026-12-02"
+    "hash": "283fe1ddb5658641",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/share-files": {
     "hash": "b47af2e1975ce2f4",
@@ -76,36 +84,36 @@
     "lastmod": "2026-12-02"
   },
   "/docs/guides/see-all-transfers": {
-    "hash": "f65717b7278dee76",
-    "lastmod": "2026-12-02"
+    "hash": "eee9b273b9642e36",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/see-who-is-downloading": {
-    "hash": "bd9880706283e3ee",
-    "lastmod": "2026-12-02"
+    "hash": "b17c03f2c14b9a32",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/select-several-files": {
     "hash": "b05b8f52438c3992",
     "lastmod": "2026-12-02"
   },
   "/docs/guides/share-a-folder": {
-    "hash": "f39083f92205bb5c",
-    "lastmod": "2026-12-02"
+    "hash": "0776abcb09f72e22",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/pause-adding-a-folder": {
     "hash": "7df751b207ae33d5",
     "lastmod": "2026-12-02"
   },
   "/docs/guides/browse-a-shared-folder": {
-    "hash": "ff27d756470218c6",
-    "lastmod": "2026-12-02"
+    "hash": "01bbabc615590608",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/find-a-file-in-a-folder": {
     "hash": "c12cab16276e4fee",
     "lastmod": "2026-12-02"
   },
   "/docs/guides/mirror-a-folder-to-disk": {
-    "hash": "9ae27fc4d6025ece",
-    "lastmod": "2026-12-02"
+    "hash": "f270d2eafea1bd68",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/manage-a-mirror": {
     "hash": "2d657b1cd4ad7380",
@@ -172,12 +180,16 @@
     "lastmod": "2026-12-02"
   },
   "/docs/guides/review-your-activity": {
-    "hash": "03d3d3dc04f92f80",
-    "lastmod": "2026-12-02"
+    "hash": "dd6467b319657664",
+    "lastmod": "2026-12-12"
+  },
+  "/docs/guides/check-a-file": {
+    "hash": "02aa71ffdbbfc227",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/configure-activity-recording": {
-    "hash": "fc8ff33f29277dbf",
-    "lastmod": "2026-12-02"
+    "hash": "6ee5f7c25f9d9e16",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/use-the-keyboard": {
     "hash": "9c8b888adb3a1816",
@@ -192,8 +204,8 @@
     "lastmod": "2026-12-03"
   },
   "/docs/guides/configure-notifications": {
-    "hash": "c58266fb880e395c",
-    "lastmod": "2026-12-03"
+    "hash": "b0c653483dbead93",
+    "lastmod": "2026-12-12"
   },
   "/docs/guides/limit-bandwidth": {
     "hash": "05ff548b2e5d60de",
@@ -224,16 +236,16 @@
     "lastmod": "2026-12-02"
   },
   "/docs/reference/space-sidebar": {
-    "hash": "3dae4350c7bd2a13",
-    "lastmod": "2026-12-02"
+    "hash": "ebaee4af3f747238",
+    "lastmod": "2026-12-12"
   },
   "/docs/reference/file-folder-actions": {
     "hash": "9c559fd904342ef1",
     "lastmod": "2026-12-02"
   },
   "/docs/reference/transfers-page": {
-    "hash": "1eaedd3eb6ca0b0f",
-    "lastmod": "2026-12-02"
+    "hash": "5a6717444d5dec3a",
+    "lastmod": "2026-12-12"
   },
   "/docs/reference/keyboard-shortcuts": {
     "hash": "9b16a5b9d380f8e4",
@@ -244,8 +256,8 @@
     "lastmod": "2026-12-02"
   },
   "/docs/reference/settings": {
-    "hash": "e9b7d50857f5aa2a",
-    "lastmod": "2026-12-02"
+    "hash": "5a1f642f2b010529",
+    "lastmod": "2026-12-12"
   },
   "/docs/reference/profile-page": {
     "hash": "617d39c85794fbbe",
@@ -260,16 +272,16 @@
     "lastmod": "2026-12-02"
   },
   "/docs/reference/activity-events": {
-    "hash": "adf203b55d4afa55",
-    "lastmod": "2026-12-03"
+    "hash": "8605081d71d42d17",
+    "lastmod": "2026-12-12"
   },
   "/docs/reference/application-menu": {
     "hash": "41a77b805f2e0bf2",
     "lastmod": "2026-12-02"
   },
   "/docs/reference/platforms-languages": {
-    "hash": "cc4d58f0f3950908",
-    "lastmod": "2026-12-02"
+    "hash": "af85b1f5988379c5",
+    "lastmod": "2026-12-12"
   },
   "/docs/explanation/how-mirall-works": {
     "hash": "931ec1400cb45137",
@@ -284,8 +296,8 @@
     "lastmod": "2026-12-02"
   },
   "/docs/explanation/membership-approval": {
-    "hash": "5adbd660a82552d2",
-    "lastmod": "2026-12-02"
+    "hash": "d4bdba96229fa86d",
+    "lastmod": "2026-12-12"
   },
   "/docs/explanation/spaces-members-availability": {
     "hash": "212ac46806679610",
@@ -324,144 +336,148 @@
     "lastmod": "2026-12-02"
   },
   "/changelog": {
-    "hash": "6f2a647dca785584",
-    "lastmod": "2026-12-04"
+    "hash": "b4a4083c49d3d71d",
+    "lastmod": "2026-12-12"
+  },
+  "/changelog/1-15-0": {
+    "hash": "2ae7fd9b22e480d7",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-14-1": {
-    "hash": "0add61b57f2e7520",
-    "lastmod": "2026-12-03"
+    "hash": "09a73712e7d612ba",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-14-0": {
-    "hash": "48b43243049baf4a",
-    "lastmod": "2026-12-03"
+    "hash": "156c910fdb963463",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-13-1": {
-    "hash": "fc2af74e92da5ca7",
-    "lastmod": "2026-12-03"
+    "hash": "8ac9ddcef0fea18c",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-13-0": {
-    "hash": "5f99d728e950a2dd",
-    "lastmod": "2026-12-03"
+    "hash": "5b26d6e1a384f933",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-12-0": {
-    "hash": "791911db018c26e0",
-    "lastmod": "2026-12-03"
+    "hash": "bbb70dd11884bf41",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-11-2": {
-    "hash": "bcec2611e9be3717",
-    "lastmod": "2026-12-03"
+    "hash": "8901058669924b13",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-11-1": {
-    "hash": "fdd45047c66af2b3",
-    "lastmod": "2026-12-03"
+    "hash": "0244cb46a3ce4cab",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-11-0": {
-    "hash": "e71eddcdc0cf9910",
-    "lastmod": "2026-12-03"
+    "hash": "ba996846927c758c",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-10-1": {
-    "hash": "ab4a5f0c5f391b7b",
-    "lastmod": "2026-12-03"
+    "hash": "2abcef879df8c3b8",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-10-0": {
-    "hash": "7dc15cb3fc1fd4b5",
-    "lastmod": "2026-12-03"
+    "hash": "b9f8c50760b1aeb6",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-9-0": {
-    "hash": "d1451050f78f3653",
-    "lastmod": "2026-12-03"
+    "hash": "9c2aab55c8f0ffdd",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-8-0": {
-    "hash": "acb98b57e496b5d4",
-    "lastmod": "2026-12-03"
+    "hash": "1ced51c683cd223b",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-7-1": {
-    "hash": "bd00611095c4daca",
-    "lastmod": "2026-12-03"
+    "hash": "e2401463171ade63",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-7-0": {
-    "hash": "5e067295d7dea6a7",
-    "lastmod": "2026-12-03"
+    "hash": "e0204b716c6985ec",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-6-1": {
-    "hash": "82fb00fa9653b15f",
-    "lastmod": "2026-12-03"
+    "hash": "fca00c3eb9ea26ff",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-6-0": {
-    "hash": "2c7168db7512e096",
-    "lastmod": "2026-12-03"
+    "hash": "64ed0fcba967e0dc",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-5-3": {
-    "hash": "bf028784e1e5cb6d",
-    "lastmod": "2026-12-03"
+    "hash": "24254bfc3809f2ed",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-5-2": {
-    "hash": "181148a977944857",
-    "lastmod": "2026-12-03"
+    "hash": "65b66b9cfb1a548b",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-5-1": {
-    "hash": "36c144347bacb750",
-    "lastmod": "2026-12-03"
+    "hash": "04d304717b852547",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-5-0": {
-    "hash": "7949e25954358a2b",
-    "lastmod": "2026-12-03"
+    "hash": "da3e8ab95ff1113f",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-4-0": {
-    "hash": "81e7b0b6c758141a",
-    "lastmod": "2026-12-03"
+    "hash": "1795a032fed68b22",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-3-1": {
-    "hash": "19a9ac63ca5194f2",
-    "lastmod": "2026-12-03"
+    "hash": "46d20511194dd697",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-3-0": {
-    "hash": "2ead92fe12b2c93f",
-    "lastmod": "2026-12-03"
+    "hash": "a1db9fd1aee63a95",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-2-0": {
-    "hash": "d36286829414a26a",
-    "lastmod": "2026-12-03"
+    "hash": "b58859b47f031a6e",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-1-4": {
-    "hash": "b457f03a7dcfee7e",
-    "lastmod": "2026-12-03"
+    "hash": "05c0f66f3cf15d12",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-1-3": {
-    "hash": "986890e30deb37d5",
-    "lastmod": "2026-12-03"
+    "hash": "1ea1f7fde4a101d3",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-1-2": {
-    "hash": "286793aa038fb728",
-    "lastmod": "2026-12-03"
+    "hash": "fd8e2e72f6c76c63",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-1-1": {
-    "hash": "fd9eae8ca7023cda",
-    "lastmod": "2026-12-03"
+    "hash": "9aa8690e26534314",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-1-0": {
-    "hash": "5e210dd0a117b7fe",
-    "lastmod": "2026-12-03"
+    "hash": "2499129b83433a58",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-0-4": {
-    "hash": "e18cbe5550a6feab",
-    "lastmod": "2026-12-03"
+    "hash": "124f9d5dff8200c3",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-0-3": {
-    "hash": "07fb8a819fc025f2",
-    "lastmod": "2026-12-03"
+    "hash": "bf1e93d9e87b0016",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-0-2": {
-    "hash": "efad403f68bf59af",
-    "lastmod": "2026-12-03"
+    "hash": "12ab7ce29586e57e",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-0-1": {
-    "hash": "b1a28237fd13ed81",
-    "lastmod": "2026-12-03"
+    "hash": "5060005965f6c18f",
+    "lastmod": "2026-12-12"
   },
   "/changelog/1-0-0": {
-    "hash": "b9e14accaed43a98",
-    "lastmod": "2026-12-03"
+    "hash": "8f1fe25ad61cae4d",
+    "lastmod": "2026-12-12"
   },
   "/support": {
     "hash": "5818e99a5fde3a12",
@@ -472,20 +488,20 @@
     "lastmod": "2026-12-02"
   },
   "/download": {
-    "hash": "376affc0f3d02100",
-    "lastmod": "2026-12-03"
+    "hash": "37b19eb2763f1b2b",
+    "lastmod": "2026-12-12"
   },
   "/download/mac": {
-    "hash": "c995a918653a70bd",
-    "lastmod": "2026-12-03"
+    "hash": "2cb7aa62ad8967db",
+    "lastmod": "2026-12-12"
   },
   "/download/windows": {
-    "hash": "2b3a1ff1741b072f",
-    "lastmod": "2026-12-03"
+    "hash": "c1467e6e703f0e6a",
+    "lastmod": "2026-12-12"
   },
   "/download/linux": {
-    "hash": "0f3bde4acc95c85a",
-    "lastmod": "2026-12-03"
+    "hash": "fb1f03879ca41705",
+    "lastmod": "2026-12-12"
   },
   "/privacy": {
     "hash": "b8d903f591228883",
@@ -496,12 +512,12 @@
     "lastmod": "2026-12-02"
   },
   "/security": {
-    "hash": "45498632e558d0f6",
-    "lastmod": "2026-12-02"
+    "hash": "395fbb7df723f67a",
+    "lastmod": "2026-12-12"
   },
   "/studios": {
-    "hash": "1b0a86f3af7aeddc",
-    "lastmod": "2026-12-09"
+    "hash": "e917c1fce8b6f1e2",
+    "lastmod": "2026-12-12"
   },
   "/studios/configuration": {
     "hash": "3088ded4688e26e8",
@@ -524,16 +540,20 @@
     "lastmod": "2026-12-04"
   },
   "/studios/console": {
-    "hash": "d922df6943327e6a",
-    "lastmod": "2026-12-04"
+    "hash": "88edcefd29ad8071",
+    "lastmod": "2026-12-12"
   },
   "/studios/changelog": {
-    "hash": "7fa4ba83d0327c0e",
-    "lastmod": "2026-12-04"
+    "hash": "d8ae32e108382e75",
+    "lastmod": "2026-12-12"
+  },
+  "/studios/changelog/2026-12-12": {
+    "hash": "d2dad575d8131bb3",
+    "lastmod": "2026-12-12"
   },
   "/studios/changelog/2026-11-24": {
-    "hash": "3aa0210cd118d017",
-    "lastmod": "2026-12-04"
+    "hash": "fe88557510ec261b",
+    "lastmod": "2026-12-12"
   },
   "/studios/changelog/2026-11-20": {
     "hash": "8a81a06c2a26ea9e",
@@ -632,8 +652,8 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/guides/connect-to-an-organization": {
-    "hash": "7f1acf597d21307e",
-    "lastmod": "2026-12-04"
+    "hash": "cd3a1fbf637caa0a",
+    "lastmod": "2026-12-12"
   },
   "/studios/documentation/guides/check-a-computer": {
     "hash": "f56bd5361d3aead6",
@@ -668,8 +688,8 @@
     "lastmod": "2026-12-04"
   },
   "/studios/documentation/reference/on-a-managed-computer": {
-    "hash": "9a3f2ab82bd4f030",
-    "lastmod": "2026-12-04"
+    "hash": "8dfaf32d671bb9fa",
+    "lastmod": "2026-12-12"
   },
   "/studios/documentation/reference/mirall-versions": {
     "hash": "ea234c37b1b2c706",

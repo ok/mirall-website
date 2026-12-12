@@ -31,6 +31,17 @@
   },
   "entries": [
     {
+      "id": "2026-12-12",
+      "date": "2026-12-12",
+      "title": "The menu says which organization manages a computer",
+      "app": "1.15.0",
+      "needs": "1.15",
+      "items": [
+        { "where": "app", "text": "**The menu says which organization manages a computer.** A managed Mirall has an Organization item beside Preferences, and Managed by <organization> opens the page with the managed settings, your support links and Leave.", "tags": ["console"], "doc": "/studios/documentation/reference/on-a-managed-computer" },
+        { "where": "app", "text": "**Connecting says that the organization never sees the names of a person's spaces.** The list of what an organization never sees is worded more exactly: files, the names of spaces, and who someone shares with.", "tags": ["console"], "doc": "/studios/documentation/guides/connect-to-an-organization" }
+      ]
+    },
+    {
       "id": "2026-11-24",
       "date": "2026-11-24",
       "title": "Connecting to your organization says what it will see",
