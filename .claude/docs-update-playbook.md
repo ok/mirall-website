@@ -350,7 +350,7 @@ grep -o '/docs-[a-z-]*\.webp' src/i18n/locales/en.json | sort -u
 ```
 Capture a fresh PNG for each. Afterwards, **delete any `src/assets/docs/*.webp` no longer referenced, and its `images.ts` entry.**
 
-The set at v1.12.0 is **27 doc images plus `hero` and `support`**, all light mode, docs at
+The set at v1.15.0 is **32 doc images plus `hero` and `support`**, all light mode, docs at
 **1344×1165** and marketing at **1600×1387**. The rig's `docs/capture-rig.md` §3 is
 authoritative for which scene produces which shot; the table below describes the core frames
 but has not been extended for every shot added since v1.7.0.
@@ -508,7 +508,7 @@ Homepage copy is the easiest place to ship a lie, because nothing type-checks it
 
 > **Read a limit's tense before you quote it.** A number in a comment or a provenance note is as likely to be a fixed bug as a live constraint. Find the code that *enforces* it — a real cap is a guard that throws, not a paragraph that explains why one used to.
 
-**`/security` is made of these claims.** `security` in `en.json` states ciphers, what each party sees, how updates and builds are signed, and the limits (no member removal, no key rotation, Linux unsigned, no audit yet). Re-check it against the release every time, like the homepage: a release that adds member removal or an audit makes the page wrong in the other direction.
+**`/security` is made of these claims.** `security` in `en.json` states ciphers, what each party sees, how updates and builds are signed, and the limits (removal does not replace a space's key, Linux unsigned, no audit yet). Re-check it against the release every time, like the homepage: a release that adds key rotation or an audit makes the page wrong in the other direction, as 1.15 did when owners became able to remove a member.
 
 Before writing any capability claim, confirm it in `mirall-app/src/` (see §3.1). If you cannot find it in the source, it does not go on the homepage — and if you find it in a comment, confirm it's still true in the code.
 
