@@ -336,12 +336,12 @@
     "lastmod": "2026-12-02"
   },
   "/changelog": {
-    "hash": "b4a4083c49d3d71d",
-    "lastmod": "2026-12-12"
+    "hash": "a662e6144ef29c41",
+    "lastmod": "2026-12-13"
   },
   "/changelog/1-15-0": {
-    "hash": "2ae7fd9b22e480d7",
-    "lastmod": "2026-12-12"
+    "hash": "56bfb456ea74d393",
+    "lastmod": "2026-12-13"
   },
   "/changelog/1-14-1": {
     "hash": "09a73712e7d612ba",
@@ -488,20 +488,20 @@
     "lastmod": "2026-12-02"
   },
   "/download": {
-    "hash": "37b19eb2763f1b2b",
-    "lastmod": "2026-12-12"
+    "hash": "496762176f234f12",
+    "lastmod": "2026-12-13"
   },
   "/download/mac": {
-    "hash": "2cb7aa62ad8967db",
-    "lastmod": "2026-12-12"
+    "hash": "a1965059ed4ae9db",
+    "lastmod": "2026-12-13"
   },
   "/download/windows": {
-    "hash": "c1467e6e703f0e6a",
-    "lastmod": "2026-12-12"
+    "hash": "9bdacc8df8cbbcdd",
+    "lastmod": "2026-12-13"
   },
   "/download/linux": {
-    "hash": "fb1f03879ca41705",
-    "lastmod": "2026-12-12"
+    "hash": "e55c50b5667bee14",
+    "lastmod": "2026-12-13"
   },
   "/privacy": {
     "hash": "b8d903f591228883",
@@ -516,8 +516,8 @@
     "lastmod": "2026-12-12"
   },
   "/studios": {
-    "hash": "e917c1fce8b6f1e2",
-    "lastmod": "2026-12-12"
+    "hash": "9badcd6377af7847",
+    "lastmod": "2026-12-13"
   },
   "/studios/configuration": {
     "hash": "3088ded4688e26e8",
@@ -540,16 +540,16 @@
     "lastmod": "2026-12-04"
   },
   "/studios/console": {
-    "hash": "88edcefd29ad8071",
-    "lastmod": "2026-12-12"
+    "hash": "1ecacde2500d8665",
+    "lastmod": "2026-12-13"
   },
   "/studios/changelog": {
-    "hash": "d8ae32e108382e75",
-    "lastmod": "2026-12-12"
+    "hash": "ef53c3d75e1222bd",
+    "lastmod": "2026-12-13"
   },
-  "/studios/changelog/2026-12-12": {
-    "hash": "d2dad575d8131bb3",
-    "lastmod": "2026-12-12"
+  "/studios/changelog/2026-12-13": {
+    "hash": "6b119410c9208ff9",
+    "lastmod": "2026-12-13"
   },
   "/studios/changelog/2026-11-24": {
     "hash": "fe88557510ec261b",
