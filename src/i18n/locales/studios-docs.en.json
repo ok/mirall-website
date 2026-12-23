@@ -397,7 +397,7 @@
               { "type": "p", "text": "To see what it manages, open **Profile → About Mirall → Organization**, or **Open organization** in the command palette. The page lists the managed settings by settings page, with your organization's support links." },
               { "type": "image", "src": "/studios-docs-managed-organization.webp", "alt": "Mirall's Organization page: Managed by Northlight Pictures, the managed Activity Log settings, the support page and email, and Leave organization.", "width": 1344, "height": 1165 },
               { "type": "p", "text": "To leave, click **Leave…** on that page, then **Leave**. The settings it managed go back to yours. Backups already on its share stay there, encrypted with your passphrase." },
-              { "type": "note", "text": "While connected, Mirall tells your organization this computer's name, its Mirall version and operating system, which of the organization's settings are in effect, and whether its backup is working — and that it left, when you leave. Never your files, the names of your spaces, or who you share with. The [privacy policy](/privacy#managed) has the details." }
+              { "type": "note", "text": "While connected, Mirall tells your organization this computer's name, its Mirall version and operating system, which of the organization's settings are in effect, and whether its backup is working — and that it left, when you leave. If the organization has activity sent to it, Mirall also sends what happened on this computer and when; **Settings → Activity Log** says when this is on. Never your files, the names of your spaces, or who you share with. The [privacy policy](/privacy#managed) has the details." }
             ],
             "related": [
               { "label": "Back up Mirall", "to": "/docs/guides/back-up-mirall" },
@@ -469,6 +469,7 @@
             ["Profiles", "The configurations computers receive, which version of each is live, and whether it has reached your fleet."],
             ["Templates", "Baselines several profiles share."],
             ["Instances", "Every computer that reports with your keys, and your organization's own nodes."],
+            ["Computer activity", "What your computers sent from their activity logs, newest first, with filters. Kept for 90 days. Only owners see this page, and it appears once a computer has applied a profile with **Send activity to this Console** on."],
             ["Members", "Who runs the Console with you, their roles, and open invitations. Owners and admins also see whether each member has two-factor authentication on."],
             ["Audit log", "Every change, reveal, connection and departure, with filters and a CSV export."],
             ["Organization", "The name and support contacts managed computers show."],
@@ -483,7 +484,8 @@
         "table": {
           "columns": ["Can", "Owner", "Admin", "Member"],
           "rows": [
-            ["See every page", "Yes", "Yes", "Yes"],
+            ["See every page except **Computer activity**", "Yes", "Yes", "Yes"],
+            ["See **Computer activity**", "Yes", "—", "—"],
             ["Change the organization's name and support contacts", "Yes", "—", "—"],
             ["Make someone an owner", "Yes", "—", "—"],
             ["Invite, change and remove members", "Yes", "Yes", "—"],
@@ -506,7 +508,7 @@
             ["Relay key (`network.relayKey`)", "The relay's public key: 52 z-base-32 or 64 hex characters", "None", "Policy"],
             ["Record local activity (`audit.enabled`)", "**Required**. Can be required, never turned off; the person always sees that it is on.", "On", "Security"],
             ["Keep activity for (`audit.retentionDays`)", "30, 90 or 365 days", "90 days", "Policy"],
-            ["Send activity to this Console (`audit.forwardingEnabled`)", "Shown, but can't be set yet: it waits for the Mirall release that forwards activity.", "Off", "Security"],
+            ["Send activity to this Console (`audit.forwardingEnabled`)", "**Required**. Can be required, never turned off. Computers send what happened, when and how it ended, never the names of people, files or spaces. Also requires **Record local activity**. Turn it on once every computer on the profile runs [Mirall 1.15.0 or later](/studios/documentation/reference/mirall-versions).", "Off", "Security"],
             ["Backup folder — Windows (`backup.folder.windows`)", "A [folder path](/studios/documentation/reference/backup-folder-paths) with `{install}`", "None", "Policy"],
             ["Backup folder — macOS (`backup.folder.macos`)", "The same, as the share is mounted on macOS, e.g. `/Volumes/…`", "None", "Policy"],
             ["Backup folder — Linux (`backup.folder.linux`)", "The same, as the share is mounted on Linux, e.g. `/mnt/…`", "None", "Policy"],
@@ -605,6 +607,7 @@
             ["Profile → About Mirall → Organization", "Appears only on a computer an organization manages, reading **Managed by <organization>**. Opens its page: the settings it manages, its support links, and **Leave…**."],
             ["Command palette", "**Open organization** opens the same page."],
             ["Application menu", "**Organization → Managed by <organization>…** opens the same page. It sits beside **Preferences…**: in the **Mirall** menu on macOS, in **File** on Windows and Linux."],
+            ["Activity sent to the organization", "While it is on, **Settings → Activity Log** and the organization's page read **Activity on this computer is sent to <organization>**."],
             ["Settings", "Each setting the organization manages reads **Set by <organization>** and can't be changed. A folder it sets is shown read-only, with a Copy button."],
             ["Activity Log", "While the organization keeps recording on, **Delete the log** is unavailable and the log can't be set to keep events for a shorter time; **Export as JSON** and **Check a File** still work."]
           ]
@@ -624,6 +627,7 @@
             ["Activation link", "1.13.0", "Connects Mirall to your organization. An older Mirall ignores the link, and the computer stays unmanaged."],
             ["Managed settings", "1.13.0", "Every [setting a profile can set](/studios/documentation/reference/managed-settings): relay, recording, how long activity is kept, backup folders and a required backup. An older Mirall can't connect, so none of them applies."],
             ["Reports", "1.13.0", "The computer's name, Mirall version, operating system, applied configuration and backup, shown in **Instances**. An older Mirall never appears there."],
+            ["Sent activity", "1.15.0", "With **Send activity to this Console** on, the computer's activity appears in **Computer activity**. An older Mirall refuses the whole profile version that turns it on, and keeps the configuration it already has."],
             ["Kept activity", "1.14.0", "While your organization keeps recording, **Keep activity for** can't be shortened, even when the profile doesn't set it. On 1.13, with **Record local activity** required and **Keep activity for** not set, the person can choose a shorter time, which deletes older entries: set **Keep activity for** in the profile to lock it."],
             ["Connect dialog", "1.14.0", "Lists what the organization sees and never sees before the person connects. On 1.13 the dialog asks to connect without that list."]
           ]
@@ -648,10 +652,10 @@
       {
         "id": "what-the-console-does",
         "title": "What the Console does, and what it never sees",
-        "description": "What the Mirall Console holds (keys, profiles, members, the audit log and computer reports) and what it never sees: your files, the names of your spaces, who shares with whom.",
+        "description": "What the Mirall Console holds (keys, profiles, members, the audit log, computer reports and activity) and what it never sees: your files, the names of your spaces, who shares with whom.",
         "blocks": [
           { "type": "p", "text": "Mirall moves files directly between the computers that need them. The Console sits beside that, not in the middle of it: it issues license keys, holds the configuration each computer should have, and shows what each computer reports about itself." },
-          { "type": "p", "text": "So the Console holds your organization's keys, profiles, members and audit log, and the reports computers send. It never holds your files, the names of your spaces, or who shares with whom; none of that passes through it." },
+          { "type": "p", "text": "So the Console holds your organization's keys, profiles, members and audit log, and the reports computers send. If you turn on **Send activity to this Console**, it also holds what happened on each computer and when, for 90 days. It never holds your files, the names of your spaces, or who shares with whom; none of that passes through it." },
           { "type": "p", "text": "Mirall keeps the configuration it has received and keeps it current over the peer-to-peer network, asking our servers only while no peer has it. If the Console is unreachable, every computer goes on working with the configuration it already has. The same holds if your organization is ever suspended: the Console closes, and Mirall keeps working on every machine." }
         ]
       },
@@ -692,6 +696,7 @@
         "description": "What a connected computer reports to the Mirall Console and when, and why the Console never blocks a computer, a person or a transfer because of it.",
         "blocks": [
           { "type": "p", "text": "A connected computer reports its name, its Mirall version and operating system, which of your configuration it has applied and anything it could not apply, and whether its backup is set up and working. It reports when it starts, when its configuration changes, once a day, and when it leaves." },
+          { "type": "p", "text": "Activity is separate, and off until you turn on **Send activity to this Console** in a profile. Each computer on that profile then sends the new entries of its Activity Log: what happened, when and how it ended, never the names of people, files or spaces. Mirall shows the person that this is on. Owners read it in **Computer activity**." },
           { "type": "p", "text": "**Instances** shows those reports as they are. A computer behind on its configuration, or with a backup at risk, is something to follow up on: the Console never blocks a computer, a person or a transfer because of a report. The privacy policy sets out exactly what a report holds, in [section 8](/privacy#managed)." }
         ]
       },
