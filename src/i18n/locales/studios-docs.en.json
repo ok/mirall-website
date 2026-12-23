@@ -396,6 +396,7 @@
               { "type": "image", "src": "/studios-docs-managed-activity-log.webp", "alt": "Mirall's Activity Log settings on a connected computer: Record activity and Keep events for 365 days are locked and read Set by Northlight Pictures.", "width": 1344, "height": 1165 },
               { "type": "p", "text": "To see what it manages, open **Profile → About Mirall → Organization**, or **Open organization** in the command palette. The page lists the managed settings by settings page, with your organization's support links." },
               { "type": "image", "src": "/studios-docs-managed-organization.webp", "alt": "Mirall's Organization page: Managed by Northlight Pictures, the managed Activity Log settings, the support page and email, and Leave organization.", "width": 1344, "height": 1165 },
+              { "type": "p", "text": "To connect from a script instead, use the [mirall command](/docs/guides/use-the-command-line). `mirall organization preview <code>` says which organization a code belongs to, and `mirall organization accept --code-stdin --yes` reads the code from standard input and connects." },
               { "type": "p", "text": "To leave, click **Leave…** on that page, then **Leave**. The settings it managed go back to yours. Backups already on its share stay there, encrypted with your passphrase." },
               { "type": "note", "text": "While connected, Mirall tells your organization this computer's name, its Mirall version and operating system, which of the organization's settings are in effect, and whether its backup is working — and that it left, when you leave. If the organization has activity sent to it, Mirall also sends what happened on this computer and when; **Settings → Activity Log** says when this is on. Never your files, the names of your spaces, or who you share with. The [privacy policy](/privacy#managed) has the details." }
             ],
@@ -609,7 +610,8 @@
             ["Application menu", "**Organization → Managed by <organization>…** opens the same page. It sits beside **Preferences…**: in the **Mirall** menu on macOS, in **File** on Windows and Linux."],
             ["Activity sent to the organization", "While it is on, **Settings → Activity Log** and the organization's page read **Activity on this computer is sent to <organization>**."],
             ["Settings", "Each setting the organization manages reads **Set by <organization>** and can't be changed. A folder it sets is shown read-only, with a Copy button."],
-            ["Activity Log", "While the organization keeps recording on, **Delete the log** is unavailable and the log can't be set to keep events for a shorter time; **Export as JSON** and **Check a File** still work."]
+            ["Activity Log", "While the organization keeps recording on, **Delete the log** is unavailable and the log can't be set to keep events for a shorter time; **Export as JSON** and **Check a File** still work."],
+            ["Relay", "When the organization changes the relay, Mirall reconnects by itself once no transfer is moving, and says **Your organization changed your relay. Mirall reconnected to apply it.**"]
           ]
         },
         "related": [
@@ -629,12 +631,15 @@
             ["Reports", "1.13.0", "The computer's name, Mirall version, operating system, applied configuration and backup, shown in **Instances**. An older Mirall never appears there."],
             ["Sent activity", "1.15.0", "With **Send activity to this Console** on, the computer's activity appears in **Computer activity**. An older Mirall refuses the whole profile version that turns it on, and keeps the configuration it already has."],
             ["Kept activity", "1.14.0", "While your organization keeps recording, **Keep activity for** can't be shortened, even when the profile doesn't set it. On 1.13, with **Record local activity** required and **Keep activity for** not set, the person can choose a shorter time, which deletes older entries: set **Keep activity for** in the profile to lock it."],
-            ["Connect dialog", "1.14.0", "Lists what the organization sees and never sees before the person connects. On 1.13 the dialog asks to connect without that list."]
+            ["Connect dialog", "1.14.0", "Lists what the organization sees and never sees before the person connects. On 1.13 the dialog asks to connect without that list."],
+            ["Private relay kept apart", "1.16.0", "Someone with a private relay of their own shows an open relay you set a fresh key. An older Mirall shows it the key of the private relay."],
+            ["`mirall organization`", "1.16.0", "The [mirall command](/docs/reference/mirall-command) shows, previews, accepts and leaves an organization's configuration. An older Mirall has no command."]
           ]
         },
         "list": [
           "**Instances** shows the Mirall version of every computer that reports. The Console never blocks a computer because of its version.",
-          "A setting that waits for a Mirall release is shown in the profile editor with the release it waits for, and can't be set until then."
+          "A setting that waits for a Mirall release is shown in the profile editor with the release it waits for, and can't be set until then.",
+          "Mirall 1.16.0 and later need macOS 13 Ventura or later. A Mac on macOS 12 stays on 1.15."
         ],
         "related": [
           { "label": "Settings the Console manages", "to": "/studios/documentation/reference/managed-settings" },
