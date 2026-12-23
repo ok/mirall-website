@@ -516,20 +516,20 @@
     "lastmod": "2026-12-12"
   },
   "/studios": {
-    "hash": "9badcd6377af7847",
-    "lastmod": "2026-12-13"
+    "hash": "8b327fea54ef56ed",
+    "lastmod": "2026-12-23"
   },
   "/studios/configuration": {
-    "hash": "3088ded4688e26e8",
-    "lastmod": "2026-12-04"
+    "hash": "739d551abe4a3f5c",
+    "lastmod": "2026-12-23"
   },
   "/studios/backup": {
     "hash": "7c87aa72033bc2d4",
     "lastmod": "2026-12-04"
   },
   "/studios/activity-log": {
-    "hash": "f92b15a81588bd5d",
-    "lastmod": "2026-12-04"
+    "hash": "0fff499d6ed8eea5",
+    "lastmod": "2026-12-23"
   },
   "/studios/relay": {
     "hash": "0606e8705f22ff9c",
@@ -540,20 +540,20 @@
     "lastmod": "2026-12-04"
   },
   "/studios/console": {
-    "hash": "1ecacde2500d8665",
-    "lastmod": "2026-12-13"
+    "hash": "0c0893b28b39b943",
+    "lastmod": "2026-12-23"
   },
   "/studios/changelog": {
-    "hash": "ef53c3d75e1222bd",
-    "lastmod": "2026-12-13"
+    "hash": "0fb27f95ebe23379",
+    "lastmod": "2026-12-23"
   },
   "/studios/changelog/2026-12-13": {
-    "hash": "6b119410c9208ff9",
-    "lastmod": "2026-12-13"
+    "hash": "60ae20529b44d061",
+    "lastmod": "2026-12-23"
   },
   "/studios/changelog/2026-11-24": {
-    "hash": "fe88557510ec261b",
-    "lastmod": "2026-12-12"
+    "hash": "1d575f025f731d73",
+    "lastmod": "2026-12-23"
   },
   "/studios/changelog/2026-11-20": {
     "hash": "8a81a06c2a26ea9e",
