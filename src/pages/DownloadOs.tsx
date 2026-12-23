@@ -13,7 +13,7 @@ import { formatDate, releasePath } from '../lib/changelog'
 type Os = 'mac' | 'windows' | 'linux'
 
 const OS: Record<Os, { Icon: Icon; operatingSystem: string }> = {
-  mac: { Icon: AppleLogo, operatingSystem: 'macOS 12 or later' },
+  mac: { Icon: AppleLogo, operatingSystem: 'macOS 13 or later' },
   windows: { Icon: WindowsLogo, operatingSystem: 'Windows 10 version 1903 or later, Windows 11' },
   linux: { Icon: LinuxLogo, operatingSystem: 'Linux' },
 }
