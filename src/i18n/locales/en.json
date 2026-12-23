@@ -3590,7 +3590,7 @@
   "privacy": {
     "label": "Legal",
     "title": "Privacy Policy",
-    "updated": "Last updated: December 2, 2026",
+    "updated": "Last updated: December 23, 2026",
     "intro": "Mirall is built so that we don't have your data — not as a promise, but as an architecture. Your files never pass through a server we control, because there is no such server. This policy sets out precisely what stays on your device, what necessarily leaves it, and the few cases where you choose to send something to us.",
     "sections": [
       {
@@ -3650,8 +3650,9 @@
           { "type": "subheading", "text": "4.2 Mirall's own records" },
           { "type": "p", "text": "Mirall keeps a record of your spaces, their members, the folders you mirror, and your transfers. That record is encrypted at rest with a key tied to your identity, so copying Mirall's data folder off your machine doesn't reveal it. Your profile ([2.2](/privacy#leaves-device)) is the exception: your display name, avatar, the names of the folders you share, and whom you approved into a space are stored as the members of your spaces receive them, unencrypted." },
           { "type": "subheading", "text": "4.3 The Activity Log" },
-          { "type": "p", "text": "Mirall keeps a log of what happens in your spaces and on this device's connection: who joined, left or was approved; which files and folders were shared, downloaded or mirrored, and by whom; requests Mirall refused; and when this device or a member went offline, came back, or connected through a relay. Each entry records the people involved, by name and identity key, the names of the space, file or folder, and when it happened." },
-          { "type": "p", "text": "The log stays on this device. It is never sent to other members or to us, and it is encrypted at rest along with Mirall's other records. Recording is on by default, and entries are deleted automatically after 90 days. **Settings → Activity Log** lets you turn recording off, keep entries for a different length of time, export the log to a file, or delete it." },
+          { "type": "p", "text": "Mirall keeps a log of what happens in your spaces and on this device's connection: who joined, left or was approved; which files and folders were shared, downloaded or mirrored, and by whom; requests Mirall refused; and when this device or a member went offline, came back, or connected through a relay. Each entry records the people involved, by name and identity key, the names of the space, file or folder, and when it happened. For a transfer, it also records when it started and ended, how long it ran, how often it paused, how much data moved, and how fast it went along the way." },
+          { "type": "p", "text": "The log stays on this device. It is never sent to other members or to us, and it is encrypted at rest along with Mirall's other records. An organization that manages this computer never receives how long a transfer ran or how fast it went. Recording is on by default, and entries are deleted automatically after 90 days. **Settings → Activity Log** lets you turn recording off, keep entries for a different length of time, export the log to a file, or delete it." },
+          { "type": "p", "text": "When someone downloads a file from you, Mirall also notes how long that took and its average speed with its own record of who has a copy. That note stays until you leave the space, even if you delete the log. While recording is off, no timing is kept for completed transfers." },
           { "type": "subheading", "text": "4.4 Your identity key" },
           { "type": "p", "text": "Your signing key is wrapped using your operating system's secure keychain, and the plaintext is not kept in Mirall's storage. The **Profile** page tells you which protection is active on your machine." },
           { "type": "note", "text": "To be exact about the limits of this: Mirall encrypts its own records, not your files. Your files are ordinary files on your disk, and what protects them on a lost or stolen device is your operating system's disk encryption, not Mirall. An exported Activity Log is an ordinary file too." }
