@@ -473,7 +473,7 @@
       "lede": "There's no Mirall cloud. Files go from one member's disk to another's over an encrypted connection. If the two computers can't connect directly, the data passes through a relay, and that relay can be one you run.",
       "diagramLabel": "Two studio computers connect directly over an encrypted connection. A blind relay you run forwards encrypted traffic only when a direct connection fails. The Mirall Console sends signed settings and never sees files.",
       "seesTitle": "What the Console sees",
-      "sees": ["Each computer's name", "Its Mirall version and operating system", "Which of its settings apply", "Whether its backups work"],
+      "sees": ["Each computer's name", "Its Mirall version and operating system", "Which of its settings apply", "Whether its backups work", "What happened on it and when, if you turn that on"],
       "neverTitle": "What it never sees",
       "never": ["Your files or their names", "The names of your spaces", "Who you share with"],
       "assure": ["Mirall keeps working when the Console is unreachable.", "A license never stops a transfer.", "Each person's backup is encrypted with their own passphrase."],
@@ -646,12 +646,12 @@
           "items": [
             { "title": "What this computer saw", "text": "Everything the person did, plus what the members they were connected to did in the spaces they share." },
             { "title": "Only what reached this computer", "text": "A transfer between two other members never reaches this computer, so it isn't recorded here. Neither is what someone does with a file after they have it." },
-            { "title": "Stays on the computer", "text": "Encrypted like Mirall's other records and never sent to peers. An event only leaves the computer if someone exports the log." }
+            { "title": "The names stay on the computer", "text": "The log is encrypted like Mirall's other records and never sent to peers. If you have activity sent to the Console, it gets what happened and when, never the names of people, files or spaces." }
           ]
         },
         "faq": [
-          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
-          { "q": "Can the Console read a computer's log?", "a": "No. The Console sees whether a computer applied your settings, not what is in its log." },
+          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization. To have activity sent to the Console, every computer on the profile needs 1.15 or later." },
+          { "q": "Can the Console read a computer's log?", "a": "Not the log itself. If you turn on Send activity to this Console, computers send what happened, when and how it ended, never the names of people, files or spaces. Only owners see it, it is kept for 90 days, and Mirall tells the person at the computer that it is on." },
           { "q": "Activity log or audit log?", "a": "The activity log is on each computer and records what happened in its spaces. The audit log is in the Console and records what your admins changed there." }
         ],
         "docs": [
@@ -782,7 +782,7 @@
           "titleLine2": "As many computers as they use.",
           "items": [
             { "title": "License keys", "text": "A key belongs to one person, not a computer, and carries their profile. Suspend it, resume it, or revoke it for good." },
-            { "title": "Members and roles", "text": "Owners and admins run the Console with you. Members can see every page but change nothing. Owners are asked to turn on two-factor authentication." },
+            { "title": "Members and roles", "text": "Owners and admins run the Console with you. Members can see every page except Computer activity, which only owners see, but change nothing. Owners are asked to turn on two-factor authentication." },
             { "title": "Instances", "text": "Each computer's Mirall version, whether its configuration is current and whether its backup works. Nothing on this page blocks anyone." }
           ]
         },
@@ -796,7 +796,7 @@
         },
         "faq": [
           { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
-          { "q": "What does the Console see?", "a": "Each computer's name, its Mirall version and operating system, which of your settings apply, and whether its backups work. Never your files, the names of your spaces or who you share with." },
+          { "q": "What does the Console see?", "a": "Each computer's name, its Mirall version and operating system, which of your settings apply, and whether its backups work. If you turn on Send activity to this Console, also what happened on each computer and when. Never your files, the names of your spaces or who you share with." },
           { "q": "What if we go over our seats?", "a": "Each person with an active key takes one seat, however many computers they use. Going over your plan shows on License keys; no transfer ever stops because of a license." },
           { "q": "What happens when we revoke a key?", "a": "It stops receiving configuration, frees its seat and retires its computers. Settings already applied stay applied, and anything already shared stays shared." }
         ],
@@ -2501,7 +2501,7 @@
         {
           "id": "activity-events",
           "title": "What the activity log records",
-          "intro": "Events fall into five kinds, which are also the filter buttons on the log. Every event is recorded on your device only.",
+          "intro": "Events fall into five kinds, which are also the filter buttons on the log. Every event is recorded on your device. If an organization manages it, that organization can have [what happened and when](/privacy#managed) sent to it.",
           "table": {
             "columns": ["Kind", "What it covers"],
             "rows": [
@@ -2614,7 +2614,7 @@
             { "type": "p", "text": "Every space Mirall creates or joins works this way, without exception. A space made before that became true can't be brought up to it: the key would have to be minted by whoever created the space and handed out to every member again, which is a coordinated change across everyone's devices rather than something your own copy can do. Such a space is marked **Unsupported** rather than left half-working." },
             { "type": "subheading", "text": "Your device at rest" },
             { "type": "p", "text": "Mirall's local bookkeeping — your list of spaces, mirrored folders, downloads, and similar details — is encrypted on your device with a key tied to your identity. Your identity itself is a signing key, wrapped using your operating system's secure keychain. Copying Mirall's data folder off your machine gives up neither your records nor your identity. On Linux this needs a keyring service such as GNOME Keyring or KWallet; on a desktop without one, the identity key is wrapped with a fixed key instead, and what protects it is your disk encryption. With [Keep sharing when Mirall is closed](/docs/guides/keep-sharing-when-closed) on, the key that unlocks your identity is also an item of its own in that keychain, **Mirall identity key**, so sharing can start without the window; on Linux without a keyring it lies unencrypted in a file only your user account can read. If that keychain changes underneath Mirall — after a reset or on a new user account — Mirall can't unlock your identity and offers to restore it from your backup." },
-            { "type": "p", "text": "The activity log is part of that bookkeeping: it's encrypted the same way, and it is never replicated to anyone. The only way an event leaves your device is if you export the log yourself." },
+            { "type": "p", "text": "The activity log is part of that bookkeeping: it's encrypted the same way, and it is never replicated to anyone. An event leaves your device only if you export the log, or if an organization that manages your computer has [its activity sent to it](/docs/explanation/activity-log-model): what happened and when, never the names of people, files or spaces." },
             { "type": "p", "text": "Your profile is not bookkeeping, and it is not encrypted. It is what the members of your spaces read from you: your display name and avatar, the names of the folders you share, the people you approved, and the invite links you made. They receive it as it is stored, so someone with a copy of Mirall's data folder can read it too. Your files, the names of your spaces and your activity are not in it." },
             { "type": "subheading", "text": "Unfriendly peers" },
             { "type": "p", "text": "Because peers talk to each other directly, Mirall assumes some of them may misbehave. Connection rate limits, size caps, and a firewall for badly-behaved peers keep a flood of requests or oversized data from exhausting your memory or CPU. Oversized avatars and over-long display names sent by a peer are rejected rather than rendered." },
@@ -2748,10 +2748,11 @@
         {
           "id": "activity-log-model",
           "title": "What the activity log can tell you",
-          "description": "What Mirall's activity log records, why it stays on your device and is never sent to peers, and what an export of it contains.",
+          "description": "What Mirall's activity log records, why it is never sent to peers, what an organization that manages your computer can receive, and what an export of it contains.",
           "blocks": [
             { "type": "p", "text": "The activity log is a record of what **your** device saw. It notes what you did — spaces created and left, files shared and downloaded — alongside what the members you're connected to did in the spaces you share with them." },
-            { "type": "p", "text": "It stays on your device. It is stored with Mirall's other records, encrypted the same way, and it is never replicated to peers: nobody can ask your device for it. Exporting it yourself is the only way an event leaves the machine, and an export holds raw identifiers — keys, paths, hashes — rather than the readable sentences the app shows you." },
+            { "type": "p", "text": "The log is kept on your device. It is stored with Mirall's other records, encrypted the same way, and it is never replicated to peers: no member can ask your device for it. You can export it yourself, and an export holds raw identifiers — keys, paths, hashes — rather than the readable sentences the app shows you." },
+            { "type": "p", "text": "On a computer an organization manages, the organization can have its activity sent to it. It receives what happened, when and how it ended, never the names of people, files or spaces, and nothing from before it turned this on. **Settings → Activity Log** says when this is on and names the organization. The [privacy policy](/privacy#managed) has the details." },
             { "type": "subheading", "text": "The stretches when nothing could happen" },
             { "type": "p", "text": "Every other kind of event records something that happened. The questions people actually bring to a log are usually about something that didn't — a file that never arrived, a member who never appeared. Those produce no rows at all, so silence reads as though the other side simply did nothing." },
             { "type": "p", "text": "The connection events are the log's answer to that. They mark the windows when this device was offline, or could reach nobody, and close them with how long the gap lasted and the cause Mirall settled on. An unexplained quiet afternoon becomes something you can point at. Members going quiet and coming back are recorded the same way — but only while your own connection is working, because a blocked device makes everyone look as though they left." },
@@ -3743,7 +3744,7 @@
         "id": "at-rest",
         "title": "On your computer",
         "blocks": [
-          {"type": "p", "text": "Mirall encrypts its own records: your spaces and their members, your downloads, the folders you mirror, and the activity log, which never leaves your computer unless you export it. Your identity key is encrypted with a key that the operating system's keychain protects, so a copy of Mirall's data folder can't be used to pass for you."},
+          {"type": "p", "text": "Mirall encrypts its own records: your spaces and their members, your downloads, the folders you mirror, and the activity log, which is never sent to other members. Your identity key is encrypted with a key that the operating system's keychain protects, so a copy of Mirall's data folder can't be used to pass for you."},
           {"type": "p", "text": "**Your files are not encrypted by Mirall.** What you share stays where it is on your disk, and what you download or mirror arrives as ordinary files. On a lost or stolen computer, what protects them is your operating system's disk encryption."},
           {"type": "p", "text": "**Your profile is not encrypted either**, because the members of your spaces read it from you: your display name and avatar, the names of the folders you share, whom you approved and the invite links you made."},
           {"type": "p", "text": "**On Linux without a keyring service** such as GNOME Keyring or KWallet, the identity key can only be wrapped with a fixed key, so disk encryption is what protects it. The **Profile** page shows which protection your computer has."},
@@ -3768,7 +3769,7 @@
         "blocks": [
           {"type": "p", "text": "With [Mirall for Studios](/studios), an organization can manage some settings on the computers it looks after. Each configuration it publishes is signed by the Mirall Console, whose key is built into the app, and encrypted so that only the computers holding the license keys it was published to can read it. A computer refuses a configuration that is older than the one it already has."},
           {"type": "p", "text": "Settings come in two kinds. **Security** settings, such as requiring the activity log or a backup, can only ever be made stricter: the Console refuses to relax one, and so does the app. **Policy** settings, such as the relay, are honoured by the app but not enforced by cryptography, so a modified copy of Mirall could ignore them. The person at the computer can always see what is managed, and can leave the organization, which hands their settings back to them."},
-          {"type": "p", "text": "A managed computer reports its name, Mirall version, operating system, the settings in effect and whether its backup works. Never its files, its spaces, or who it shares with. The [privacy policy](/privacy#managed) has the details."}
+          {"type": "p", "text": "A managed computer reports its name, Mirall version, operating system, the settings in effect and whether its backup works. Never its files, the names of its spaces, or who it shares with. The organization can also have the computer's activity sent to it: what happened, when and how it ended, never the names of people, files or spaces. Mirall shows on the computer when this is on. The [privacy policy](/privacy#managed) has the details."}
         ]
       },
       {
