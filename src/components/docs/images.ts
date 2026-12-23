@@ -13,6 +13,7 @@ import batchSelection from '../../assets/docs/batch-selection.webp?w=672;1008;13
 import downloadToMenu from '../../assets/docs/download-to-menu.webp?w=672;1008;1344&format=webp&as=srcset'
 import editFolderMirror from '../../assets/docs/edit-folder-mirror.webp?w=672;1008;1344&format=webp&as=srcset'
 import editFolder from '../../assets/docs/edit-folder.webp?w=672;1008;1344&format=webp&as=srcset'
+import fileMissing from '../../assets/docs/file-missing.webp?w=672;1008;1344&format=webp&as=srcset'
 import fileRecipients from '../../assets/docs/file-recipients.webp?w=672;1008;1344&format=webp&as=srcset'
 import folderBrowse from '../../assets/docs/folder-browse.webp?w=672;1008;1344&format=webp&as=srcset'
 import folderFilter from '../../assets/docs/folder-filter.webp?w=672;1008;1344&format=webp&as=srcset'
@@ -28,6 +29,7 @@ import networkStatus from '../../assets/docs/network-status.webp?w=672;1008;1344
 import onboarding from '../../assets/docs/onboarding.webp?w=672;1008;1344&format=webp&as=srcset'
 import peerDownloads from '../../assets/docs/peer-downloads.webp?w=672;1008;1344&format=webp&as=srcset'
 import transfers from '../../assets/docs/transfers.webp?w=672;1008;1344&format=webp&as=srcset'
+import settingsAppearance from '../../assets/docs/settings-appearance.webp?w=672;1008;1344&format=webp&as=srcset'
 import settingsBackup from '../../assets/docs/settings-backup.webp?w=672;1008;1344&format=webp&as=srcset'
 import settingsNetwork from '../../assets/docs/settings-network.webp?w=672;1008;1344&format=webp&as=srcset'
 import settingsNotifications from '../../assets/docs/settings-notifications.webp?w=672;1008;1344&format=webp&as=srcset'
@@ -56,6 +58,8 @@ const SRCSETS: Record<string, string> = {
   '/docs-activity-log.webp': activityLog,
   '/docs-add-folder-preview.webp': addFolderPreview,
   '/docs-check-a-file.webp': checkAFile,
+  '/docs-file-missing.webp': fileMissing,
+  '/docs-settings-appearance.webp': settingsAppearance,
   '/docs-member-actions.webp': memberActions,
   '/docs-remove-member.webp': removeMember,
   '/docs-transfer-details.webp': transferDetails,
