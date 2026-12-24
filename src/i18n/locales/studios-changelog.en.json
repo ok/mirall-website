@@ -46,11 +46,18 @@
     {
       "id": "2026-12-13",
       "date": "2026-12-13",
-      "title": "The menu says which organization manages a computer",
+      "title": "See what happens on your computers, and get help from Mirall",
+      "console": "0.7.0",
       "app": "1.15.0",
       "needs": "1.15",
       "items": [
+        { "where": "console", "text": "**Owners can see the activity of their organization's computers.** Lock Send activity to this Console on in a profile, and its computers send what happened and when. Computer activity lists it for 90 days, newest first. The names of people, files and spaces stay on the computer.", "tags": ["activity-log", "configuration"] },
+        { "where": "console", "text": "**The Overview sums up the week on your computers.** Once computers send their activity, owners see figures for security, transfers and forwarding there, and a failed integrity check appears under Needs attention.", "tags": ["activity-log", "console"] },
+        { "where": "console", "text": "**Every member can get help from Mirall.** The Get help page, in the sidebar and on the Overview, opens an email to support that already names your organization, its plan and the Console's version. It also links to what changed in that version.", "tags": ["console"] },
+        { "where": "console", "text": "**Each email domain has one organization.** A colleague who signs in from a domain that already has one is told its name and to ask an owner or admin for an invitation, instead of creating a second organization.", "tags": ["console"] },
+        { "where": "console", "text": "**Confirmation dialogs fit on a phone's screen.** A long one pushed its buttons out of reach; it now scrolls.", "tags": ["console"] },
         { "where": "app", "text": "**The menu says which organization manages a computer.** A managed Mirall has an Organization item beside Preferences, and Managed by <organization> opens the page with the managed settings, your support links and Leave.", "tags": ["console"], "doc": "/studios/documentation/reference/on-a-managed-computer" },
+        { "where": "app", "text": "**Administrators can open the Mirall Console from a managed computer.** The Organization page, the command palette and the Organization menu link to it, once the computer has a configuration that names its Console.", "tags": ["console"] },
         { "where": "app", "text": "**Connecting says that the organization never sees the names of a person's spaces.** The list of what an organization never sees is worded more exactly: files, the names of spaces, and who someone shares with.", "tags": ["console"], "doc": "/studios/documentation/guides/connect-to-an-organization" }
       ]
     },
