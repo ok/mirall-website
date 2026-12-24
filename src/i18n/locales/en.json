@@ -83,11 +83,11 @@
       },
       {
         "question": "Do both of us need to be online at the same time?",
-        "answer": "Yes. Files move directly between devices, so the person sharing a file has to be online and running Mirall while you download it — there's no server holding a copy in the middle. You don't have to sit and watch it, though: if either of you drops off, the transfer pauses and picks up where it left off the next time you're both online."
+        "answer": "Yes. Files move directly between devices, so the person sharing a file has to be online, with Mirall running or set to keep sharing after it is closed, while you download it — there's no server holding a copy in the middle. You don't have to sit and watch it, though: if either of you drops off, the transfer pauses and picks up where it left off the next time you're both online."
       },
       {
         "question": "Will Mirall work on my network?",
-        "answer": "Almost always, and with no setup — Mirall finds its own way through home and office routers, so there are no ports to forward and nothing to configure, beyond letting Mirall through when Windows asks on first launch. The exception is a network that blocks the traffic it needs to connect two devices directly, which some strict corporate firewalls, mobile routers and VPNs do. When that happens Mirall says so instead of leaving you guessing: it checks whether other people can actually reach you, names what's in the way, and lists what to try, in order. For the networks that stay shut, Mirall can route a connection through a relay — a machine you or someone you know runs, which forwards the traffic without being able to read it. And if none of that is enough, Mirall can save a diagnostics file — with your identifying details left out — to send us."
+        "answer": "Almost always, and with no setup — Mirall finds its own way through home and office routers, so there are no ports to forward and nothing to configure, beyond letting Mirall through if Windows asks. The exception is a network that blocks the traffic it needs to connect two devices directly, which some strict corporate firewalls, mobile routers and VPNs do. When that happens Mirall says so instead of leaving you guessing: it checks whether other people can actually reach you, names what's in the way, and lists what to try, in order. For the networks that stay shut, Mirall can route a connection through a relay — a machine you or someone you know runs, which forwards the traffic without being able to read it. And if none of that is enough, Mirall can save a diagnostics file — with your identifying details left out — to send us."
       },
       {
         "question": "What happens when I'm offline?",
@@ -176,7 +176,7 @@
     },
     "mac": {
       "seoTitle": "Download Mirall for Mac (Apple Silicon and Intel)",
-      "seoDescription": "Mirall for macOS 12 or later, on Apple Silicon and Intel Macs. Signed and notarized by Apple, and it updates itself. Free peer-to-peer file transfer.",
+      "seoDescription": "Mirall for macOS 13 or later, on Apple Silicon and Intel Macs. Signed and notarized by Apple, and it updates itself. Free peer-to-peer file transfer.",
       "title": "Mirall for Mac",
       "intro": "Send large files straight from your Mac to the people you share with. Nothing goes through a cloud, and there is no size cap.",
       "builds": [
@@ -185,7 +185,7 @@
       ],
       "which": "Not sure which Mac you have? Open the Apple menu and choose **About This Mac**. A **Chip** line means Apple Silicon; a **Processor** line means Intel.",
       "packageManager": { "text": "Or install it with [Homebrew](https://brew.sh), which picks the build for your Mac ([more about the Homebrew install](/docs/guides/install-with-a-package-manager)):", "command": "brew install --cask ok/tap/mirall" },
-      "requires": "macOS 12 Monterey or later",
+      "requires": "macOS 13 Ventura or later",
       "package": "A `.dmg` disk image, one for Apple Silicon and one for Intel, or the Homebrew cask `ok/tap/mirall`",
       "signing": "Signed and notarized by Apple",
       "updates": "Mirall updates itself in the background, whether you installed it from here or with Homebrew. A new version installs when you next quit and reopen Mirall, or straight away with **Restart now**.",
@@ -206,11 +206,11 @@
       "requires": "Windows 10 version 1903 or later, or Windows 11, on x64",
       "package": "An `.msix` package",
       "signing": "Signed with a code-signing certificate",
-      "updates": "Mirall updates itself in the background. A new version installs the next time you quit and reopen Mirall.",
+      "updates": "Mirall updates itself in the background. A new version installs the next time you quit and reopen Mirall, or when you click **Quit to Update** and open it again.",
       "steps": [
         { "title": "Open the package", "text": "Double-click `Mirall.msix` in your **Downloads** folder and choose **Install**." },
         { "title": "If Windows can't open it", "text": "When Windows says the app package can't be opened, [install it from PowerShell instead](/docs/guides/install-on-windows): one command, no administrator rights." },
-        { "title": "Allow Mirall through the firewall", "text": "On first launch Windows asks about **Mirall** and its background process, **bare**. Allow both, or devices on the same network can't reach each other ([how to fix it later](/docs/guides/allow-mirall-through-a-firewall))." }
+        { "title": "Allow Mirall through the firewall", "text": "On a network Windows treats as **Private**, the package already allows Mirall through. If Windows asks about **Mirall** or its background process, **bare**, on any other network, allow it, or devices on that network can't reach each other ([how to fix it later](/docs/guides/allow-mirall-through-a-firewall))." }
       ]
     },
     "linux": {
@@ -473,7 +473,7 @@
       "lede": "There's no Mirall cloud. Files go from one member's disk to another's over an encrypted connection. If the two computers can't connect directly, the data passes through a relay, and that relay can be one you run.",
       "diagramLabel": "Two studio computers connect directly over an encrypted connection. A blind relay you run forwards encrypted traffic only when a direct connection fails. The Mirall Console sends signed settings and never sees files.",
       "seesTitle": "What the Console sees",
-      "sees": ["Each computer's name", "Its Mirall version and operating system", "Which of its settings apply", "Whether its backups work"],
+      "sees": ["Each computer's name", "Its Mirall version and operating system", "Which of its settings apply", "Whether its backups work", "What happened on it and when, if you turn that on"],
       "neverTitle": "What it never sees",
       "never": ["Your files or their names", "The names of your spaces", "Who you share with"],
       "assure": ["Mirall keeps working when the Console is unreachable.", "A license never stops a transfer.", "Each person's backup is encrypted with their own passphrase."],
@@ -646,12 +646,12 @@
           "items": [
             { "title": "What this computer saw", "text": "Everything the person did, plus what the members they were connected to did in the spaces they share." },
             { "title": "Only what reached this computer", "text": "A transfer between two other members never reaches this computer, so it isn't recorded here. Neither is what someone does with a file after they have it." },
-            { "title": "Stays on the computer", "text": "Encrypted like Mirall's other records and never sent to peers. An event only leaves the computer if someone exports the log." }
+            { "title": "The names stay on the computer", "text": "The log is encrypted like Mirall's other records and never sent to peers. If you have activity sent to the Console, it gets what happened and when, never the names of people, files or spaces." }
           ]
         },
         "faq": [
-          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
-          { "q": "Can the Console read a computer's log?", "a": "No. The Console sees whether a computer applied your settings, not what is in its log." },
+          { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization. To have activity sent to the Console, every computer on the profile needs 1.15 or later." },
+          { "q": "Can the Console read a computer's log?", "a": "Not the log itself. If you turn on Send activity to this Console, computers send what happened, when and how it ended, never the names of people, files or spaces. Only owners see it, it is kept for 90 days, and Mirall tells the person at the computer that it is on." },
           { "q": "Activity log or audit log?", "a": "The activity log is on each computer and records what happened in its spaces. The audit log is in the Console and records what your admins changed there." }
         ],
         "docs": [
@@ -782,7 +782,7 @@
           "titleLine2": "As many computers as they use.",
           "items": [
             { "title": "License keys", "text": "A key belongs to one person, not a computer, and carries their profile. Suspend it, resume it, or revoke it for good." },
-            { "title": "Members and roles", "text": "Owners and admins run the Console with you. Members can see every page but change nothing. Owners are asked to turn on two-factor authentication." },
+            { "title": "Members and roles", "text": "Owners and admins run the Console with you. Members can see every page except Computer activity, which only owners see, but change nothing. Owners are asked to turn on two-factor authentication." },
             { "title": "Instances", "text": "Each computer's Mirall version, whether its configuration is current and whether its backup works. Nothing on this page blocks anyone." }
           ]
         },
@@ -796,7 +796,7 @@
         },
         "faq": [
           { "q": "Which Mirall version do computers need?", "a": "Mirall 1.13 or later, the version that connects to an organization." },
-          { "q": "What does the Console see?", "a": "Each computer's name, its Mirall version and operating system, which of your settings apply, and whether its backups work. Never your files, the names of your spaces or who you share with." },
+          { "q": "What does the Console see?", "a": "Each computer's name, its Mirall version and operating system, which of your settings apply, and whether its backups work. If you turn on Send activity to this Console, also what happened on each computer and when. Never your files, the names of your spaces or who you share with." },
           { "q": "What if we go over our seats?", "a": "Each person with an active key takes one seat, however many computers they use. Going over your plan shows on License keys; no transfer ever stops because of a license." },
           { "q": "What happens when we revoke a key?", "a": "It stops receiving configuration, frees its seat and retires its computers. Settings already applied stay applied, and anything already shared stays shared." }
         ],
@@ -896,7 +896,7 @@
         },
         {
           "symptom": "A folder is too big to share, or a space won't take more files",
-          "check": "A shared folder holds up to **5,000 files** — the preview says so, and **Add Folder** stays unavailable — and a space takes up to **100 files** shared on their own. Every file counts, including generated or hidden folders such as `node_modules` and `.git`. Share a smaller folder, split it into several shares, or gather loose files into a folder and share that.",
+          "check": "A shared folder holds up to **50,000 files** — the preview says so, and **Add Folder** stays unavailable — and a space takes up to **100 files** shared on their own. Every file counts, including generated or hidden folders such as `node_modules` and `.git`. Share a smaller folder, split it into several shares, or gather loose files into a folder and share that.",
           "linkLabel": "Share a whole folder",
           "to": "/docs/guides/share-a-folder"
         },
@@ -943,6 +943,12 @@
           "to": "/docs/guides/back-up-mirall"
         },
         {
+          "symptom": "Mirall says your identity is running on another computer",
+          "check": "Two computers run Mirall as you, usually after a restore while the old computer was still in use. Changes are paused on both. Quit Mirall on the computer you want to retire, then click **Keep using this computer** on the other; the button is unavailable while both are connected. If the banner reads **Your records split between two computers**, both already made changes: keep only one of them.",
+          "linkLabel": "How backups work",
+          "to": "/docs/explanation/backups"
+        },
+        {
           "symptom": "Desktop notifications don't arrive",
           "check": "**Mute when Mirall is focused** is on to start with, so nothing pops up while Mirall's window is in front, and **Online status changes** and **Download paused** start switched off. Mirall can't see your operating system's own settings either: check that Focus or Do Not Disturb is off and that notifications are allowed for Mirall.",
           "linkLabel": "Configure notifications",
@@ -950,7 +956,7 @@
         },
         {
           "symptom": "Mirall shows “Mirall needs to be restarted”, “Mirall's background service stopped” or “Mirall is already running”",
-          "check": "**Mirall needs to be restarted** means parts of Mirall no longer match, usually after an update: quit Mirall completely and open it again, and reinstall the latest version if it keeps coming back. **Mirall's background service stopped** means the part that runs in the background failed several times in a row — quit and reopen Mirall, and if it happens again, tell us with **Send Feedback**. **Mirall is already running** means another copy — a beta beside the regular app, say — is using the same data: quit the other copy, then quit this one and open it again.",
+          "check": "**Mirall needs to be restarted** means parts of Mirall no longer match, usually after an update: quit Mirall completely and open it again, and reinstall the latest version if it keeps coming back. **Mirall's background service stopped** means the part that runs in the background failed several times in a row — quit and reopen Mirall, and if it happens again, tell us with **Send Feedback**. **Mirall is already running** means another copy — a beta beside the regular app, say — is using the same data: quit the other copy, then quit this one and open it again. If **Keep sharing when Mirall is closed** is on, quitting leaves the sharing running, so choose **Stop Sharing and Quit** in Mirall's menu or its tray icon instead.",
           "linkLabel": "Update Mirall",
           "to": "/docs/guides/update-mirall"
         }
@@ -1186,7 +1192,7 @@
                   { "title": "Check both devices are running Mirall", "text": "A join request travels straight from one device to the other, so a member of the space has to be online and running Mirall at the moment the link is used. A closed app or a sleeping laptop on your side is enough to stall it. Running in the background counts — Mirall in the menu bar or the notification area is reachable." },
                   { "title": "Look where the request actually appears", "text": "The banner is **inside the space**. From the Shared Spaces overview all you get is a **“1 waiting”** pill on that space's tile. Mirall also raises a notice with a **Review** button, and a desktop notification — unless **Join requests** is switched off in **Settings → Notifications**, or Mirall isn't running at all." },
                   { "title": "Check your own connection", "text": "Open your **Profile** page and click **Connection**. If the headline reads **Connecting to the Mirall network…** rather than **Network is healthy**, nothing can reach you yet. Read the **Suggestions** under the headline — that is where the warnings about your network type appear, such as **Your connection uses changing ports** or **Your network keeps dropping traffic to the Mirall network**. A relay carries the connections a network like that will not." },
-                  { "title": "Rule out a firewall or a VPN", "text": "Mirall connects over UDP, and a VPN, a company network, or a firewall that blocks it will stop two devices finding each other. On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare** — Windows asks about each on first launch, and those prompts are easy to dismiss by accident. A Linux firewall can keep two devices on the same network apart in the same way; [Allow Mirall through your firewall](/docs/guides/allow-mirall-through-a-firewall) has the rule for it. If you are on a VPN, try again with it off. Sharing a phone's connection has the same effect: both devices end up behind the carrier's network, where a direct connection often cannot be made." },
+                  { "title": "Rule out a firewall or a VPN", "text": "Mirall connects over UDP, and a VPN, a company network, or a firewall that blocks it will stop two devices finding each other. On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare**. Mirall's package allows both on **Private** networks; on a **Public** one they need your permission. A Linux firewall can keep two devices on the same network apart in the same way; [Allow Mirall through your firewall](/docs/guides/allow-mirall-through-a-firewall) has the rule for it. If you are on a VPN, try again with it off. Sharing a phone's connection has the same effect: both devices end up behind the carrier's network, where a direct connection often cannot be made." },
                   { "title": "Leave both apps running", "text": "A device that is waiting keeps knocking on its own, so once you are reachable the request arrives without anyone having to paste the link again." }
                 ] },
                 { "type": "note", "text": "**Auto-approve** changes none of this. It removes the decision, not the hand-over: the link carries the address of the space, never the key to it, so a device that is already a member still has to be reachable to let someone in. Until one is, the person joining waits exactly as they would without it." }
@@ -1294,7 +1300,11 @@
                 { "type": "p", "text": "Each file you share shows how many members already have it — see [See who has your file](/docs/guides/see-who-is-downloading)." },
                 { "type": "note", "text": "Want to share a whole folder instead of picking files? See **Share a whole folder**." },
                 { "type": "subheading", "id": "unshare-a-file", "text": "Stop sharing a file" },
-                { "type": "p", "text": "Hover over a file you added, or move to it with the keyboard, and click the trash button — **Unshare from Space** — so it's no longer offered to other members. To remove several at once, tick them and use **Unshare N** (see [Download or unshare several files at once](/docs/guides/select-several-files)). Files members have already downloaded stay on their devices — unsharing only stops offering new copies. Your own original is untouched." }
+                { "type": "p", "text": "Hover over a file you added, or move to it with the keyboard, and click the trash button — **Unshare from Space** — so it's no longer offered to other members. To remove several at once, tick them and use **Unshare N** (see [Download or unshare several files at once](/docs/guides/select-several-files)). Files members have already downloaded stay on their devices — unsharing only stops offering new copies. Your own original is untouched." },
+                { "type": "subheading", "id": "locate-a-missing-file", "text": "Reconnect a file whose folder is gone" },
+                { "type": "p", "text": "When the folder a file was in is moved, renamed, or on a drive that isn't connected, the file stays in the space and reads **File is missing on disk**. Members see it as **Not available** and can't download it until it's back. Reconnect the drive and it returns by itself. If the file is somewhere else now, click the folder button on its row, **Locate file…**, and pick it." },
+                { "type": "image", "src": "/docs-file-missing.webp", "alt": "A Mirall space with three shared files, one of them marked File is missing on disk with a warning sign and a note that members can't download it", "width": 1344, "height": 1165 },
+                { "type": "note", "text": "A file you delete while its folder is still there simply leaves the space." }
               ]
             },
             {
@@ -1346,7 +1356,7 @@
                 { "type": "subheading", "text": "Speed and limits" },
                 { "type": "p", "text": "**Speed** shows your current download and upload speed, and a chart of both over **5 min**, **1 hour** or **Today**, with download above the line and upload below it. Point at the chart to read the speeds at that moment. What a mirrored folder fetches counts toward the download speed." },
                 { "type": "p", "text": "**Transfer Limits** sets the download and the upload limit from a menu: **Unlimited**, **1 MB/s**, **5 MB/s** or **25 MB/s**. **Custom…** and **Network Settings** open **Settings → Network**, where you can type a figure of your own." },
-                { "type": "note", "text": "A download is listed while it is running, waiting, paused or failed. A file its owner is still indexing isn't listed yet, and a finished download leaves the page." }
+                { "type": "note", "text": "A download is listed while it is running, waiting, paused or failed. A file its owner is still indexing isn't listed yet, and a finished download leaves the page. With many files in one state, the page shows the first 50 and says how many more there are." }
               ],
               "related": [
                 { "label": "Pause, resume, cancel, or retry a transfer", "to": "/docs/guides/manage-a-transfer" },
@@ -1704,8 +1714,12 @@
                   { "text": "Choose your backup folder itself — the one you picked when you set up the backup, not the folder around it. Mirall reads **Found your backup** and when it was last made. Any other folder reads **This folder holds no Mirall backup**." },
                   { "text": "Type your passphrase and click **Show backups**." },
                   { "text": "Pick a backup. The newest, marked **Latest**, is usually right. An older one can be marked **Before a drop Mirall couldn't explain** or **Before you left “<space>”** — choose that if the newer backup lost something you need. The newer one then reads **holds less than an earlier backup**." },
+                  { "text": "Tick **My old computer no longer runs Mirall**. If another computer backed up into this folder recently, Mirall says when: make sure Mirall is quit there first." },
                   { "text": "Click **Restore**. Mirall restarts and opens your data." }
                 ] },
+                { "type": "subheading", "id": "files-missing-after-a-restore", "text": "Copy your shared files back" },
+                { "type": "p", "text": "A backup holds the lists of what you share, not the files. Copy the files back into the folders they were in. Until you do, they stay in the space, and a shared folder that is still incomplete reads **Files missing** and says how many files are not back." },
+                { "type": "p", "text": "If some of them are gone for good, open the folder and choose **Stop sharing missing files**. Every file that isn't in the folder at that moment leaves the space, and mirrors remove their copies, so copy back what you want to keep first." },
                 { "type": "subheading", "text": "While Mirall checks with the people you share with" },
                 { "type": "p", "text": "Your spaces and files are there at once, but a backup can be older than what your contacts last saw from you. So until someone you share a space with confirms nothing newer exists, a banner reads **Your data is restored — Mirall is checking with the people you share with before you can make changes.** Until then you can't change your profile, create a space, approve join requests, or share in a space that is still being checked. Those controls say **Available once Mirall has checked with the people you share with.**" },
                 { "type": "p", "text": "**Details** opens **Settings → Backup**, which follows the check: **Waiting for someone you share a space with to come online…**, then **Receiving your profile…**, and finally **Your profile is confirmed — you can change it again.** If nobody comes online, ask anyone in one of your spaces for an invite code and use **Rejoin with invite**: you rejoin without approval, and your profile comes back through them." }
@@ -1740,7 +1754,7 @@
               "description": "What the ring around your avatar means when other people can't reach you, and how to work through Mirall's Connection Problem page.",
               "intro": "Mirall judges whether other people can actually reach this device, not just whether you have internet — so it can tell you your network is the problem instead of leaving you to guess.",
               "blocks": [
-                { "type": "p", "text": "Your avatar gains a soft pulsing ring when something is wrong — red when Mirall can't reach other people at all, amber when it can reach some but not others. No ring means you're connected and ready." },
+                { "type": "p", "text": "Your avatar gains a soft pulsing ring when something is wrong — red when Mirall can't reach other people at all, amber when it can reach some but not others. No ring means you're connected and ready. On your **Profile** page, the **Connection** row wears the same ring and names the problem, such as **Limited connection**." },
                 { "type": "p", "text": "A problem also raises a notification that stays up until it clears. Its **What can I do?** action opens the **Connection Problem** page. You land on that page directly if you open Mirall with no spaces yet and a connection that isn't working." },
                 { "type": "subheading", "text": "The Connection Problem page" },
                 { "type": "p", "text": "It opens with a verdict in plain language and what that means for you:" },
@@ -1755,7 +1769,7 @@
                 { "type": "subheading", "text": "Things worth checking" },
                 { "type": "bullets", "items": [
                   "**A VPN.** Many route or block the traffic Mirall needs. Try again with it off.",
-                  "**Your firewall.** On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare** — Windows asks about each on first launch, and those prompts are easy to dismiss by accident. On Linux, a firewall that refuses incoming traffic keeps two devices on the same network apart; [Allow Mirall through your firewall](/docs/guides/allow-mirall-through-a-firewall) has the rule for it.",
+                  "**Your firewall.** On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall** and check that both of Mirall's entries are ticked for both **Private** and **Public**. One is named **Mirall** and the other, its background process, **bare**. Mirall's package allows both on **Private** networks; on a **Public** one they need your permission. On Linux, a firewall that refuses incoming traffic keeps two devices on the same network apart; [Allow Mirall through your firewall](/docs/guides/allow-mirall-through-a-firewall) has the rule for it.",
                   "**A company or campus network.** Strict networks often block a direct connection between two devices outright.",
                   "**A phone's shared connection.** Tethering puts both devices behind the carrier's network, where a direct connection frequently cannot be made."
                 ] },
@@ -1780,7 +1794,7 @@
                 { "type": "subheading", "text": "On Windows" },
                 { "type": "steps", "items": [
                   { "title": "Open the list of allowed apps", "text": "Open **Windows Security → Firewall & network protection → Allow an app through firewall**." },
-                  { "title": "Find Mirall's two entries", "text": "Mirall has two entries in the list: **Mirall** for the app, and **bare** for its background process. Windows asks about each of them on first launch, so a prompt that was dismissed leaves its entry without permission." },
+                  { "title": "Find Mirall's two entries", "text": "Mirall has two entries in the list: **Mirall** for the app, and **bare** for its background process. Mirall's package allows both on networks Windows treats as **Private**, so a **Public** network is where permission is usually missing." },
                   { "title": "Tick Private and Public on both", "text": "Windows applies the permission per type of network: a Wi-Fi it treats as **Public** ignores a tick under **Private**. Tick both columns on both entries." }
                 ] },
                 { "type": "subheading", "text": "On Linux" },
@@ -1887,7 +1901,7 @@
                   { "text": "Click **Preview what's included** if you'd like to read the file first. It shows exactly what will be saved." },
                   { "text": "Click **Save diagnostics**, then attach the file to your message." }
                 ] },
-                { "type": "p", "text": "The file describes how your network behaves — not what you share or who you share it with. With **Remove identifying details** on, your IP address, keys and space names are shortened or left out." },
+                { "type": "p", "text": "The file describes how your network behaves — not what you share or who you share it with. With **Remove identifying details** on, your IP address, keys and space names are shortened or left out. It also covers the time Mirall was sharing without its window." },
                 { "type": "p", "text": "**Include detailed logs** is for a problem we can't reproduce. Switching it on turns detailed logging on straight away, so reproduce the problem first and save the file afterwards — otherwise the lines we need are the ones that were never recorded. Logging stays on while you go to other screens to reproduce the problem, and switches off once the file is saved." },
                 { "type": "note", "text": "Turning **Remove identifying details** off saves the same file with nothing withheld, and the preview says so in as many words. Only do that if we've asked you to." }
               ],
@@ -1995,17 +2009,85 @@
               "description": "Keep Mirall running in the menu bar or system tray so transfers continue with the window closed, start it at login, or quit it outright.",
               "blocks": [
                 { "type": "p", "text": "Mirall lives in your menu bar (macOS) or system tray (Windows and Linux). Closing the window keeps the app running so peers stay connected, transfers keep going, and notifications still arrive — click the icon to bring the window back." },
-                { "type": "p", "text": "**Settings → General** lets you opt out: **Show Mirall in the menu bar** on macOS, **Run in the background** on Windows and Linux. **Launch at login** starts Mirall quietly with your computer." },
+                { "type": "p", "text": "**Settings → General** lets you opt out: **Show Mirall in the menu bar** on macOS, **Run in the background** on Windows and Linux. **Launch at login** starts Mirall quietly with your computer. To keep your files reachable after you quit as well, see [Keep sharing when Mirall is closed](/docs/guides/keep-sharing-when-closed)." },
                 { "type": "p", "text": "To quit Mirall outright rather than close it to the tray, use **File → Quit Mirall** (`Ctrl + Q`) on Windows and Linux, or **Mirall → Quit** (`Cmd + Q`) on macOS." }
+              ]
+            },
+            {
+              "id": "keep-sharing-when-closed",
+              "title": "Keep sharing when Mirall is closed",
+              "description": "Keep your files reachable after you quit Mirall: sharing starts when you log in and runs without the window. How to switch it on, pause it and turn it off.",
+              "intro": "Files you share can be downloaded only while Mirall is sharing. Let that part run on its own, and members can reach your files without the app being open.",
+              "blocks": [
+                { "type": "steps", "items": [
+                  { "text": "Open **Settings → General**." },
+                  { "text": "Switch on **Keep sharing when Mirall is closed**. It reads **Switching… Sharing pauses for a moment.** while it changes over, then sharing carries on." }
+                ] },
+                { "type": "p", "text": "From then on, sharing starts when you log in to your computer and keeps running after you quit Mirall. Members can download what you share, your own downloads and mirrors continue, and opening Mirall shows all of it as usual. If sharing stops because of a crash, it starts again by itself." },
+                { "type": "p", "text": "The computer still has to be on, awake and logged in. The switch is available in an installed Mirall only." },
+                { "type": "subheading", "id": "stop-sharing-and-quit", "text": "Stop sharing for now" },
+                { "type": "p", "text": "With the switch on, quitting no longer stops sharing. To stop both, choose **Stop Sharing and Quit**, just above Quit in the menu of Mirall's tray or menu bar icon, and in the **Mirall** menu on macOS or the **File** menu on Windows and Linux. Sharing then stays off, also after you log in again, until you next open Mirall." },
+                { "type": "subheading", "text": "How it differs from the other two switches" },
+                { "type": "table", "columns": ["Switch", "What it does"], "rows": [
+                  ["Show Mirall in the menu bar / Run in the background", "Closing the window leaves Mirall running. Quitting stops it."],
+                  ["Launch at login", "Starts the Mirall app when you log in."],
+                  ["Keep sharing when Mirall is closed", "Starts only the sharing when you log in, and keeps it running after you quit."]
+                ] },
+                { "type": "p", "text": "They work independently, in any combination." },
+                { "type": "subheading", "text": "What it adds to your computer" },
+                { "type": "bullets", "items": [
+                  "**A login item.** On macOS it is listed under Mirall in **System Settings → General → Login Items**. On Windows it is a scheduled task, on Linux a systemd service of your user account.",
+                  "**A key.** So that sharing can start without the window, the key that unlocks your identity is also stored in your system's key store — the macOS Keychain, Windows Credential Manager or your Linux keyring — as **Mirall identity key**. On Linux without a keyring it is kept in a file that only your user account can read, and it is not encrypted there."
+                ] },
+                { "type": "p", "text": "Switching it off removes both." },
+                { "type": "note", "text": "While an update installs, sharing pauses. On Windows it resumes once you open Mirall again." }
+              ],
+              "related": [
+                { "label": "Run Mirall in the background", "to": "/docs/guides/background-mode" },
+                { "label": "Spaces, members & availability", "to": "/docs/explanation/spaces-members-availability" },
+                { "label": "Privacy & security model", "to": "/docs/explanation/privacy-security" }
+              ]
+            },
+            {
+              "id": "use-the-command-line",
+              "title": "Use Mirall from the command line",
+              "description": "Install the mirall command on macOS, Windows or Linux, share folders, invite people and download from a terminal, and use it in scripts with JSON output.",
+              "intro": "The `mirall` command does from a terminal or a script what you would otherwise click: spaces, sharing, transfers, backups and settings.",
+              "blocks": [
+                { "type": "subheading", "text": "Install it" },
+                { "type": "steps", "items": [
+                  { "text": "Open **Settings → Advanced** and find **Command line**." },
+                  { "text": "On macOS and Linux, switch on **Install the mirall command**. macOS may ask for an administrator's password, because the command goes into `/usr/local/bin`. On Linux it goes into `~/.local/bin`; if that folder is not on your `PATH`, the row says so." },
+                  { "text": "On Windows, the row **The mirall command** opens **App execution aliases** in Windows' settings. Switch **mirall** on there." },
+                  { "text": "Open a new terminal and run `mirall status`." }
+                ] },
+                { "type": "p", "text": "The command talks to the Mirall on this computer and starts nothing itself, so either Mirall has to be open or [Keep sharing when Mirall is closed](/docs/guides/keep-sharing-when-closed) has to be on." },
+                { "type": "subheading", "text": "Share a folder and invite someone" },
+                { "type": "code", "language": "sh", "text": "mirall spaces create \"Dailies\"\nmirall share folder add \"Dailies\" ~/Footage --preview\nmirall share folder add \"Dailies\" ~/Footage\nmirall members invite \"Dailies\" --expires-hours 24" },
+                { "type": "p", "text": "With `--preview`, Mirall counts what the folder holds and shares nothing. The last command prints an invite code to pass on. When someone uses it, `mirall members pending \"Dailies\"` lists the request, and `mirall members approve \"Dailies\" <name>` lets them in." },
+                { "type": "subheading", "text": "Fetch what others share" },
+                { "type": "code", "language": "sh", "text": "mirall share list \"Dailies\"\nmirall share download \"Dailies\" \"Stills\" --to ~/Downloads\nmirall transfers list --follow" },
+                { "type": "p", "text": "`--follow` prints the list again whenever something changes." },
+                { "type": "subheading", "text": "Use it in a script" },
+                { "type": "code", "language": "sh", "text": "mirall --wait=120 --json status" },
+                { "type": "p", "text": "`--json` prints one JSON object, `--wait` waits until Mirall is running and unlocked, and the exit code says what went wrong. A command that removes something asks first; in a script, pass `--yes`. Passphrases and private invites are read from standard input, so they don't end up in your shell's history." },
+                { "type": "p", "text": "`mirall --help` lists every command, and `mirall share folder add --help` explains one." }
+              ],
+              "related": [
+                { "label": "The mirall command", "to": "/docs/reference/mirall-command" },
+                { "label": "Keep sharing when Mirall is closed", "to": "/docs/guides/keep-sharing-when-closed" }
               ]
             },
             {
               "id": "appearance-and-language",
               "title": "Change the theme, display size and language",
-              "description": "Switch Mirall between light, dark and system themes, change the display size and zoom, and choose one of its five languages.",
+              "description": "Pick a theme for Mirall in its light or dark version, change the display size and zoom, and choose one of its five languages.",
               "blocks": [
                 { "type": "subheading", "id": "theme-and-display-size", "text": "Theme and display size" },
-                { "type": "p", "text": "Under **Settings → Appearance**, pick a **Theme Mode** — Light, System, or Dark (System follows your OS automatically). Set the **Display Size** to Compact, Cozy, Default, or Spacious, or step through any zoom level with `Cmd/Ctrl +`, `−`, and `0`. Your choice persists across restarts." },
+                { "type": "p", "text": "Under **Settings → Appearance**, pick a **Theme Mode** — Light, System, or Dark (System follows your OS automatically). Then pick a **Theme**, the colors for the whole app: **Mirall**, **Solarized**, **Catppuccin**, **Rosé Pine**, **Gruvbox** or **High contrast**. Each has a light and a dark version, and the Theme Mode decides which one you see. A theme applies the moment you pick it. **Change theme…** in the command palette takes you straight there." },
+                { "type": "image", "src": "/docs-settings-appearance.webp", "alt": "Mirall's Appearance settings with Theme Mode and Display Size above six theme cards: Mirall, which is picked, Solarized, Catppuccin, Rosé Pine, Gruvbox and High contrast", "width": 1344, "height": 1165 },
+                { "type": "note", "text": "A seasonal theme can stand in for one of these for a while. Its card says until when, and the usual theme returns after that day." },
+                { "type": "p", "text": "Set the **Display Size** to Compact, Cozy, Default, or Spacious, or step through any zoom level with `Cmd/Ctrl +`, `−`, and `0`. Your choice persists across restarts." },
                 { "type": "p", "text": "On Windows and Linux, **Auto-hide the menu bar** tucks the menu bar away until you press `Alt`. Keyboard shortcuts keep working either way." },
                 { "type": "subheading", "id": "change-language", "text": "Language" },
                 { "type": "p", "text": "Mirall ships in five languages — English, German, French, Spanish, and Italian. Your OS locale is detected on first launch. Switch any time under **Settings → Appearance → Language**; your choice persists across restarts." }
@@ -2081,7 +2163,7 @@
               "title": "Install Mirall with Homebrew",
               "intro": "On a Mac with [Homebrew](https://brew.sh), one command installs Mirall and picks the build for your Mac, Apple Silicon or Intel.",
               "blocks": [
-                { "type": "p", "text": "Mirall needs **macOS 12 Monterey or later**. In Terminal, run:" },
+                { "type": "p", "text": "Mirall needs **macOS 13 Ventura or later**. In Terminal, run:" },
                 { "type": "code", "language": "sh", "text": "brew install --cask ok/tap/mirall" },
                 { "type": "p", "text": "The first time, Homebrew adds the tap `ok/tap`, where the Mirall cask lives, then puts **Mirall** in your **Applications** folder. Open it from there or from Launchpad. The first time, macOS asks whether to open an app downloaded from the internet: choose **Open**." },
                 { "type": "subheading", "text": "Updates" },
@@ -2102,7 +2184,7 @@
               "title": "Update Mirall",
               "blocks": [
                 { "type": "p", "text": "Unless you choose otherwise, you don't have to do anything — Mirall checks for new versions on its own and downloads them in the background. A downloaded update is applied the next time you quit and reopen Mirall, on your schedule." },
-                { "type": "p", "text": "When an update has been downloaded, a banner appears at the top of the window (you can dismiss it), and the **About Mirall** row on your **Profile** page reads **v<version> is ready — restart Mirall to install it**. Open **About Mirall** to see the same under **Updates**, with **Restart now** to install it straight away on macOS and the Linux AppImage. While an update downloads, that page shows a progress bar with a percentage." },
+                { "type": "p", "text": "When an update has been downloaded, a banner appears at the top of the window (you can dismiss it), and the **About Mirall** row on your **Profile** page reads **v<version> is ready — restart Mirall to install it**. Open **About Mirall** to see the same under **Updates**, with **Restart now** to install it straight away on macOS and the Linux AppImage. On Windows the button is **Quit to Update**: Mirall quits so that Windows can install the new version, and you open it again yourself. While an update downloads, that page shows a progress bar with a percentage." },
                 { "type": "p", "text": "To look for a new version without waiting, click **Check now** on the About Mirall page, or run **Check for Updates** from the command palette." },
                 { "type": "subheading", "text": "Decide for each update yourself" },
                 { "type": "steps", "items": [
@@ -2112,6 +2194,7 @@
                 ] },
                 { "type": "p", "text": "A version you put off stays on offer: the **About Mirall** page reads **Update available: v<version>** with an **Update** button, and the command palette has **Update Mirall**. Setting **Install updates** back to **Automatically** downloads a waiting version at once. If you switch to **Notify me** while an update is downloading, the download finishes but isn't installed until you choose **Update**." },
                 { "type": "p", "text": "A Mirall installed with Homebrew updates itself the same way. `brew upgrade` leaves it alone, so there is nothing to run." },
+                { "type": "p", "text": "If Mirall [keeps sharing when it is closed](/docs/guides/keep-sharing-when-closed), that sharing pauses while an update installs. On Windows it resumes once you open Mirall again." },
                 { "type": "note", "text": "On Linux, a Mirall installed from a `.deb` package is updated by your package manager instead. The About Mirall page says so, and **Install updates** is locked." }
               ]
             }
@@ -2144,10 +2227,11 @@
                 ["Queued", "Grey", "A file you added along with others, waiting for the ones ahead of it to finish adding. Members already see it listed, as **Preparing…**."],
                 ["Paused", "Yellow", "A download stopped — because you paused it, or because it was interrupted. Resume to continue."],
                 ["Edited locally", "Yellow", "The copy on your device changed after it was downloaded and verified. In a mirror, the owner's version is restored and your edit kept as a conflicted copy."],
+                ["File is missing on disk", "Yellow", "A file you share whose folder has moved or isn't connected. Members can't download it until it's back. **Locate file…** points Mirall at its new place."],
                 ["Failed", "Red", "A transfer errored out, and the row says why. **Disk full**, **Permission denied** and **Download folder unavailable** clear on their own once you fix the cause; otherwise Retry to try again, or dismiss it."],
                 ["Available", "Grey", "The member who shared this file is online, so you can pull it. Click **Download to…** and pick a folder."],
                 ["Owner offline", "Grey", "A partly downloaded file whose sharer is offline. The download resumes on its own once they're back, and the file keeps **Discard Partial**."],
-                ["Not available", "Grey", "The file can't be obtained right now — usually because the member who shared it is offline, which its download button says. It turns **Available** once they're back."],
+                ["Not available", "Grey", "The file can't be obtained right now — usually because the member who shared it is offline, which its download button says. It turns **Available** once they're back. It also appears when the owner is online but their copy can't be reached."],
                 ["Drive not connected", "Grey", "You downloaded this file to a drive that isn't connected now. Reconnect the drive, or download it again somewhere else."]
               ]
             },
@@ -2167,6 +2251,7 @@
               ["Mirrored", "A folder another member shares that you keep as a live, read-only copy on your disk. It stays in sync as the owner changes it."],
               ["Paused", "Work on this folder is held. Either a mirror whose syncing you've paused, or a folder you share whose adding you've paused. Nothing moves until you resume it."],
               ["Folder is missing on disk", "A folder you share whose source folder has been moved or deleted. Point Mirall at its new location to reconnect it."],
+              ["Files missing", "A folder you share that you restored from a backup and haven't copied all files back into. Those files stay shared until you copy them back or stop sharing them."],
               ["Problem", "Mirall can't get past something on this folder — no permission to read it, a full disk, or a destination that's gone. Open the folder for the reason and a **Try again**."]
             ]
           }
@@ -2183,6 +2268,7 @@
               ["Syncing", "Blue", "A folder you mirror is still fetching files from its owner."],
               ["Paused", "Yellow", "You've held the folder's work — the reading, on one you share; the fetching, on one you mirror."],
               ["Missing", "Yellow", "A folder you share whose source has moved or gone. Members still see the last synced version."],
+              ["Files missing", "Yellow", "A folder you share still lacks files since a restore. The band says how many and offers **Stop sharing missing files**."],
               ["Problem", "Red", "Mirall hit something it can't get past — no permission, a full disk, or a destination that's gone. The band names the reason and offers **Try again**. Owner and mirrorers both see it, and it clears once the cause is fixed."],
               ["Owner offline", "Grey", "A folder you mirror whose owner is away while your copy is still short of theirs. It stops short of claiming to be up to date, and clears on its own when they're back."],
               ["Browse only", "Grey", "A folder someone else shares that you haven't mirrored. Download individual files, or mirror the whole thing."]
@@ -2212,6 +2298,8 @@
             "**Open Folder** — open a folder you share, or a mirror, in your OS file browser.",
             "**Delete Folder** — stop sharing a folder you own and remove it from the space.",
             "**Locate folder…** — point Mirall at a shared folder that's missing on disk, after moving or reconnecting it.",
+            "**Locate file…** — point Mirall at a file you share whose folder has moved or gone.",
+            "**Stop sharing missing files** — after a restore, take the files you haven't copied back out of the space.",
             "**Pause Download** / **Resume** — stop a running download and continue it later from where it stopped.",
             "**Cancel** — stop a running download outright and throw away what's been received.",
             "**Discard Partial** — throw away a paused or stalled download and free the space it was using.",
@@ -2238,6 +2326,7 @@
               ["List", "Download row", "A download that is running, waiting, paused or failed, with the buttons its row has in the space. A file from a folder is named with the folder in front."],
               ["List", "Mirrored folder row", "A folder you mirror that still has files to fetch, with a progress bar, a status — **Syncing**, **Owner offline**, **Paused** or **Problem** — and a line saying what is left, such as **Syncing 4 files from Michael · 460 MB to fetch**. Its buttons pause or resume the folder, try again after a problem, and open the folder. It shows no speed, and leaves the list once the folder is complete."],
             ["List", "Sending row", "A file of yours that at least one member is fetching, with who is downloading it and **Reveal in Folder**."],
+              ["List", "N more downloads", "Each state lists its first 50 downloads; this line counts the rest."],
               ["List", "No transfers right now", "Shown when nothing is listed."],
               ["Top right", "Pause Downloads / Resume Downloads", "Pauses every running or waiting download and every syncing mirrored folder, or resumes the paused ones once nothing is running. Hidden when neither applies."],
               ["Speed", "Download, Upload", "The current speed in each direction. Downloads by mirrored folders are included."],
@@ -2285,8 +2374,8 @@
             "**A favorite by number** — `Cmd/Ctrl + 1` to `9` for your first nine favorites, oldest first, also listed by name under **View → Go to Favorite**.",
             "**Command palette** — `Cmd/Ctrl + K` to search and jump to any space or run any action.",
             "**Profile**, the **Activity Log** and **Transfers** have chords of their own — `Cmd/Ctrl + Shift + P`, `Cmd/Ctrl + Shift + L` and `Cmd/Ctrl + Shift + T`. The header also carries **Transfers**, **Send Feedback**, **Settings** and your avatar on every screen.",
-            "**Network Status**, **Network Diagnostics**, **Advanced Network Details**, the **Settings** pages, **About Mirall**, **What's New**, **Send Feedback** and the documentation have no key of their own and are reached from the command palette. The palette also matches what a screen holds, so “dark mode” finds Appearance.",
-            "**Check for Updates**, **Back Up Now**, **Show Connection History** and **Export Activity Log** run from the command palette. **Back Up Now** is offered once a backup is set up; **Update Mirall** and **Restart to Update** replace **Check for Updates** while a new version is waiting.",
+            "**Network Status**, **Network Diagnostics**, **Advanced Network Details**, the **Settings** pages, **About Mirall**, **What's New**, **Send Feedback** and the documentation have no key of their own and are reached from the command palette. The palette also matches what a screen holds, so “dark mode” finds Appearance, and **Change theme…** opens it at the themes.",
+            "**Check for Updates**, **Back Up Now**, **Show Connection History** and **Export Activity Log** run from the command palette. **Back Up Now** is offered once a backup is set up; **Update Mirall**, **Restart to Update** and, on Windows, **Quit to Update** replace **Check for Updates** while a new version is waiting.",
             "**Invite to this space**, **Edit Space**, **Add to Favorites**, **Manage storage** and **Leave this space** are in the command palette while a space is open.",
             "**Open folder**, **Pause syncing** / **Resume syncing** and **Edit folder** are in the command palette while a folder is open, on a folder you share and one you mirror alike. Each entry names the folder it acts on, so the folder's own name finds it.",
             "**Locate folder** replaces **Open folder** when a folder you share has lost its source, and a folder you're only browsing offers the one entry, **Mirror … to disk**. **Delete Folder** and **Unmount Mirror** are kept out of the palette — they stay in the folder's own header menu."
@@ -2295,18 +2384,19 @@
         {
           "id": "settings",
           "title": "Settings",
-          "description": "Every page of Mirall's Settings (General, Appearance, Notifications, Network, Storage, Backup and Activity Log) and what each one controls.",
+          "description": "Every page of Mirall's Settings (General, Appearance, Notifications, Network, Storage, Backup, Activity Log and Advanced) and what each one controls.",
           "intro": "The gear icon opens Settings — your preferences for the app itself. Your profile, this device, and the version you're running live separately on the Profile page (click your avatar) and its About Mirall page.",
           "table": {
             "columns": ["Page", "What's there"],
             "rows": [
-              ["General", "Background mode — “Show Mirall in the menu bar” on macOS, “Run in the background” on Windows and Linux — Launch at login, **Show tips** — an occasional hint on the Shared Spaces screen about a feature you haven't used, at most one a week — and **Install updates**: **Automatically**, or **Notify me** to download a new version only when you choose Update."],
-              ["Appearance", "Theme Mode (Light / System / Dark), Display Size, Language, and — on Windows and Linux — auto-hide the menu bar."],
+              ["General", "Background mode — “Show Mirall in the menu bar” on macOS, “Run in the background” on Windows and Linux — Launch at login, [Keep sharing when Mirall is closed](/docs/guides/keep-sharing-when-closed), **Show tips** — an occasional hint on the Shared Spaces screen about a feature you haven't used, at most one a week — and **Install updates**: **Automatically**, or **Notify me** to download a new version only when you choose Update."],
+              ["Appearance", "Theme Mode (Light / System / Dark), Display Size, Theme — Mirall, Solarized, Catppuccin, Rosé Pine, Gruvbox or High contrast, each light and dark — Language, and — on Windows and Linux — auto-hide the menu bar."],
               ["Notifications", "Master switch, system sound, mute-when-focused, and a switch for each kind of alert — members and join requests, people coming and going, new shared files, someone getting your file, and downloads finishing, failing or pausing."],
               ["Network", "Transfer Limits — a download and an upload cap, each Unlimited, a preset, or a figure you type — and **Relay**, where you add the one relay this device uses and choose when it is reached for."],
               ["Storage", "Download Folder for New Spaces — with a warning when Mirall can't reach it — and Mirall's own App Storage, broken down by space, shared-file index, Activity Log, download history, the installed version and app updates, with **Free up** when there is enough to reclaim."],
               ["Backup", "Whether Mirall backs up automatically, the backup folder, and your passphrase — check it, change it, and whether Mirall reminds you to. The banner at the top says whether you're protected."],
-              ["Activity Log", "Whether activity is recorded, how long events are kept, **Check a File** to compare a file with your transfers, and actions to export or delete the log."]
+              ["Activity Log", "Whether activity is recorded, how long events are kept, **Check a File** to compare a file with your transfers, and actions to export or delete the log."],
+              ["Advanced", "**Command line**: install the [mirall command](/docs/guides/use-the-command-line) for terminals and scripts."]
             ]
           }
         },
@@ -2318,7 +2408,7 @@
             "columns": ["Group", "Row", "What it's for"],
             "rows": [
               ["Your profile", "Display name and picture", "Change either, then Save Changes — which appears once there's something to save. Propagates to every space you're in."],
-              ["This Device", "Connection", "Whether other people can reach you, and how many peers you're connected to. Opens Network Status — the full diagnostics, and where you save a diagnostics file."],
+              ["This Device", "Connection", "Whether other people can reach you, and how many peers you're connected to. When there is a problem, the row names it and wears the same pulsing ring as your picture. Opens Network Status — the full diagnostics, and where you save a diagnostics file."],
               ["This Device", "Backup", "Whether your data is backed up — **Backed up <when>**, **Your data is not backed up**, **Backup needs attention** — with a coloured dot. Opens Settings → Backup."],
               ["This Device", "Activity Log", "Opens the record of what happened in your spaces, and shows how many events are held."],
               ["App", "About Mirall", "The version you're running and whether an update is waiting. Opens the About Mirall page."],
@@ -2338,6 +2428,7 @@
               ["Updates", "Status", "**Mirall is up to date**, **Checking for updates…**, **Downloading an update** with a progress bar, **Update ready: v<version>**, **Update available: v<version>**, or **Couldn't check for updates**. On Linux installed from a `.deb` package it reads **Updated by your package manager**."],
               ["Updates", "Check now", "Checks for a new version straight away instead of waiting for the next automatic check."],
               ["Updates", "Restart now", "Appears once an update is ready, on macOS and the Linux AppImage. Quits Mirall and reopens it on the new version."],
+              ["Updates", "Quit to Update", "Appears once an update is ready, on Windows. Quits Mirall so Windows can install it; open Mirall again to be on the new version."],
               ["Updates", "Update", "Appears when **Install updates** is set to **Notify me** and a newer version is waiting. Downloads it; it installs the next time you reopen Mirall."],
               ["Mirall", "What's New", "Recent changes in Mirall."],
               ["Mirall", "Website, Support, Source Code", "Open Mirall's website, the support page, and the source code on GitHub in your browser."],
@@ -2410,7 +2501,7 @@
         {
           "id": "activity-events",
           "title": "What the activity log records",
-          "intro": "Events fall into five kinds, which are also the filter buttons on the log. Every event is recorded on your device only.",
+          "intro": "Events fall into five kinds, which are also the filter buttons on the log. Every event is recorded on your device. If an organization manages it, that organization can have [what happened and when](/privacy#managed) sent to it.",
           "table": {
             "columns": ["Kind", "What it covers"],
             "rows": [
@@ -2423,14 +2514,59 @@
           }
         },
         {
+          "id": "mirall-command",
+          "title": "The mirall command",
+          "description": "The mirall command's groups, options, exit codes and JSON output, for terminals and scripts on macOS, Windows and Linux.",
+          "intro": "`mirall <group> <command>` talks to the Mirall running on this computer. [Use Mirall from the command line](/docs/guides/use-the-command-line) covers installing it. `mirall --help` and `mirall <group> --help` list everything.",
+          "blocks": [
+            { "type": "subheading", "text": "Commands" },
+            { "type": "table", "columns": ["Group", "What it covers"], "rows": [
+              ["`status`", "What Mirall is doing on this computer. `--follow` keeps printing changes."],
+              ["`use`", "Show or choose the Mirall that commands talk to."],
+              ["`spaces`", "`list`, `show`, `create`, `join`, `leave`, `rename`, `set` (icon, download folder), `favorite`, `removed`, `dismiss`."],
+              ["`members`", "`list`, `pending`, `invite`, `approve`, `deny`, `remove`, `role`. `invite --auto-admit` lets in whoever holds the code, and needs `--expires-hours`."],
+              ["`share`", "`list`, `files`, `info`, `recipients`, `download`, and three groups of their own: `folder` for folders you share, `file` for single files, `mirror` for mirrors."],
+              ["`transfers`", "`list`, `pause-all`, `resume-all`, `pause`, `cancel`, `cancel-folder`, `cancel-adding`, `rates`."],
+              ["`settings`", "`show`, `download-folder`, `bandwidth` (in KB per second, `0` lifts a limit), `relay`."],
+              ["`service`", "`on`, `off`, `start`, `stop`, `restart`, `status` for [Keep sharing when Mirall is closed](/docs/guides/keep-sharing-when-closed). While the app is open, use its switch instead of `on`."],
+              ["`diagnostics`", "`ping`, `network`, `check`, `reconnect`, `relay-test`, `storage`, `free-up`, `logs`, `bundle`."],
+              ["`backup`", "`status`, `check-folder`, `setup`, `run`, `turn-off`, `folder`, `reminders`, `new-key`, `check-key`, `peek`, `snapshots`, `restore`. `restore` asks you to confirm that the old computer no longer runs Mirall."],
+              ["`activity`", "`list`, `export`, `stats`, `spaces`, `people`, `config`, `purge`, `check-file`."],
+              ["`profile`", "`show`, `set-name`, `keep-this-computer`."],
+              ["`organization`", "`show`, `preview`, `accept`, `leave`."]
+            ] },
+            { "type": "subheading", "text": "Options every command takes" },
+            { "type": "table", "columns": ["Option", "What it does"], "rows": [
+              ["`--json`", "Prints one JSON object instead of text."],
+              ["`--wait[=SECONDS]`", "Waits for Mirall to be running, answering and unlocked. 60 seconds unless you give a number."],
+              ["`--on <NAME>`", "The Mirall to talk to: `local`, or this computer's name."],
+              ["`--storage <FOLDER>`", "Talks to the Mirall of another data folder. For development and tests."],
+              ["`--help`", "Explains the command it follows."]
+            ] },
+            { "type": "subheading", "text": "Exit codes" },
+            { "type": "table", "columns": ["Code", "Meaning"], "rows": [
+              ["0", "Done"],
+              ["1", "Failed"],
+              ["2", "Wrong usage"],
+              ["3", "Mirall is not running"],
+              ["4", "Mirall is not answering"],
+              ["5", "Mirall is another version than the command"],
+              ["6", "Mirall is locked: open it to unlock your identity"],
+              ["7", "Connection refused"]
+            ] },
+            { "type": "subheading", "text": "JSON output" },
+            { "type": "p", "text": "A command that worked prints `{\"actor\": …, \"result\": …}`. One that failed prints `{\"actor\": …, \"error\": {\"code\": …, \"message\": …}}`. `\"restartRequired\": true` appears when a change takes effect only after `mirall service restart`." }
+          ]
+        },
+        {
           "id": "application-menu",
           "title": "Application menu",
           "intro": "Available on Windows and Linux as well as macOS. Items that act on a space are enabled only while one is open.",
           "table": {
             "columns": ["Menu", "Items"],
             "rows": [
-              ["Mirall (macOS)", "About Mirall — opens the About Mirall page; Preferences… (⌘,); Services; Hide / Hide Others / Show All; Quit."],
-              ["File", "New Space (⌘/Ctrl-N); Join Space (⌘/Ctrl-J); Add Files… (⌘/Ctrl-U); Add Folder… (⌘/Ctrl-Shift-U); Invite People…. On macOS, also Close. On Windows and Linux, also Preferences… (Ctrl-,) and Quit Mirall (Ctrl-Q)."],
+              ["Mirall (macOS)", "About Mirall — opens the About Mirall page; Preferences… (⌘,); Services; Hide / Hide Others / Show All; Stop Sharing and Quit, while Mirall [keeps sharing when closed](/docs/guides/keep-sharing-when-closed); Quit."],
+              ["File", "New Space (⌘/Ctrl-N); Join Space (⌘/Ctrl-J); Add Files… (⌘/Ctrl-U); Add Folder… (⌘/Ctrl-Shift-U); Invite People…. On macOS, also Close. On Windows and Linux, also Preferences… (Ctrl-,), Stop Sharing and Quit, while Mirall keeps sharing when closed, and Quit Mirall (Ctrl-Q)."],
               ["Edit", "The standard Undo, Redo, Cut, Copy, Paste, and Select All."],
               ["View", "Back; Home; Profile (⌘/Ctrl-Shift-P); Activity Log (⌘/Ctrl-Shift-L); Transfers (⌘/Ctrl-Shift-T); Go to Favorite, listing your first nine favorites by name with ⌘/Ctrl-1 to 9, once you have one; Command Palette; Keyboard Shortcuts; zoom in, out, and reset; full screen."],
               ["Window (macOS)", "The standard Minimize, Zoom, and window list."],
@@ -2443,7 +2579,7 @@
           "title": "Platforms & languages",
           "description": "The platforms Mirall runs on, its five languages, how updates arrive, and why there is no limit on file size.",
           "list": [
-            "**Platforms** — macOS (Intel and Apple Silicon), Windows 10 version 1903 or later (x64), and Linux (x64 and ARM64).",
+            "**Platforms** — macOS 13 Ventura or later (Intel and Apple Silicon), Windows 10 version 1903 or later (x64), and Linux (x64 and ARM64).",
             "**Languages** — English, German, French, Spanish, and Italian, auto-detected from your OS on first launch.",
             "**Updates** — delivered automatically in the background and applied when you next quit and reopen, or downloaded only when you choose, if you set Mirall to notify you.",
             "**File sizes** — no limit. Files are streamed in chunks, so hundreds of gigabytes or a file into the terabytes transfer like any other.",
@@ -2477,8 +2613,8 @@
             { "type": "p", "text": "A space's contents are protected by a key of their own. That key is handed to you only once an existing member approves your request to join. Reaching a space, or holding a link to it, is therefore not the same as being able to read what's shared in it — a pending member is outside the door, not merely unlisted." },
             { "type": "p", "text": "Every space Mirall creates or joins works this way, without exception. A space made before that became true can't be brought up to it: the key would have to be minted by whoever created the space and handed out to every member again, which is a coordinated change across everyone's devices rather than something your own copy can do. Such a space is marked **Unsupported** rather than left half-working." },
             { "type": "subheading", "text": "Your device at rest" },
-            { "type": "p", "text": "Mirall's local bookkeeping — your list of spaces, mirrored folders, downloads, and similar details — is encrypted on your device with a key tied to your identity. Your identity itself is a signing key, wrapped using your operating system's secure keychain. Copying Mirall's data folder off your machine gives up neither your records nor your identity. On Linux this needs a keyring service such as GNOME Keyring or KWallet; on a desktop without one, the identity key is wrapped with a fixed key instead, and what protects it is your disk encryption. If that keychain changes underneath Mirall — after a reset or on a new user account — Mirall can't unlock your identity and offers to restore it from your backup." },
-            { "type": "p", "text": "The activity log is part of that bookkeeping: it's encrypted the same way, and it is never replicated to anyone. The only way an event leaves your device is if you export the log yourself." },
+            { "type": "p", "text": "Mirall's local bookkeeping — your list of spaces, mirrored folders, downloads, and similar details — is encrypted on your device with a key tied to your identity. Your identity itself is a signing key, wrapped using your operating system's secure keychain. Copying Mirall's data folder off your machine gives up neither your records nor your identity. On Linux this needs a keyring service such as GNOME Keyring or KWallet; on a desktop without one, the identity key is wrapped with a fixed key instead, and what protects it is your disk encryption. With [Keep sharing when Mirall is closed](/docs/guides/keep-sharing-when-closed) on, the key that unlocks your identity is also an item of its own in that keychain, **Mirall identity key**, so sharing can start without the window; on Linux without a keyring it lies unencrypted in a file only your user account can read. If that keychain changes underneath Mirall — after a reset or on a new user account — Mirall can't unlock your identity and offers to restore it from your backup." },
+            { "type": "p", "text": "The activity log is part of that bookkeeping: it's encrypted the same way, and it is never replicated to anyone. An event leaves your device only if you export the log, or if an organization that manages your computer has [its activity sent to it](/docs/explanation/activity-log-model): what happened and when, never the names of people, files or spaces." },
             { "type": "p", "text": "Your profile is not bookkeeping, and it is not encrypted. It is what the members of your spaces read from you: your display name and avatar, the names of the folders you share, the people you approved, and the invite links you made. They receive it as it is stored, so someone with a copy of Mirall's data folder can read it too. Your files, the names of your spaces and your activity are not in it." },
             { "type": "subheading", "text": "Unfriendly peers" },
             { "type": "p", "text": "Because peers talk to each other directly, Mirall assumes some of them may misbehave. Connection rate limits, size caps, and a firewall for badly-behaved peers keep a flood of requests or oversized data from exhausting your memory or CPU. Oversized avatars and over-long display names sent by a peer are rejected rather than rendered." },
@@ -2496,7 +2632,10 @@
             { "type": "subheading", "text": "What it holds, and what it does not" },
             { "type": "p", "text": "A backup holds your spaces, their file lists, your profile and your settings — the things that exist nowhere but on your device. It does not hold the files themselves. Those already live in your own folders, or with the person who shared them, and you back them up the way you always have." },
             { "type": "subheading", "text": "Why a restore waits for someone else" },
-            { "type": "p", "text": "A backup can be older than what your contacts last saw from you. If a restored device started changing things straight away, the old and new versions of your profile would clash for everyone you share with. So after a restore, Mirall holds changes until someone you share a space with confirms nothing newer exists — then it fetches your newest profile from them. That's also why the same identity must never run on two devices at once." },
+            { "type": "p", "text": "A backup can be older than what your contacts last saw from you. If a restored device started changing things straight away, the old and new versions of your profile would clash for everyone you share with. So after a restore, Mirall holds changes until someone you share a space with confirms nothing newer exists — then it fetches your newest profile from them." },
+            { "type": "subheading", "id": "one-computer-only", "text": "Why only one computer" },
+            { "type": "p", "text": "Everything you do in a space is added to a signed history of your own, and the people you share with follow that one history. If two computers run Mirall as you, each adds its own next entry. The history then splits, nobody can tell which half is right, and no repair puts it back together. That's why a restore asks you to confirm that the old computer no longer runs Mirall." },
+            { "type": "p", "text": "If it happens anyway, Mirall says **Your identity is running on another computer** and pauses your changes until you pick the computer to keep with **Keep using this computer**, which works once the other one is no longer connected. To use Mirall on two computers, install it fresh on the second and invite it to your spaces: it is then a member of its own." },
             { "type": "p", "text": "Mirall keeps a few older backups, from up to two months back. When a newer backup holds noticeably less than the one before it — fewer spaces, or a shorter profile — and nothing you did explains it, the restore list says so: the newer backup **holds less than an earlier backup**, and the older one is offered as **Before a drop Mirall couldn't explain**. Leaving a space or cancelling a join is never counted as a loss." }
           ]
         },
@@ -2526,7 +2665,7 @@
           "blocks": [
             { "type": "p", "text": "A space is a private group with its own members and its own files. Because files live on members' devices rather than a server, a file is downloadable only while the member who shared it is **online**." },
             { "type": "p", "text": "Whoever shared a file is the one who serves it. Downloading it gives you a copy that's yours to keep and works offline, but it doesn't make you a second source others can pull from — so if the person who shared it goes offline, the file reads **Not available**, and its download button says the owner is offline, until they're back, and any download in flight picks up where it left off. If another member happens to share the same file themselves, Mirall notes that it's **also shared by** them, and either copy can be downloaded." },
-            { "type": "note", "text": "Plan around this for anything time-critical: the person sharing a file needs to be online and running Mirall while someone downloads it. Mirall doesn't hand a file off to the rest of the space to keep serving in their absence." }
+            { "type": "note", "text": "Plan around this for anything time-critical: the person sharing a file needs to be online while someone downloads it, with Mirall running or set to [keep sharing when it is closed](/docs/guides/keep-sharing-when-closed). Mirall doesn't hand a file off to the rest of the space to keep serving in their absence." }
           ]
         },
         {
@@ -2576,7 +2715,7 @@
             { "type": "p", "text": "Two things follow from that. Sharing never doubles a file's disk usage, however large it is. And because there's no copy to fall out of date, an edit you make to a shared file is picked up where it lies, rather than needing to be re-imported." },
             { "type": "p", "text": "What Mirall does keep is an **index**: a compact map of a file's contents that lets it stream the right pieces to whoever asks. That index is small, it never contains the file's contents, and Mirall frees it after you stop sharing the file." },
             { "type": "p", "text": "Building that map is the one part of sharing that takes real time, because it means reading the file through. Each space works its own queue and takes the smallest files first, so a file you drop in while a large folder is still being read doesn't wait behind it. A folder you share tells you what it has left to get through, and you can pause that work." },
-            { "type": "note", "text": "The consequence to keep in mind: the original file is the shared file. Move it, rename it, or delete it, and there is no second copy standing behind it. A folder whose source has gone is flagged **Folder is missing on disk** until you point Mirall at its new location." }
+            { "type": "note", "text": "The consequence to keep in mind: the original file is the shared file. Move it, rename it, or delete it, and there is no second copy standing behind it. A folder whose source has gone is flagged **Folder is missing on disk** until you point Mirall at its new location, and a file shared on its own reads **File is missing on disk** in the same way." }
           ]
         },
         {
@@ -2609,10 +2748,11 @@
         {
           "id": "activity-log-model",
           "title": "What the activity log can tell you",
-          "description": "What Mirall's activity log records, why it stays on your device and is never sent to peers, and what an export of it contains.",
+          "description": "What Mirall's activity log records, why it is never sent to peers, what an organization that manages your computer can receive, and what an export of it contains.",
           "blocks": [
             { "type": "p", "text": "The activity log is a record of what **your** device saw. It notes what you did — spaces created and left, files shared and downloaded — alongside what the members you're connected to did in the spaces you share with them." },
-            { "type": "p", "text": "It stays on your device. It is stored with Mirall's other records, encrypted the same way, and it is never replicated to peers: nobody can ask your device for it. Exporting it yourself is the only way an event leaves the machine, and an export holds raw identifiers — keys, paths, hashes — rather than the readable sentences the app shows you." },
+            { "type": "p", "text": "The log is kept on your device. It is stored with Mirall's other records, encrypted the same way, and it is never replicated to peers: no member can ask your device for it. You can export it yourself, and an export holds raw identifiers — keys, paths, hashes — rather than the readable sentences the app shows you." },
+            { "type": "p", "text": "On a computer an organization manages, the organization can have its activity sent to it. It receives what happened, when and how it ended, never the names of people, files or spaces, and nothing from before it turned this on. **Settings → Activity Log** says when this is on and names the organization. The [privacy policy](/privacy#managed) has the details." },
             { "type": "subheading", "text": "The stretches when nothing could happen" },
             { "type": "p", "text": "Every other kind of event records something that happened. The questions people actually bring to a log are usually about something that didn't — a file that never arrived, a member who never appeared. Those produce no rows at all, so silence reads as though the other side simply did nothing." },
             { "type": "p", "text": "The connection events are the log's answer to that. They mark the windows when this device was offline, or could reach nobody, and close them with how long the gap lasted and the cause Mirall settled on. An unexplained quiet afternoon becomes something you can point at. Members going quiet and coming back are recorded the same way — but only while your own connection is working, because a blocked device makes everyone look as though they left." },
@@ -2638,7 +2778,7 @@
           "title": "How updates work",
           "blocks": [
             { "type": "p", "text": "Mirall checks for new versions on its own and downloads them in the background while you keep working — no installer downloads, no reinstalls. Updates never restart the app on their own." },
-            { "type": "p", "text": "A staged update is applied the next time you quit and reopen Mirall, so restarts happen on your schedule. The **About Mirall** row on your Profile page shows a pending version before you restart, and the About Mirall page can check for one on demand." },
+            { "type": "p", "text": "A staged update is applied the next time you quit and reopen Mirall, so restarts happen on your schedule. The **About Mirall** row on your Profile page shows a pending version before you restart, and the About Mirall page can check for one on demand. Sharing that [continues while Mirall is closed](/docs/guides/keep-sharing-when-closed) pauses while the update goes in, so the app and its sharing always run the same version." },
             { "type": "p", "text": "How much of this happens without you is your choice. Set to install updates **Automatically**, Mirall downloads each new version and installs it when you reopen the app. Set to **Notify me**, it tells you a version is out and fetches none of it until you say so. There is no setting that stops Mirall looking: you can decline a version, but you always get to know that one exists." }
           ]
         }
@@ -2655,6 +2795,79 @@
     "newer": "Newer release",
     "older": "Older release",
     "releases": [
+      {
+        "version": "1.16.0",
+        "date": "2026-12-23",
+        "sections": [
+          {
+            "heading": "Added",
+            "items": [
+              "**Themes.** Settings → Appearance now offers a choice of themes — Mirall, Solarized, Catppuccin, Gruvbox and High contrast — each in a light and a dark version. Every one meets the same contrast bar as Mirall.",
+              "**Winter, until 3 January.** A seasonal theme in which it snows in the window and the snow settles on the controls. It lies still when your system asks for less motion. After 3 January Rosé Pine takes its place.",
+              "**Keep sharing when Mirall is closed.** A new switch in Settings → General starts Mirall's sharing when you log in and keeps it running after you quit, so your files stay reachable without the window. It is off by default.",
+              "**A `mirall` command for terminals and scripts.** Automate spaces, sharing, transfers, backups and settings on your computer. With `--json` every command returns structured output, and exit codes tell a script what happened. Install it in Settings → Advanced.",
+              "**Mirall stops changes when your identity runs on two computers at once.** Both would sign their own history and break your spaces for everyone you share with, so each says so and waits until you choose the computer to keep. A restore now asks you to confirm the old computer is gone.",
+              "**Locate file… for a shared file whose folder is gone.** Like a missing folder, the file is marked missing on disk, and Locate file… points it at where it is now. Members see it as not available until it's back.",
+              "**Stop Sharing and Quit.** When Mirall keeps sharing after you quit, the tray and the Mirall menu offer a command that also stops sharing, until you next open Mirall.",
+              "**Quit to Update on Windows.** When an update is ready, About now offers a button that quits Mirall so Windows can install it. Open Mirall again and you are on the new version.",
+              "**Many more tips, starting with how Mirall differs from cloud storage.** The tips on the Spaces screen now also say that your files are only reachable while Mirall runs, that unsharing deletes nothing and that edits in a mirror are kept, and point out invites, filters, alerts and more.",
+              "**Saved diagnostics also cover sharing without the window.** A problem can be traced even when it happened while Mirall's window was closed."
+            ]
+          },
+          {
+            "heading": "Changed",
+            "items": [
+              "**Mirall now needs macOS 13 Ventura or later.** Apple has not updated macOS 12 Monterey since 2024. On a Mac that stays on Monterey, keep Mirall 1.15 and set Install updates to Notify me: this version does not open there.",
+              "**Mirall keeps its keys inside its storage folder.** Your identity, your folder keys, your organization's settings, the key that unlocks your identity and your private relay's key move there on the first start, so one folder holds everything. A version before 1.16 can no longer open it.",
+              "**A \"Mirall identity key\" item in your system's key store, once Mirall starts at login.** Keychain, Credential Manager or your Linux keyring then also holds the key that unlocks your identity, so sharing can start without the window. Without the login service nothing is stored there.",
+              "**The profile says what is wrong with the connection.** When the ring around your picture pulses, the Connection row now wears the same ring and names the problem, such as \"Limited connection\", instead of a small dot.",
+              "**Mirror to Disk says that your edits are kept.** Its warning now explains that a file you change in a mirror is kept beside the owner's version as a conflicted copy, rather than only that it is reverted.",
+              "**More screens link to help.** Messages that keep Mirall from opening, such as \"Mirall is already running\", the notice that your identity runs on another computer, and empty pages such as Transfers or a shared folder now link to the pages that explain them.",
+              "**Your system's process list shows Mirall by name.** What used to appear as `bare` is now \"Mirall Back End\" in Activity Monitor on macOS and `mirall-backend` on Linux."
+            ]
+          },
+          {
+            "heading": "Fixed",
+            "items": [
+              "**Cancelling a download no longer deletes a file you put there yourself.** A file of the same name, copied into the download folder while Mirall was still downloading it, was removed with the download.",
+              "**A waiting transfer no longer replaces a file you saved meanwhile.** With many in line, a file you saved or edited under the name one of them was about to use was lost when its turn came.",
+              "**On Linux, Mirall from the .deb no longer replaces another program.** Opened from a program that is an AppImage, such as a terminal, it could install its own update over that program's file, and start that program at login.",
+              "**Restoring a backup no longer withdraws files you have not copied back yet.** They were unshared for everyone, and mirrors deleted their copies. They now stay, marked missing on disk, until you copy them back or stop sharing them.",
+              "**Files and folders shared from a drive no longer vanish when it is not connected.** Mirall could take the empty place it leaves for a deletion and unshare everything on it. They now stay and return when the drive does. A deleted file disappears at once.",
+              "**Files in a folder Mirall may not open stay shared.** When your system took away its permission to read a folder, Mirall took the files in it for deleted and withdrew them from everyone.",
+              "**Being removed from a space no longer cuts a restore short.** Mirall then took your restored profile for confirmed, though nobody had checked it, and others could have refused it for good. It now waits.",
+              "**Starting fresh on a locked computer keeps your private relay.** When Mirall could not open your data and you chose to start fresh, a computer set up with Mirall 1.15 forgot its private relay, and you had to set it up again.",
+              "**Mirall stays responsive with tens of thousands of files waiting.** The Transfers page listed every one and froze the window. It now lists the first 50 in each state and says how many more there are.",
+              "**Downloading a folder no longer leaves files out unnoticed.** When its file list could not be read to the end, Mirall downloaded the part it had and counted it as everything. It now says so and lets you try again.",
+              "**On Windows and Linux, a second update in one session installs too.** When a newer version arrived before Mirall was restarted, it showed as ready but was never installed, and was downloaded again on the next start.",
+              "**Someone removed while Mirall was closed is told when they return.** If another person had joined since, or the owner who removed them was gone too, the space stayed in their list with everyone offline.",
+              "**Files ticked under one filter stay ticked under the next.** In a shared folder, selecting everything under a second filter, or clearing it, also dropped what was ticked before, so fewer files were downloaded.",
+              "**Pause Downloads pauses the whole download.** On a large selection it missed the files that had not begun yet, and they went on downloading.",
+              "**Mirall opens its window again after installing an update.** When it had been started in the background at login, it came back hidden after the restart.",
+              "**A request to join that you approved stays approved.** Right after you approved it, the request could come back and ask you again.",
+              "**Members are not asked about someone a join link may let in.** When Mirall could not yet check the link, every member was asked to review the request. It now first waits for the members who are connected.",
+              "**Cancel All answers at once, however many files wait.** Cancelling a folder with tens of thousands of files took minutes, and until it was done the Transfers page listed the rest as paused.",
+              "**Changing only upper and lower case in a name works in shared folders.** On macOS and Windows a mirror deleted the file and downloaded it again, and a folder renamed this way showed every file in it twice.",
+              "**A download ends when its owner stops sharing the folder.** It stayed on the Transfers page with nothing left to fetch. Files that had already arrived are kept; one that was only partly here is discarded.",
+              "**Shift-clicking no longer ticks files you did not mean.** When the file you started from was gone or filtered out, the range began at a wrong row.",
+              "**An open subfolder shows files that come back to it.** Once it had been emptied, it stayed blank until you closed and reopened the shared folder.",
+              "**A folder's download shows its real progress after the window was reopened.** It stayed at 0% and counted no finished file until the download ended.",
+              "**A new member is no longer told about people removed before they joined.** Joining a space brought a notice and an Activity Log entry for every removal in its past, mostly of people the new member had never seen."
+            ]
+          },
+          {
+            "heading": "Security",
+            "items": [
+              "**A removed member stays removed after the person who removed them leaves.** In a space whose owner had left, they were back for everyone once that person left too, and received its files again.",
+              "**\"Approve selected\" no longer lets in someone you just denied.** A person whose request you had ticked before denying it was approved with the rest.",
+              "**A dialog closes when Mirall moves to another space.** Left open while a notification or an invite link opened a different space, it then acted there: a folder picked for one space was shared with the other.",
+              "**An owner who leaves and comes back as a member no longer decides.** With a modified app they could still remove people and name owners, and everyone's Mirall accepted it.",
+              "**Removing someone ends every connection they have.** With two open at once, the second stayed and could still receive the space's list of files.",
+              "**An organization's relay no longer learns the key of your private relay.** It did when you had a private relay of your own and the organization set an open one. Mirall now uses a fresh key there, and reconnects by itself when the organization changes the relay."
+            ]
+          }
+        ]
+      },
       {
         "version": "1.15.0",
         "date": "2026-12-13",
@@ -3531,10 +3744,11 @@
         "id": "at-rest",
         "title": "On your computer",
         "blocks": [
-          {"type": "p", "text": "Mirall encrypts its own records: your spaces and their members, your downloads, the folders you mirror, and the activity log, which never leaves your computer unless you export it. Your identity key is encrypted with a key that the operating system's keychain protects, so a copy of Mirall's data folder can't be used to pass for you."},
+          {"type": "p", "text": "Mirall encrypts its own records: your spaces and their members, your downloads, the folders you mirror, and the activity log, which is never sent to other members. Your identity key is encrypted with a key that the operating system's keychain protects, so a copy of Mirall's data folder can't be used to pass for you."},
           {"type": "p", "text": "**Your files are not encrypted by Mirall.** What you share stays where it is on your disk, and what you download or mirror arrives as ordinary files. On a lost or stolen computer, what protects them is your operating system's disk encryption."},
           {"type": "p", "text": "**Your profile is not encrypted either**, because the members of your spaces read it from you: your display name and avatar, the names of the folders you share, whom you approved and the invite links you made."},
           {"type": "p", "text": "**On Linux without a keyring service** such as GNOME Keyring or KWallet, the identity key can only be wrapped with a fixed key, so disk encryption is what protects it. The **Profile** page shows which protection your computer has."},
+          {"type": "p", "text": "**If Mirall keeps sharing when it is closed**, a setting that is off by default, the key that unlocks your identity is also stored in your system's key store as **Mirall identity key**, so sharing can start at login without the window. Switching the setting off removes it. On Linux without a keyring, that key lies unencrypted in a file only your user account can read, so disk encryption is what protects it."},
           {"type": "p", "text": "A backup is encrypted with XChaCha20-Poly1305. Its key is derived from your passphrase with Argon2id, and a passphrase must be at least ten characters. The backup folder together with the passphrase restores your whole identity, so keep the passphrase somewhere other than next to the backup."}
         ]
       },
@@ -3555,7 +3769,7 @@
         "blocks": [
           {"type": "p", "text": "With [Mirall for Studios](/studios), an organization can manage some settings on the computers it looks after. Each configuration it publishes is signed by the Mirall Console, whose key is built into the app, and encrypted so that only the computers holding the license keys it was published to can read it. A computer refuses a configuration that is older than the one it already has."},
           {"type": "p", "text": "Settings come in two kinds. **Security** settings, such as requiring the activity log or a backup, can only ever be made stricter: the Console refuses to relax one, and so does the app. **Policy** settings, such as the relay, are honoured by the app but not enforced by cryptography, so a modified copy of Mirall could ignore them. The person at the computer can always see what is managed, and can leave the organization, which hands their settings back to them."},
-          {"type": "p", "text": "A managed computer reports its name, Mirall version, operating system, the settings in effect and whether its backup works. Never its files, its spaces, or who it shares with. The [privacy policy](/privacy#managed) has the details."}
+          {"type": "p", "text": "A managed computer reports its name, Mirall version, operating system, the settings in effect and whether its backup works. Never its files, the names of its spaces, or who it shares with. The organization can also have the computer's activity sent to it: what happened, when and how it ended, never the names of people, files or spaces. Mirall shows on the computer when this is on. The [privacy policy](/privacy#managed) has the details."}
         ]
       },
       {
@@ -3590,7 +3804,7 @@
   "privacy": {
     "label": "Legal",
     "title": "Privacy Policy",
-    "updated": "Last updated: December 2, 2026",
+    "updated": "Last updated: December 23, 2026",
     "intro": "Mirall is built so that we don't have your data — not as a promise, but as an architecture. Your files never pass through a server we control, because there is no such server. This policy sets out precisely what stays on your device, what necessarily leaves it, and the few cases where you choose to send something to us.",
     "sections": [
       {
@@ -3598,7 +3812,7 @@
         "title": "1. Information we do not collect",
         "blocks": [
           { "type": "subheading", "text": "1.1 No telemetry, no analytics" },
-          { "type": "p", "text": "Mirall contains no analytics, no tracking, and no automatic crash reporting. We do not measure how you use the app, which features you open, or how often you run it. Mirall sends us no report about what you do with it — not on a schedule, not on a crash, not at all. The one exception is a computer you connect to an organization: it reports its state to that organization through our servers, as [section 8](/privacy#managed) describes." },
+          { "type": "p", "text": "Mirall contains no analytics, no tracking, and no automatic crash reporting. We do not measure how you use the app, which features you open, or how often you run it. Mirall sends us no report about what you do with it — not on a schedule, not on a crash, not at all. The one exception is a computer you connect to an organization: it reports its state, and its activity if the organization turns that on, to that organization through our servers, as [section 8](/privacy#managed) describes." },
           { "type": "subheading", "text": "1.2 No accounts" },
           { "type": "p", "text": "There is no sign-up, no password, and no email address required to use Mirall. Your identity is a cryptographic key generated on your device the first time you open the app. We never see it." },
           { "type": "subheading", "text": "1.3 Your files" },
@@ -3650,8 +3864,9 @@
           { "type": "subheading", "text": "4.2 Mirall's own records" },
           { "type": "p", "text": "Mirall keeps a record of your spaces, their members, the folders you mirror, and your transfers. That record is encrypted at rest with a key tied to your identity, so copying Mirall's data folder off your machine doesn't reveal it. Your profile ([2.2](/privacy#leaves-device)) is the exception: your display name, avatar, the names of the folders you share, and whom you approved into a space are stored as the members of your spaces receive them, unencrypted." },
           { "type": "subheading", "text": "4.3 The Activity Log" },
-          { "type": "p", "text": "Mirall keeps a log of what happens in your spaces and on this device's connection: who joined, left or was approved; which files and folders were shared, downloaded or mirrored, and by whom; requests Mirall refused; and when this device or a member went offline, came back, or connected through a relay. Each entry records the people involved, by name and identity key, the names of the space, file or folder, and when it happened." },
-          { "type": "p", "text": "The log stays on this device. It is never sent to other members or to us, and it is encrypted at rest along with Mirall's other records. Recording is on by default, and entries are deleted automatically after 90 days. **Settings → Activity Log** lets you turn recording off, keep entries for a different length of time, export the log to a file, or delete it." },
+          { "type": "p", "text": "Mirall keeps a log of what happens in your spaces and on this device's connection: who joined, left or was approved; which files and folders were shared, downloaded or mirrored, and by whom; requests Mirall refused; and when this device or a member went offline, came back, or connected through a relay. Each entry records the people involved, by name and identity key, the names of the space, file or folder, and when it happened. For a transfer, it also records when it started and ended, how long it ran, how often it paused, how much data moved, and how fast it went along the way." },
+          { "type": "p", "text": "The log stays on this device, unless an organization that manages this computer has its activity sent to it, as [section 8.2](/privacy#managed) describes. It is never sent to other members, and it is encrypted at rest along with Mirall's other records. Recording is on by default, and entries are deleted automatically after 90 days. **Settings → Activity Log** lets you turn recording off, keep entries for a different length of time, export the log to a file, or delete it. An organization can require the log on a computer it manages; recording then can't be turned off, nor the log deleted." },
+          { "type": "p", "text": "When someone downloads a file from you, Mirall also notes how long that took and its average speed with its own record of who has a copy. That note stays until you leave the space, even if you delete the log. While recording is off, no timing is kept for completed transfers." },
           { "type": "subheading", "text": "4.4 Your identity key" },
           { "type": "p", "text": "Your signing key is wrapped using your operating system's secure keychain, and the plaintext is not kept in Mirall's storage. The **Profile** page tells you which protection is active on your machine." },
           { "type": "note", "text": "To be exact about the limits of this: Mirall encrypts its own records, not your files. Your files are ordinary files on your disk, and what protects them on a lost or stolen device is your operating system's disk encryption, not Mirall. An exported Activity Log is an ordinary file too." }
@@ -3735,10 +3950,11 @@
             "**Whether this computer is connected or has left.**"
           ] },
           { "type": "p", "text": "A report never carries your files or their names, your spaces, the people you share with, your Activity Log, or your identity key. It is signed with a random key made for this computer when you connect, which is not derived from your identity key." },
+          { "type": "p", "text": "Separately from its reports, an organization can have this computer's activity sent to it. Mirall then sends each new Activity Log entry in a reduced form: the kind of event, such as a completed download, when it happened and in which time zone, how it ended, with an error code if it failed, whether you, another member or Mirall itself caused it, and whether it concerned a file, a folder, a space or something else. It never sends the names or keys of people, the names of files, folders or spaces, or how long a transfer ran and how fast it went. Entries from before the organization turned this on are not sent. While it is on, **Settings → Activity Log** says so and names the organization." },
           { "type": "subheading", "text": "8.3 Who sees it" },
-          { "type": "p", "text": "Reports are stored in the Console, on Supabase, and shown to the organization's administrators. The organization decides what it does with them and is responsible for them; we keep them on its behalf. A computer that leaves is marked as left; its record is deleted when the license it used or the organization's account is deleted." },
+          { "type": "p", "text": "Reports are stored in the Console, on Supabase, and shown to the organization's administrators. The organization decides what it does with them and is responsible for them; we keep them on its behalf. A computer that leaves is marked as left; its record is deleted when the license it used or the organization's account is deleted. Activity is stored there too, for up to 90 days, and only the organization's owners can see it." },
           { "type": "subheading", "text": "8.4 Leaving" },
-          { "type": "p", "text": "**Leave** on the organization's page sends one last report saying this computer has left, then stops reporting; your own settings come back. If the organization revokes this computer's license, Mirall stops reporting too." },
+          { "type": "p", "text": "**Leave** on the organization's page sends one last report saying this computer has left, then stops reporting and sending activity; your own settings come back. If the organization revokes this computer's license, Mirall stops both too. Activity already sent stays with the organization for up to 90 days." },
           { "type": "note", "text": "Your organization may have its own privacy notice about the computers it manages. Ask your administrator what it keeps and why." }
         ]
       },

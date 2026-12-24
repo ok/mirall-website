@@ -19,7 +19,7 @@ Read this top to bottom once, then work the **Procedure** checklist. The **Scree
 - **Re-shoot EVERY screenshot on every release — not just the new-feature ones.** Shared chrome (nav, buttons, status pills, badges, spacing, radii) changes between versions and silently makes *every* older screenshot wrong. **Never carry a screenshot over from a previous version.**
 - **Capture through the rig** (`mirall-docs-rig`), which drives the app's frontend test harness for you. Do not write a throwaway capture script — this playbook used to tell you to, and that is exactly why the screenshots kept falling behind. §4.
 - **The homepage rots too.** Audit `features` / `howItWorks` / `faq` / `hero` every release — §6. And **never ship a capability claim you haven't found in the app source**; the homepage is the easiest place to publish a lie, because nothing type-checks it.
-- **agent-desktop must be ≥ 0.3.0** (0.4.4 verified). *An older version of this playbook demanded 0.1.14 — that is wrong now; the harness preflight rejects anything below 0.3.0.*
+- **agent-desktop**: the floor is the rig's (`mirall-docs-rig/docs/capture-rig.md` §1, enforced by `capture.mjs`), 0.9.0 at v1.16.0.
 - **Feature branch off `origin/stage`**, PR into `stage` — that is the branch Vercel builds a preview for, so it is where the work is reviewed. Never push to `main` or `stage` directly. **`stage` is where the next release's docs wait**: they are prepared before the app ships and published by merging `stage` into `main` on release day (§3.10). *(Through v1.8.0 this said to branch from `main` and called `stage` stale; `stage` now leads `main`.)*
 - **No mention of AI** anywhere in content, commits, or PRs. No `Co-Authored-By` trailer.
 - Target a **perfect Lighthouse score** — see §4.7 for the exact image spec.
@@ -43,7 +43,7 @@ Read this top to bottom once, then work the **Procedure** checklist. The **Scree
 **Prerequisites:**
 
 ```bash
-agent-desktop version                 # must be >= 0.3.0 (0.4.4 verified). NOT 0.1.14.
+agent-desktop version                 # the floor is in capture-rig.md §1
 agent-desktop status                  # Accessibility + Screen Recording granted
 cd /Users/oliver/Code/mirall/mirall-app && npm run build    # builds assets/dist (required before capture)
 ```
@@ -171,6 +171,18 @@ the section index, unscrolled, with no error anywhere.
 | `/docs/guides` | `run-your-own-relay` |
 | `/docs/explanation` | `membership-approval` |
 | `/docs/explanation` | `spaces-members-availability` |
+| `/docs/guides` | `if-mirall-cant-open-your-data` |
+| `/docs/guides` | `update-mirall` |
+| `/docs/guides` | `see-all-transfers` |
+| `/docs/guides` | `manage-a-transfer` |
+| `/docs/guides` | `edit-a-folder` |
+| `/docs/guides` | `mirror-a-folder-to-disk` |
+| `/docs/guides` | `remove-a-member` |
+| `/docs/explanation` | `backups` |
+| `/docs/explanation` | `sharing-in-place` |
+| `/docs/explanation` | `mirroring-read-only` |
+
+The fault screens also link to `/support`.
 
 **Merging or retiring any article** (pinned or not): make its old id a `subheading` with
 that `id` in the article it moved to, add the old `<section>#<id>` → new `path#id` to
@@ -236,7 +248,7 @@ That one entry is all there is to do: the build gives the release its own page (
 
 | Fact | Where it comes from in the app |
 |---|---|
-| Minimum macOS | the Electron version in `package.json`: its `Electron.app/Contents/Info.plist` `LSMinimumSystemVersion` (12.0 for Electron 42) |
+| Minimum macOS | the Electron version in `package.json`: its `Electron.app/Contents/Info.plist` `LSMinimumSystemVersion` (13.0 for Electron 45) |
 | Minimum Windows, architecture | `resources/win32/AppxManifest.xml`: `TargetDeviceFamily MinVersion`, `ProcessorArchitecture` |
 | Builds per platform | the build matrix in `.github/workflows/build-electron.yml` |
 | Signing | `forge.config.js` (macOS signing and notarization); the MSIX is signed after the build, outside CI (the workflow's closing summary says so); the Linux builds are unsigned |
@@ -536,7 +548,7 @@ Before writing any capability claim, confirm it in `mirall-app/src/` (see §3.1)
 
 | Symptom | Cause / fix |
 |---|---|
-| Harness aborts on version | agent-desktop < 0.3.0. `npm install -g agent-desktop@latest`. |
+| Harness aborts on version | agent-desktop below the rig's floor. `npm install -g agent-desktop@latest`. |
 | Snapshot empty tree | Window not focused/painted, or a stale AX id → the harness re-resolves by pid; make sure you `focus()` first. |
 | `role`-qualified selector finds nothing | It's an `aria-pressed` segment — drop the `role`, match by name (§4.6). |
 | Native picker won't open the path | Source under `/private/var`/tmp → use `workDir()`. |

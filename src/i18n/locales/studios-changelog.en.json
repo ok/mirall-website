@@ -31,6 +31,19 @@
   },
   "entries": [
     {
+      "id": "2026-12-23",
+      "date": "2026-12-23",
+      "title": "Your relay no longer learns the key of a person's own relay",
+      "app": "1.16.0",
+      "needs": "1.16",
+      "items": [
+        { "where": "app", "text": "**Your organization's relay no longer learns the key of a person's private relay.** It did when someone had a private relay of their own and the organization set an open one. Mirall now uses a fresh key there.", "tags": ["relay"], "doc": "/studios/documentation/reference/on-a-managed-computer" },
+        { "where": "app", "text": "**A computer applies a changed relay by itself.** When your organization changes the relay, Mirall reconnects once no transfer is moving, and tells the person that it did.", "tags": ["relay"], "doc": "/studios/documentation/reference/on-a-managed-computer" },
+        { "where": "app", "text": "**Connect a computer from a script.** The new mirall command can check an activation code, connect Mirall to your organization, show what it manages and leave again.", "tags": ["console"], "doc": "/studios/documentation/guides/connect-to-an-organization" },
+        { "where": "app", "text": "**Mirall now needs macOS 13 Ventura or later.** A Mac that stays on macOS 12 keeps Mirall 1.15: set Install updates to Notify me there, because this version does not open on it.", "tags": ["console"], "doc": "/studios/documentation/reference/mirall-versions" }
+      ]
+    },
+    {
       "id": "2026-12-13",
       "date": "2026-12-13",
       "title": "See what happens on your computers, and get help from Mirall",
