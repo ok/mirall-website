@@ -2195,7 +2195,7 @@
                 { "type": "p", "text": "A version you put off stays on offer: the **About Mirall** page reads **Update available: v<version>** with an **Update** button, and the command palette has **Update Mirall**. Setting **Install updates** back to **Automatically** downloads a waiting version at once. If you switch to **Notify me** while an update is downloading, the download finishes but isn't installed until you choose **Update**." },
                 { "type": "p", "text": "A Mirall installed with Homebrew updates itself the same way. `brew upgrade` leaves it alone, so there is nothing to run." },
                 { "type": "p", "text": "If Mirall [keeps sharing when it is closed](/docs/guides/keep-sharing-when-closed), that sharing pauses while an update installs. On Windows it resumes once you open Mirall again." },
-                { "type": "note", "text": "On Linux, a Mirall installed from a `.deb` package is updated by your package manager instead. The About Mirall page says so, and **Install updates** is locked." }
+                { "type": "note", "text": "On Linux, a Mirall installed from a `.deb` package doesn't update itself or tell you about new versions, and **Install updates** is locked. The About Mirall page reads **Updated by your package manager**, but there is no package repository for Mirall, so `apt upgrade` doesn't find new versions either. To update, download the new `.deb` for your processor from [GitHub](https://github.com/ok/mirall/releases/latest) and install it over the old one with `sudo apt install ./<file>.deb`." }
               ]
             }
           ]
@@ -2425,7 +2425,7 @@
           "table": {
             "columns": ["Section", "Row", "What it's for"],
             "rows": [
-              ["Updates", "Status", "**Mirall is up to date**, **Checking for updates…**, **Downloading an update** with a progress bar, **Update ready: v<version>**, **Update available: v<version>**, or **Couldn't check for updates**. On Linux installed from a `.deb` package it reads **Updated by your package manager**."],
+              ["Updates", "Status", "**Mirall is up to date**, **Checking for updates…**, **Downloading an update** with a progress bar, **Update ready: v<version>**, **Update available: v<version>**, or **Couldn't check for updates**. On Linux installed from a `.deb` package it reads **Updated by your package manager**, and Mirall doesn't look for new versions: [install them by hand](/docs/guides/update-mirall)."],
               ["Updates", "Check now", "Checks for a new version straight away instead of waiting for the next automatic check."],
               ["Updates", "Restart now", "Appears once an update is ready, on macOS and the Linux AppImage. Quits Mirall and reopens it on the new version."],
               ["Updates", "Quit to Update", "Appears once an update is ready, on Windows. Quits Mirall so Windows can install it; open Mirall again to be on the new version."],
