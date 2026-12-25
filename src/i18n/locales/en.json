@@ -2039,7 +2039,7 @@
                   "**A login item.** On macOS it is listed under Mirall in **System Settings → General → Login Items**. On Windows it is a scheduled task, on Linux a systemd service of your user account.",
                   "**A key.** So that sharing can start without the window, the key that unlocks your identity is also stored in your system's key store — the macOS Keychain, Windows Credential Manager or your Linux keyring — as **Mirall identity key**. On Linux without a keyring it is kept in a file that only your user account can read, and it is not encrypted there."
                 ] },
-                { "type": "p", "text": "Switching it off removes both." },
+                { "type": "p", "text": "Switching it off here removes both. `mirall service off` in a terminal removes the login item but can leave the key in place, and says so when it does." },
                 { "type": "note", "text": "While an update installs, sharing pauses. On Windows it resumes once you open Mirall again." }
               ],
               "related": [
@@ -3748,7 +3748,7 @@
           {"type": "p", "text": "**Your files are not encrypted by Mirall.** What you share stays where it is on your disk, and what you download or mirror arrives as ordinary files. On a lost or stolen computer, what protects them is your operating system's disk encryption."},
           {"type": "p", "text": "**Your profile is not encrypted either**, because the members of your spaces read it from you: your display name and avatar, the names of the folders you share, whom you approved and the invite links you made."},
           {"type": "p", "text": "**On Linux without a keyring service** such as GNOME Keyring or KWallet, the identity key can only be wrapped with a fixed key, so disk encryption is what protects it. The **Profile** page shows which protection your computer has."},
-          {"type": "p", "text": "**If Mirall keeps sharing when it is closed**, a setting that is off by default, the key that unlocks your identity is also stored in your system's key store as **Mirall identity key**, so sharing can start at login without the window. Switching the setting off removes it. On Linux without a keyring, that key lies unencrypted in a file only your user account can read, so disk encryption is what protects it."},
+          {"type": "p", "text": "**If Mirall keeps sharing when it is closed**, a setting that is off by default, the key that unlocks your identity is also stored in your system's key store as **Mirall identity key**, so sharing can start at login without the window. Switching the setting off in the app removes it. `mirall service off` can leave it in place, and says so when it does. On Linux without a keyring, that key lies unencrypted in a file only your user account can read, so disk encryption is what protects it."},
           {"type": "p", "text": "A backup is encrypted with XChaCha20-Poly1305. Its key is derived from your passphrase with Argon2id, and a passphrase must be at least ten characters. The backup folder together with the passphrase restores your whole identity, so keep the passphrase somewhere other than next to the backup."}
         ]
       },
